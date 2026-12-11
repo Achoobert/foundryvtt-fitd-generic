@@ -38,6 +38,16 @@ If you have questions, please ask them on the #forged-in-the-dark channel of the
 
 I left in the old Blades classes: since 68 is MEANT to be able to cross-play with old playbooks.
 
+### Random NPC (Shattered Isles Names Macro compendium)
+
+Click **Random NPC** → new NPC. Random culture, random gender, random name. Trait, interest, goal, look, method → actor notes.
+
+- Actor → **Random Basic NPC** folder. No folder? Made.
+- Token linked. Token dropped middle of view.
+- **Actor Namer**, no token selected → same thing, its own culture + gender.
+- **Actor Namer**, tokens selected → rename them. Same as before.
+- Script own: `game.blades.names` (`applyRandomName`, `createRandomNpc`, `createBasicNpc`).
+
 ## Compendium sources
 
 Compendium data lives as lossless YAML under `yml_source/` (mirrors the Foundry sidebar folders). Generated `packs/*.db` files are build artifacts — not tracked in git.

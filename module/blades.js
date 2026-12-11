@@ -16,6 +16,7 @@ import { registerXpTriggerHooks } from "./xp-triggers.js";
 import { registerTokenActionHud } from "./token-action-hud.js";
 import { registerDogsLabelHooks } from "./dogs-labels.js";
 import { registerB68CohortLabelHooks } from "./blades68-cohort.js";
+import { shatteredIslesNames } from "./shattered-isles-npc.js";
 import { preloadHandlebarsTemplates } from "./blades-templates.js";
 import { bladesRoll, simpleRollPopup } from "./blades-roll.js";
 import { BladesHelpers } from "./blades-helpers.js";
@@ -65,6 +66,7 @@ Hooks.once("init", async function () {
   game.blades = {
     dice: bladesRoll,
     roller: simpleRollPopup,
+    names: shatteredIslesNames,
   };
   game.system.bladesClocks = {
     sizes: [4, 6, 8, 10, 12],
