@@ -47,6 +47,15 @@ Click **Random NPC** → new NPC. Random culture, random gender, random name. Tr
 - **Actor Namer**, no token selected → same thing, its own culture + gender.
 - **Actor Namer**, tokens selected → rename them. Same as before.
 - Script own: `game.blades.names` (`applyRandomName`, `createRandomNpc`, `createBasicNpc`).
+- Rulebook imported? Random NPC → '68 names. Every new NPC → '68 look, style, profession, trait, interest.
+
+### Import Blades '68 Rulebook (Blades '68 Macros compendium)
+
+Own books → pick PDFs → content in world. Nothing from books ships with system. PDFs read in browser.
+
+- Rulebook PDF (`blades68_v1.0.1_digital.pdf`) → People roll tables (names, family names, hull designations, looks, styles, professions, traits, interests) → **Blades '68 People** RollTable folder.
+- BLUE Files PDF (`b68_BLUEfiles_v1.2_digital.pdf`) → 7 "Freedom on Their Terms" factions + logo art → **The BLUE Files Factions** Item folder. Art → `blades68/factions/`.
+- Either PDF optional. Run again → same tables/items refreshed, no dupes.
 
 ## Compendium sources
 

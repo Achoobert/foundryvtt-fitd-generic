@@ -7,7 +7,12 @@
  * With tokens selected they rename them. The Actor Namer with nothing
  * selected makes a new linked NPC actor instead, and the Random NPC macro
  * does the same with a random culture and gender.
+ *
+ * Once the GM has run "Import Blades '68 Rulebook", the world has the
+ * Blades '68 People tables. Then Random NPC rolls '68 names, and every new NPC
+ * gets '68 flavor (look, style, profession, trait, interest).
  */
+import { getPeopleTable } from "./pdf-import/rulebook-import.js";
 
 export const ROLLTABLE_PACK = "blades68.shattered-isles-names";
 export const NPC_FOLDER_NAME = "Random Basic NPC";
@@ -37,6 +42,27 @@ export const FLAVOR_TABLES = [
   { label: "Method", id: "kJ6BeQz4pQ4zmY0J" },
 ];
 
+/** Pseudo-culture for the imported Blades '68 People tables. */
+export const B68_CULTURE = "blades68";
+const B68_GIVEN = { male: "masculine", female: "feminine", ambiguous: "ambiguous" };
+export const B68_FLAVOR_TABLES = [
+  { label: "Look", key: "looks" },
+  { label: "Style", key: "styles" },
+  { label: "Profession", key: "professions" },
+  { label: "Trait", key: "traits" },
+  { label: "Interest", key: "interests" },
+];
+
+/** True when the '68 name tables have been imported into this world. */
+export function hasB68Names() {
+  return [...Object.values(B68_GIVEN), "family"].every((key) => getPeopleTable(key));
+}
+
+/** True when the '68 flavor tables have been imported into this world. */
+export function hasB68Flavor() {
+  return B68_FLAVOR_TABLES.every((t) => getPeopleTable(t.key));
+}
+
 export function tableUuid(tableId) {
   return `Compendium.${ROLLTABLE_PACK}.RollTable.${tableId}`;
 }
@@ -45,19 +71,35 @@ function randomItem(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-async function drawOne(tableId) {
-  const table = await fromUuid(tableUuid(tableId));
+async function drawFrom(table) {
   if (!table) return undefined;
   const result = await table.draw({ displayChat: false });
-  return result.results[0]?.description;
+  const drawn = result.results[0];
+  return drawn?.description || drawn?.name || "";
+}
+
+async function drawOne(tableId) {
+  return drawFrom(await fromUuid(tableUuid(tableId)));
+}
+
+async function drawB68Name(gender) {
+  const given = await drawFrom(getPeopleTable(B68_GIVEN[gender] ?? B68_GIVEN.male));
+  if (given === undefined) {
+    ui.notifications.error("Blades '68 People tables not found. Run Import Blades '68 Rulebook.");
+    return null;
+  }
+  if (!given) return null;
+  const family = await drawFrom(getPeopleTable("family"));
+  return family ? `${given} ${family}` : given;
 }
 
 /**
- * @param {string} culture key of CULTURES
- * @param {"male"|"female"} gender
+ * @param {string} culture key of CULTURES, or B68_CULTURE
+ * @param {"male"|"female"|"ambiguous"} gender
  * @returns {Promise<string|null>}
  */
 export async function drawFullName(culture, gender) {
+  if (culture === B68_CULTURE) return drawB68Name(gender);
   const tables = CULTURES[culture];
   if (!tables) {
     ui.notifications.error(`Unknown culture: ${culture}`);
@@ -73,9 +115,19 @@ export async function drawFullName(culture, gender) {
   return family ? `${given} ${family}` : given;
 }
 
-/** @returns {Promise<string>} "Trait: ...\nInterest: ..." */
+/**
+ * '68 tables when imported, else the Shattered Isles ones.
+ * @returns {Promise<string>} "Look: ...\nStyle: ..."
+ */
 export async function drawFlavor() {
   const lines = [];
+  if (hasB68Flavor()) {
+    for (const field of B68_FLAVOR_TABLES) {
+      const value = await drawFrom(getPeopleTable(field.key));
+      if (value) lines.push(`${field.label}: ${value}`);
+    }
+    return lines.join("\n");
+  }
   for (const field of FLAVOR_TABLES) {
     const value = await drawOne(field.id);
     if (value === undefined) {
@@ -142,10 +194,16 @@ export async function createBasicNpc({ culture, gender, placeOnScene = true, ren
 }
 
 /**
- * Random culture (even odds), random gender.
+ * Imported '68 names if present, else random Shattered Isles culture
+ * (even odds) and gender.
  * @param {object} [options] passed to createBasicNpc
  */
 export async function createRandomNpc(options = {}) {
+  if (hasB68Names()) {
+    // Rulebook: 1-2 masculine, 3-4 feminine, 5-6 ambiguous.
+    const gender = randomItem(["male", "female", "ambiguous"]);
+    return createBasicNpc({ ...options, culture: B68_CULTURE, gender });
+  }
   const culture = randomItem(Object.keys(CULTURES));
   const gender = randomItem(["male", "female"]);
   return createBasicNpc({ ...options, culture, gender });
@@ -194,6 +252,10 @@ export async function applyRandomName(culture, gender, target) {
 export const shatteredIslesNames = {
   CULTURES,
   FLAVOR_TABLES,
+  B68_CULTURE,
+  B68_FLAVOR_TABLES,
+  hasB68Names,
+  hasB68Flavor,
   NPC_FOLDER_NAME,
   drawFullName,
   drawFlavor,
