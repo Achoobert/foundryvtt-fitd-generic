@@ -1019,6 +1019,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.crew.sheet .crew-reputation label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -1383,6 +1386,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.crew.sheet .crew-hold label {
   --pip-color: #666;
@@ -1573,6 +1579,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.crew.sheet .big-teeth-section .big-teeth label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -1630,6 +1639,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -1802,6 +1814,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .big-teeth-section .big-teeth label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -1859,6 +1874,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label {
   --pip-color: #666;
@@ -1980,6 +1998,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .teeth-experience label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -2143,6 +2164,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -2595,6 +2619,9 @@
   background-color: var(--pip-color);
   mask: url("assets/icons/key.svg") no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .keys-container .key-slot .key-marks label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -3213,6 +3240,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.faction .faction-status-meter label {
   --pip-color: #666;
