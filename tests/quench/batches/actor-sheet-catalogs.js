@@ -604,8 +604,15 @@ export default function register(quench) {
         it("Healing header opens the simple roll popup", async function () {
           this.timeout(10000);
           requireSystemActive();
+          const crew = tracker.track(
+            await Actor.create({ name: "Quench Healing Crew", type: "crew", system: { tier: 3 } }),
+          );
           const actor = tracker.track(
-            await Actor.create({ name: "Quench Healing Roll PC", type: "character" }),
+            await Actor.create({
+              name: "Quench Healing Roll PC",
+              type: "character",
+              system: { crew: [{ id: crew.id, name: crew.name }] },
+            }),
           );
           const sheet = actor.sheet;
           await sheet.render(true);
@@ -618,6 +625,15 @@ export default function register(quench) {
             const dialogEl = await waitForOpenDialog();
             assert.isOk(dialogEl, "the Simple Roll dialog should open");
             assert.include(dialogEl.textContent, "Simple Roll");
+            assert.isTrue(
+              dialogEl.querySelector('input[name="rollSelection"][value="healing"]')?.checked,
+              "Healing radio should be preselected",
+            );
+            assert.equal(
+              dialogEl.querySelector('input[name="qty"]')?.value,
+              "3",
+              "Dice pool should default to the crew tier",
+            );
             dialogEl.querySelector('button[data-action="cancel"]')?.click();
             await new Promise((resolve) => setTimeout(resolve, 200));
           } finally {

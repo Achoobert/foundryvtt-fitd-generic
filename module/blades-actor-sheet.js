@@ -336,9 +336,9 @@ export class BladesActorSheet extends BladesSheetV2 {
     }
   }
 
-  static async _onRollQuickPopup(event) {
+  static async _onRollQuickPopup(event, target) {
     event.preventDefault();
-    await simpleRollPopup();
+    await simpleRollPopup({ actor: this.actor, selection: target?.dataset?.rollSelection });
   }
 
   // Stress header: open the normal attribute roll for the lowest of
