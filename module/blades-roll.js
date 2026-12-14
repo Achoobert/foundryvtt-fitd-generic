@@ -18,6 +18,7 @@ export async function bladesRoll(
   current_stress,
   current_crew_tier,
   actor,
+  source_name = "",
 ) {
   // ChatMessage.getSpeaker(controlledToken)
   let zeromode = false;
@@ -50,6 +51,7 @@ export async function bladesRoll(
     current_stress,
     current_crew_tier,
     actor,
+    source_name,
   );
 }
 
@@ -72,10 +74,13 @@ async function showChatRollMessage(
   current_stress,
   current_crew_tier,
   actor,
+  source_name = "",
 ) {
   let speaker = actor ? ChatMessage.implementation.getSpeaker({ actor }) : ChatMessage.getSpeaker();
   let rolls = r.terms[0].results;
   let attribute_label = BladesHelpers.getRollLabel(attribute_name);
+  // Action/attribute behind a downtime roll (e.g. "Prowl"), shown on the status line.
+  let source_label = source_name ? BladesHelpers.getRollLabel(source_name) : "";
 
   // Retrieve Roll status.
   let roll_status = getBladesRollStatus(rolls, zeromode);
@@ -296,6 +301,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       clear_stress: clear_stress,
       note: note,
       edge: edge,
@@ -309,6 +315,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       note: note,
       edge: edge,
     });
@@ -319,6 +326,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       note: note,
       edge: edge,
     });
@@ -331,6 +339,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       clock_text:
         attribute_name == "BITD.Healing" ? "BITD.RollHealingClock" : "BITD.RollProjectClock",
       segments: getBladesRollClockSegments(roll_status),
@@ -376,6 +385,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       tier_quality: tier_quality,
       note: note,
       edge: edge,

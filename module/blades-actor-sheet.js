@@ -346,9 +346,7 @@ export class BladesActorSheet extends BladesSheetV2 {
   static async _onRollWeakestAttribute(event) {
     event.preventDefault();
     const dice = this.actor.getRollData()?.dice_amount ?? {};
-    const weakest = ["insight", "prowess", "resolve"].reduce((low, name) =>
-      Number(dice[name] ?? 0) < Number(dice[low] ?? 0) ? name : low,
-    );
+    const weakest = this.actor.getWeakestAttribute();
     await this.actor.rollAttributePopup(weakest, Number(dice[weakest] ?? 0));
   }
 
