@@ -1,4 +1,4 @@
-import { ATTRIBUTES } from "./attributes.js";
+import { buildInitialAttributes } from "./attributes.js";
 
 const { fields } = foundry.data;
 
@@ -24,7 +24,7 @@ const LOAD_TIERS = {
 
 function deepCutLoad() {
   try {
-    return Boolean(game.settings?.get("blades68", "DeepCutLoad"));
+    return Boolean(game.settings?.get("fitd-generic", "DeepCutLoad"));
   } catch (err) {
     return false;
   }
@@ -160,31 +160,25 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         special_2: bool(false),
       }),
 
-      attributes: new fields.SchemaField(
-        Object.fromEntries(
-          Object.entries(ATTRIBUTES).map(([attribute, { label, skills }]) => [
-            attribute,
+      // Keyed by attribute, then action, as set by the GM's attribute layout
+      // (module/data/attributes.js). TypedObjectField accepts any keys so a
+      // renamed or resized layout needs no schema change or reload.
+      attributes: new fields.TypedObjectField(
+        new fields.SchemaField({
+          exp: num(0),
+          exp_max: num(6),
+          bonus: num(0),
+          label: str(),
+          skills: new fields.TypedObjectField(
             new fields.SchemaField({
-              exp: num(0),
-              exp_max: num(6),
-              bonus: num(0),
-              label: str(label),
-              skills: new fields.SchemaField(
-                Object.fromEntries(
-                  Object.entries(skills).map(([skill, skillLabel]) => [
-                    skill,
-                    new fields.SchemaField({
-                      label: str(skillLabel),
-                      value: num(0),
-                      max: num(3),
-                      min: num(0),
-                    }),
-                  ]),
-                ),
-              ),
+              label: str(),
+              value: num(0),
+              max: num(3),
+              min: num(0),
             }),
-          ]),
-        ),
+          ),
+        }),
+        { initial: () => buildInitialAttributes() },
       ),
     };
   }

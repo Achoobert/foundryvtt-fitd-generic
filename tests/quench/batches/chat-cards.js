@@ -1,6 +1,6 @@
 /* global Actor, Hooks */
 import { createdDocsTracker, requireSystemActive } from "../helpers.js";
-import { bladesRoll } from "/systems/blades68/module/blades-roll.js";
+import { bladesRoll } from "/systems/fitd-generic/module/blades-roll.js";
 
 function waitForNextChatMessage() {
   return new Promise((resolve) => {
@@ -10,7 +10,7 @@ function waitForNextChatMessage() {
 
 export default function register(quench) {
   quench.registerBatch(
-    "blades68.chat-cards",
+    "fitd-generic.chat-cards",
     (context) => {
       const { describe, it, assert, after } = context;
       const tracker = createdDocsTracker();

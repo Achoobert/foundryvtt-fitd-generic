@@ -6,8 +6,8 @@
  * paints the webp pills as label backgrounds, as the sheets did before.
  */
 
-$plain_empty: "assets/blades68/stresspill_empty.webp";
-$plain_filled: "assets/blades68/stresspill_filled.webp";
+$plain_empty: "assets/fitd/stresspill_empty.webp";
+$plain_filled: "assets/fitd/stresspill_filled.webp";
 
 @mixin plain_pips($unchecked, $checked) {
   label {

@@ -2,23 +2,6 @@ import { BladesItemData } from "../item.js";
 
 const { fields } = foundry.data;
 
-// The 12 Blades attributes (legacy schema key is "base_skills" -- misnamed,
-// these are attributes not actions -- kept verbatim for compendium compat).
-const ATTRIBUTES = [
-  "hunt",
-  "study",
-  "survey",
-  "tinker",
-  "finesse",
-  "prowl",
-  "skirmish",
-  "wreck",
-  "attune",
-  "command",
-  "consort",
-  "sway",
-];
-
 /**
  * Item type "class" (playbook) -- mixes default + logic + activatedEffect.
  * class.html only edits description and experience_clues (both rich-text
@@ -44,18 +27,12 @@ export class ClassItemData extends BladesItemData {
         blank: true,
         initial: "",
       }),
-      base_skills: new fields.SchemaField(
-        Object.fromEntries(
-          ATTRIBUTES.map((attr) => [
-            attr,
-            new fields.ArrayField(
-              new fields.NumberField({ required: false, initial: 0 }),
-              {
-                initial: [0],
-              },
-            ),
-          ]),
-        ),
+      // Starting action dots, keyed by action key from the attribute layout.
+      // Any keys validate, so playbooks made for another layout still load.
+      base_skills: new fields.TypedObjectField(
+        new fields.ArrayField(new fields.NumberField({ required: false, initial: 0 }), {
+          initial: [0],
+        }),
       ),
       special_resource: new fields.StringField({
         required: false,

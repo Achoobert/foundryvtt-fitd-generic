@@ -1,7 +1,7 @@
 const { fields } = foundry.data;
 
 /**
- * Shared base + schema-fragment helpers for every Blades68 Item sub-type.
+ * Shared base + schema-fragment helpers for every Item sub-type.
  *
  * template.json historically composed 15 distinct Item sub-types out of
  * Handlebars-style "templates" mixins (default / logic / ability /

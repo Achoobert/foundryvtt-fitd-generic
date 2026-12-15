@@ -32,7 +32,7 @@
  * empty. The icon is drawn on a ::before square sized to the label height, so it
  * can be rotated without rotating the clickable label box.
  *
- * The pill pip reads its icon, angle and scale from --b68-pill-* custom
+ * The pill pip reads its icon, angle and scale from --fitd-pill-* custom
  * properties so a sheet class can swap it (see sharp-icons.scss).
  */
 /*
@@ -104,80 +104,80 @@
   font-weight: 600;
   font-style: italic;
 }
-.blades68 {
+.fitd {
   font-family: "Crimson Text", serif;
 }
-.blades68 textarea {
+.fitd textarea {
   margin-top: 2px;
   margin-bottom: 2px;
   width: 100%;
   box-sizing: border-box;
 }
-.blades68 .window-content {
-  background-color: var(--blades68-sheet-bg, rgba(56, 44, 147, 0.9));
+.fitd .window-content {
+  background-color: var(--fitd-sheet-bg, rgba(56, 44, 147, 0.9));
   display: flex;
   flex-direction: column;
   overflow: hidden;
   padding: var(--spacer-4);
 }
-.blades68 .window-content > [data-application-part] {
+.fitd .window-content > [data-application-part] {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
 }
-.blades68.sheet.item .window-content {
+.fitd.sheet.item .window-content {
   max-height: 85vh;
 }
-.blades68 .text-line {
+.fitd .text-line {
   display: block;
   margin-bottom: 4px;
   font-weight: bold;
 }
-.blades68 label.text-line + input,
-.blades68 label.text-line + textarea,
-.blades68 .npc-header-lines input[name=name] {
+.fitd label.text-line + input,
+.fitd label.text-line + textarea,
+.fitd .npc-header-lines input[name=name] {
   display: block;
   width: 100%;
   box-sizing: border-box;
 }
-.blades68 .debug-toggle {
+.fitd .debug-toggle {
   opacity: 0.1;
 }
-.blades68 .debug-toggle.on {
+.fitd .debug-toggle.on {
   opacity: 0.75;
 }
-.blades68 .rollable-text {
+.fitd .rollable-text {
   transition: color 0.2s;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68 .rollable-text {
+  .fitd .rollable-text {
     transition: none;
   }
 }
-.blades68 .rollable-text:hover {
+.fitd .rollable-text:hover {
   cursor: pointer;
   color: red;
 }
-.blades68 .black-label.rollable-text,
-.blades68 .black-white .rollable-text,
-.blades68 .roll-die-attribute.rollable-text {
+.fitd .black-label.rollable-text,
+.fitd .black-white .rollable-text,
+.fitd .roll-die-attribute.rollable-text {
   transition: color 0.2s, text-shadow 0.2s;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68 .black-label.rollable-text,
-  .blades68 .black-white .rollable-text,
-  .blades68 .roll-die-attribute.rollable-text {
+  .fitd .black-label.rollable-text,
+  .fitd .black-white .rollable-text,
+  .fitd .roll-die-attribute.rollable-text {
     transition: none;
   }
 }
-.blades68 .black-label.rollable-text:hover,
-.blades68 .black-white .rollable-text:hover,
-.blades68 .roll-die-attribute.rollable-text:hover {
+.fitd .black-label.rollable-text:hover,
+.fitd .black-white .rollable-text:hover,
+.fitd .roll-die-attribute.rollable-text:hover {
   text-shadow: 0 0 4px #e8c05b, 0 0 10px #e8c05b, 0 0 16px rgba(232, 192, 91, 0.6);
 }
-.blades68 .black-label.rollable-text:hover,
-.blades68 .black-white .rollable-text:hover,
-.blades68 .on-black-banner.rollable-text:hover {
+.fitd .black-label.rollable-text:hover,
+.fitd .black-white .rollable-text:hover,
+.fitd .on-black-banner.rollable-text:hover {
   color: white;
 }
 .dice-tooltip .dice-rolls .roll.method {
@@ -188,43 +188,43 @@
   vertical-align: super;
 }
 
-.blades68 section {
+.fitd section {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
-.blades68 section > *:not(.label-stripe) {
+.fitd section > *:not(.label-stripe) {
   margin-right: 10px;
 }
-.blades68 section > *:not(.label-stripe):last-child {
+.fitd section > *:not(.label-stripe):last-child {
   margin-right: 0px;
 }
-.blades68 section .grow-one {
+.fitd section .grow-one {
   flex-grow: 1;
 }
-.blades68 section .grow-two {
+.fitd section .grow-two {
   flex-grow: 2;
 }
-.blades68 section.experience {
+.fitd section.experience {
   margin-bottom: 0px;
   justify-content: flex-start;
 }
-.blades68 .flex-horizontal {
+.fitd .flex-horizontal {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
-.blades68 .flex-vertical {
+.fitd .flex-vertical {
   display: flex;
   flex-direction: column;
 }
-.blades68 .tab[data-tab] {
+.fitd .tab[data-tab] {
   display: none;
 }
-.blades68 .tab[data-tab].active {
+.fitd .tab[data-tab].active {
   display: block;
 }
-.blades68 .black-label {
+.fitd .black-label {
   background-color: #191813;
   color: #eeefff;
   font-size: 21px;
@@ -234,7 +234,7 @@
   text-transform: capitalize;
   font-family: Kirsty, serif;
 }
-.blades68 .gray-label {
+.fitd .gray-label {
   background-color: #999;
   color: #191813;
   font-size: 21px;
@@ -244,7 +244,7 @@
   text-transform: capitalize;
   font-family: Kirsty, serif;
 }
-.blades68 .label-stripe {
+.fitd .label-stripe {
   text-transform: uppercase;
   background-color: #191813;
   color: #eeefff;
@@ -255,7 +255,7 @@
   display: flex;
   font-weight: bold;
 }
-.blades68 .label-stripe-gray {
+.fitd .label-stripe-gray {
   text-transform: uppercase;
   background-color: #999;
   margin-bottom: 10px;
@@ -265,51 +265,51 @@
   display: flex;
   font-weight: bold;
 }
-.blades68 .editor,
-.blades68 .editor-content {
+.fitd .editor,
+.fitd .editor-content {
   min-height: 150px;
 }
-.blades68 prose-mirror {
+.fitd prose-mirror {
   display: block;
   width: 100%;
   min-height: 150px;
   margin-bottom: 10px;
 }
-.blades68 .npc-header {
+.fitd .npc-header {
   align-items: flex-start;
   margin-top: 1px;
 }
-.blades68 .npc-header img.npc-portrait {
+.fitd .npc-header img.npc-portrait {
   flex: 0 0 auto;
   margin-right: 10px;
 }
-.blades68 .npc-header-lines > div,
-.blades68 .npc-lines > div {
+.fitd .npc-header-lines > div,
+.fitd .npc-lines > div {
   margin-top: 1px;
 }
-.blades68 .npc-header-lines > div:last-child,
-.blades68 .npc-lines > div:last-child {
+.fitd .npc-header-lines > div:last-child,
+.fitd .npc-lines > div:last-child {
   margin-bottom: 0;
 }
-.blades68 .cohort-description,
-.blades68 .gang-description {
+.fitd .cohort-description,
+.fitd .gang-description {
   font-style: italic;
 }
-.blades68 i.nullifier {
+.fitd i.nullifier {
   transition: filter 0.2s;
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68 i.nullifier {
+  .fitd i.nullifier {
     transition: none;
   }
 }
-.blades68 i.nullifier:hover {
+.fitd i.nullifier:hover {
   filter: brightness(0.8);
   opacity: 0.9;
   color: red;
 }
-.blades68 .loadout select {
+.fitd .loadout select {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -327,79 +327,79 @@
   color: white;
   text-align: right;
 }
-.blades68 .loadout select option {
+.fitd .loadout select option {
   color: black;
 }
-.blades68 .loadout select:hover {
+.fitd .loadout select:hover {
   color: red;
 }
-.blades68 .abilities .item-name,
-.blades68 .loadout .item-name {
+.fitd .abilities .item-name,
+.fitd .loadout .item-name {
   width: 100px;
   margin-left: 10px;
 }
-.blades68 .abilities .item-body,
-.blades68 .loadout .item-body {
+.fitd .abilities .item-body,
+.fitd .loadout .item-body {
   width: auto;
 }
-.blades68 .abilities .item-description,
-.blades68 .loadout .item-description {
+.fitd .abilities .item-description,
+.fitd .loadout .item-description {
   width: 260px;
 }
-.blades68 #loadout .item-control {
+.fitd #loadout .item-control {
   max-width: 10px;
 }
-.blades68 #loadout .item,
-.blades68 #loadout .item-body {
+.fitd #loadout .item,
+.fitd #loadout .item-body {
   align-items: center;
 }
-.blades68 .item-body img,
-.blades68 .open-friend img,
-.blades68 .item-image {
+.fitd .item-body img,
+.fitd .open-friend img,
+.fitd .item-image {
   background-color: #191813;
   border-radius: 3px;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
 }
-.blades68 td {
+.fitd td {
   padding: 5px;
 }
-.blades68 .xp-triggers-custom {
+.fitd .xp-triggers-custom {
   font-size: 12px;
 }
-.blades68 .xp-triggers-custom p,
-.blades68 .xp-triggers-custom ul,
-.blades68 .xp-triggers-custom ol {
+.fitd .xp-triggers-custom p,
+.fitd .xp-triggers-custom ul,
+.fitd .xp-triggers-custom ol {
   margin: 0 0 4px;
 }
-.blades68 .xp-triggers-custom ul,
-.blades68 .xp-triggers-custom ol {
+.fitd .xp-triggers-custom ul,
+.fitd .xp-triggers-custom ol {
   padding-left: 18px;
 }
-.blades68 .xp-triggers-custom li {
+.fitd .xp-triggers-custom li {
   margin: 0;
 }
-.blades68 .xp-triggers-custom > :last-child {
+.fitd .xp-triggers-custom > :last-child {
   margin-bottom: 0;
 }
 /* --Controls minimum size of windows--*/
-.blades68 {
+.fitd {
   min-width: 360px;
   min-height: 320px;
 }
 /* --Start Clocks--*/
-.blades68 .clock-zero-label {
+.fitd .clock-zero-label {
   color: #191813;
   align-self: flex-start;
 }
-.blades68 .clocks {
+.fitd .clocks {
   display: flex;
   justify-content: center;
   margin-top: 25px;
 }
-.blades68 .clocks.clocks-4 {
+.fitd .clocks.clocks-4 {
   position: relative;
 }
-.blades68 .clocks.clocks-4 .blades-clock {
+.fitd .clocks.clocks-4 .blades-clock {
   position: relative;
   padding: 0;
   width: 225px;
@@ -409,7 +409,7 @@
   overflow: hidden;
   background-size: cover;
 }
-.blades68 .clocks.clocks-4 .blades-clock label {
+.fitd .clocks.clocks-4 .blades-clock label {
   overflow: hidden;
   position: absolute;
   top: -50%;
@@ -421,37 +421,37 @@
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68 .clocks.clocks-4 .blades-clock label {
+  .fitd .clocks.clocks-4 .blades-clock label {
     transition: none;
   }
 }
-.blades68 .clocks.clocks-4 .blades-clock label:hover {
+.fitd .clocks.clocks-4 .blades-clock label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68 .clocks.clocks-4 .blades-clock input {
+.fitd .clocks.clocks-4 .blades-clock input {
   position: absolute;
   display: none;
 }
-.blades68 .clocks.clocks-4 .blades-clock input[value="0"] {
+.fitd .clocks.clocks-4 .blades-clock input[value="0"] {
   display: none;
 }
-.blades68 .clocks.clocks-4 .blades-clock *:nth-child(3) {
+.fitd .clocks.clocks-4 .blades-clock *:nth-child(3) {
   transform: rotate(0deg) skewY(180deg);
 }
-.blades68 .clocks.clocks-4 .blades-clock *:nth-child(5) {
+.fitd .clocks.clocks-4 .blades-clock *:nth-child(5) {
   transform: rotate(90deg) skewY(180deg);
 }
-.blades68 .clocks.clocks-4 .blades-clock *:nth-child(7) {
+.fitd .clocks.clocks-4 .blades-clock *:nth-child(7) {
   transform: rotate(180deg) skewY(180deg);
 }
-.blades68 .clocks.clocks-4 .blades-clock *:nth-child(9) {
+.fitd .clocks.clocks-4 .blades-clock *:nth-child(9) {
   transform: rotate(270deg) skewY(180deg);
 }
-.blades68 .clocks.clocks-6 {
+.fitd .clocks.clocks-6 {
   position: relative;
 }
-.blades68 .clocks.clocks-6 .blades-clock {
+.fitd .clocks.clocks-6 .blades-clock {
   position: relative;
   padding: 0;
   width: 225px;
@@ -461,7 +461,7 @@
   overflow: hidden;
   background-size: cover;
 }
-.blades68 .clocks.clocks-6 .blades-clock label {
+.fitd .clocks.clocks-6 .blades-clock label {
   overflow: hidden;
   position: absolute;
   top: -50%;
@@ -473,43 +473,43 @@
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68 .clocks.clocks-6 .blades-clock label {
+  .fitd .clocks.clocks-6 .blades-clock label {
     transition: none;
   }
 }
-.blades68 .clocks.clocks-6 .blades-clock label:hover {
+.fitd .clocks.clocks-6 .blades-clock label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68 .clocks.clocks-6 .blades-clock input {
+.fitd .clocks.clocks-6 .blades-clock input {
   position: absolute;
   display: none;
 }
-.blades68 .clocks.clocks-6 .blades-clock input[value="0"] {
+.fitd .clocks.clocks-6 .blades-clock input[value="0"] {
   display: none;
 }
-.blades68 .clocks.clocks-6 .blades-clock *:nth-child(3) {
+.fitd .clocks.clocks-6 .blades-clock *:nth-child(3) {
   transform: rotate(0deg) skewY(150deg);
 }
-.blades68 .clocks.clocks-6 .blades-clock *:nth-child(5) {
+.fitd .clocks.clocks-6 .blades-clock *:nth-child(5) {
   transform: rotate(60deg) skewY(150deg);
 }
-.blades68 .clocks.clocks-6 .blades-clock *:nth-child(7) {
+.fitd .clocks.clocks-6 .blades-clock *:nth-child(7) {
   transform: rotate(120deg) skewY(150deg);
 }
-.blades68 .clocks.clocks-6 .blades-clock *:nth-child(9) {
+.fitd .clocks.clocks-6 .blades-clock *:nth-child(9) {
   transform: rotate(180deg) skewY(150deg);
 }
-.blades68 .clocks.clocks-6 .blades-clock *:nth-child(11) {
+.fitd .clocks.clocks-6 .blades-clock *:nth-child(11) {
   transform: rotate(240deg) skewY(150deg);
 }
-.blades68 .clocks.clocks-6 .blades-clock *:nth-child(13) {
+.fitd .clocks.clocks-6 .blades-clock *:nth-child(13) {
   transform: rotate(300deg) skewY(150deg);
 }
-.blades68 .clocks.clocks-8 {
+.fitd .clocks.clocks-8 {
   position: relative;
 }
-.blades68 .clocks.clocks-8 .blades-clock {
+.fitd .clocks.clocks-8 .blades-clock {
   position: relative;
   padding: 0;
   width: 225px;
@@ -519,7 +519,7 @@
   overflow: hidden;
   background-size: cover;
 }
-.blades68 .clocks.clocks-8 .blades-clock label {
+.fitd .clocks.clocks-8 .blades-clock label {
   overflow: hidden;
   position: absolute;
   top: -50%;
@@ -531,49 +531,49 @@
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68 .clocks.clocks-8 .blades-clock label {
+  .fitd .clocks.clocks-8 .blades-clock label {
     transition: none;
   }
 }
-.blades68 .clocks.clocks-8 .blades-clock label:hover {
+.fitd .clocks.clocks-8 .blades-clock label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68 .clocks.clocks-8 .blades-clock input {
+.fitd .clocks.clocks-8 .blades-clock input {
   position: absolute;
   display: none;
 }
-.blades68 .clocks.clocks-8 .blades-clock input[value="0"] {
+.fitd .clocks.clocks-8 .blades-clock input[value="0"] {
   display: none;
 }
-.blades68 .clocks.clocks-8 .blades-clock *:nth-child(3) {
+.fitd .clocks.clocks-8 .blades-clock *:nth-child(3) {
   transform: rotate(0deg) skewY(135deg);
 }
-.blades68 .clocks.clocks-8 .blades-clock *:nth-child(5) {
+.fitd .clocks.clocks-8 .blades-clock *:nth-child(5) {
   transform: rotate(45deg) skewY(135deg);
 }
-.blades68 .clocks.clocks-8 .blades-clock *:nth-child(7) {
+.fitd .clocks.clocks-8 .blades-clock *:nth-child(7) {
   transform: rotate(90deg) skewY(135deg);
 }
-.blades68 .clocks.clocks-8 .blades-clock *:nth-child(9) {
+.fitd .clocks.clocks-8 .blades-clock *:nth-child(9) {
   transform: rotate(135deg) skewY(135deg);
 }
-.blades68 .clocks.clocks-8 .blades-clock *:nth-child(11) {
+.fitd .clocks.clocks-8 .blades-clock *:nth-child(11) {
   transform: rotate(180deg) skewY(135deg);
 }
-.blades68 .clocks.clocks-8 .blades-clock *:nth-child(13) {
+.fitd .clocks.clocks-8 .blades-clock *:nth-child(13) {
   transform: rotate(225deg) skewY(135deg);
 }
-.blades68 .clocks.clocks-8 .blades-clock *:nth-child(15) {
+.fitd .clocks.clocks-8 .blades-clock *:nth-child(15) {
   transform: rotate(270deg) skewY(135deg);
 }
-.blades68 .clocks.clocks-8 .blades-clock *:nth-child(17) {
+.fitd .clocks.clocks-8 .blades-clock *:nth-child(17) {
   transform: rotate(315deg) skewY(135deg);
 }
-.blades68 .clocks.clocks-10 {
+.fitd .clocks.clocks-10 {
   position: relative;
 }
-.blades68 .clocks.clocks-10 .blades-clock {
+.fitd .clocks.clocks-10 .blades-clock {
   position: relative;
   padding: 0;
   width: 225px;
@@ -583,7 +583,7 @@
   overflow: hidden;
   background-size: cover;
 }
-.blades68 .clocks.clocks-10 .blades-clock label {
+.fitd .clocks.clocks-10 .blades-clock label {
   overflow: hidden;
   position: absolute;
   top: -50%;
@@ -595,55 +595,55 @@
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68 .clocks.clocks-10 .blades-clock label {
+  .fitd .clocks.clocks-10 .blades-clock label {
     transition: none;
   }
 }
-.blades68 .clocks.clocks-10 .blades-clock label:hover {
+.fitd .clocks.clocks-10 .blades-clock label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68 .clocks.clocks-10 .blades-clock input {
+.fitd .clocks.clocks-10 .blades-clock input {
   position: absolute;
   display: none;
 }
-.blades68 .clocks.clocks-10 .blades-clock input[value="0"] {
+.fitd .clocks.clocks-10 .blades-clock input[value="0"] {
   display: none;
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(3) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(3) {
   transform: rotate(0deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(5) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(5) {
   transform: rotate(36deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(7) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(7) {
   transform: rotate(72deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(9) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(9) {
   transform: rotate(108deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(11) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(11) {
   transform: rotate(144deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(13) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(13) {
   transform: rotate(180deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(15) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(15) {
   transform: rotate(216deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(17) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(17) {
   transform: rotate(252deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(19) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(19) {
   transform: rotate(288deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-10 .blades-clock *:nth-child(21) {
+.fitd .clocks.clocks-10 .blades-clock *:nth-child(21) {
   transform: rotate(324deg) skewY(126deg);
 }
-.blades68 .clocks.clocks-12 {
+.fitd .clocks.clocks-12 {
   position: relative;
 }
-.blades68 .clocks.clocks-12 .blades-clock {
+.fitd .clocks.clocks-12 .blades-clock {
   position: relative;
   padding: 0;
   width: 225px;
@@ -653,7 +653,7 @@
   overflow: hidden;
   background-size: cover;
 }
-.blades68 .clocks.clocks-12 .blades-clock label {
+.fitd .clocks.clocks-12 .blades-clock label {
   overflow: hidden;
   position: absolute;
   top: -50%;
@@ -665,66 +665,66 @@
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68 .clocks.clocks-12 .blades-clock label {
+  .fitd .clocks.clocks-12 .blades-clock label {
     transition: none;
   }
 }
-.blades68 .clocks.clocks-12 .blades-clock label:hover {
+.fitd .clocks.clocks-12 .blades-clock label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68 .clocks.clocks-12 .blades-clock input {
+.fitd .clocks.clocks-12 .blades-clock input {
   position: absolute;
   display: none;
 }
-.blades68 .clocks.clocks-12 .blades-clock input[value="0"] {
+.fitd .clocks.clocks-12 .blades-clock input[value="0"] {
   display: none;
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(3) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(3) {
   transform: rotate(0deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(5) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(5) {
   transform: rotate(30deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(7) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(7) {
   transform: rotate(60deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(9) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(9) {
   transform: rotate(90deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(11) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(11) {
   transform: rotate(120deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(13) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(13) {
   transform: rotate(150deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(15) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(15) {
   transform: rotate(180deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(17) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(17) {
   transform: rotate(210deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(19) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(19) {
   transform: rotate(240deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(21) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(21) {
   transform: rotate(270deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(23) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(23) {
   transform: rotate(300deg) skewY(120deg);
 }
-.blades68 .clocks.clocks-12 .blades-clock *:nth-child(25) {
+.fitd .clocks.clocks-12 .blades-clock *:nth-child(25) {
   transform: rotate(330deg) skewY(120deg);
 }
-.blades68 .blades-clock-name-type > * {
+.fitd .blades-clock-name-type > * {
   margin-bottom: 10px;
 }
-.blades68 .clock-name {
+.fitd .clock-name {
   height: 60px;
   text-align: center;
   margin: 10px auto;
 }
-.blades68 .clock-name input {
+.fitd .clock-name input {
   height: 40px;
   line-height: 48px;
   font-size: 32px;
@@ -738,39 +738,38 @@
   margin: 3px;
   text-align: center;
 }
-.blades68 .clock-name.editable input:hover, .blades68 .clock-name.editable input:focus {
+.fitd .clock-name.editable input:hover, .fitd .clock-name.editable input:focus {
   border: 1px solid #191813;
 }
-.blades68 .clock-config {
+.fitd .clock-config {
   text-align: center;
 }
-.blades68 .clock-config .clock-config-group {
+.fitd .clock-config .clock-config-group {
   margin-left: 1.5em;
   display: inline-block;
 }
-.blades68 .clock-config .clock-config-group:first-child {
+.fitd .clock-config .clock-config-group:first-child {
   margin-left: 0;
 }
-.blades68 .clock-config .clock-config-group label {
+.fitd .clock-config .clock-config-group label {
   margin-right: 3px;
 }
-.blades68 .clock-config .clock-config-group select {
+.fitd .clock-config .clock-config-group select {
   width: 100px;
 }
-.blades68.crew.sheet {
+.fitd.crew.sheet {
   /*
    * Coin / stack pips. The money-stack SVG is used as a mask so its color comes
    * from --pip-color: filled up to the checked value, empty after it.
-   * The icon follows the Blades68Mode setting via --b68-coin-icon (see
-   * coin-icons.scss): meat in Dogs in the Bark, gold bar in Blades in the Dark.
+   * Swap the icon with --fitd-coin-icon (see coin-icons.scss).
    */
 }
-.blades68.crew.sheet .coins {
+.fitd.crew.sheet .coins {
   display: flex;
   flex-wrap: wrap;
 }
-.blades68.crew.sheet .coins label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .coins label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
   height: 20px;
   width: 20px;
   border: none;
@@ -779,96 +778,96 @@
   vertical-align: middle;
   background-image: none;
   background-color: var(--pip-color);
-  mask: var(--b68-coin-icon, url("assets/icons/money-stack.svg")) no-repeat center/contain;
+  mask: var(--fitd-coin-icon, url("assets/icons/money-stack.svg")) no-repeat center/contain;
   transition: filter 0.2s;
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68.crew.sheet .coins label {
+  .fitd.crew.sheet .coins label {
     transition: none;
   }
 }
-.blades68.crew.sheet .coins label:hover {
+.fitd.crew.sheet .coins label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .coins input {
+.fitd.crew.sheet .coins input {
   display: none;
 }
-.blades68.crew.sheet .coins input:checked ~ label {
+.fitd.crew.sheet .coins input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.crew.sheet .coins input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .coins input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.crew.sheet .coins.coins-hands {
+.fitd.crew.sheet .coins.coins-hands {
   width: 46px;
 }
-.blades68.crew.sheet .coins.coins-stashed {
+.fitd.crew.sheet .coins.coins-stashed {
   width: 230px;
 }
-.blades68.crew.sheet .item {
+.fitd.crew.sheet .item {
   justify-content: space-between;
 }
-.blades68.crew.sheet .item .item-body {
+.fitd.crew.sheet .item .item-body {
   margin-bottom: 10px;
 }
-.blades68.crew.sheet .item .item-body * {
+.fitd.crew.sheet .item .item-body * {
   margin-right: 10px;
 }
-.blades68.crew.sheet .item .item-body .item-description {
+.fitd.crew.sheet .item .item-body .item-description {
   font-style: italic;
   text-align: justify;
 }
-.blades68.crew.sheet .item div {
+.fitd.crew.sheet .item div {
   flex-grow: 2;
 }
-.blades68.crew.sheet .item .item-control {
+.fitd.crew.sheet .item .item-control {
   flex-grow: 1;
 }
-.blades68.crew.sheet .item .item-body,
-.blades68.crew.sheet .item .item-class-label {
+.fitd.crew.sheet .item .item-body,
+.fitd.crew.sheet .item .item-class-label {
   width: 100px;
 }
-.blades68.crew.sheet .item-class-label {
+.fitd.crew.sheet .item-class-label {
   margin-bottom: 10px;
 }
-.blades68.crew.sheet .wanted-tracker {
+.fitd.crew.sheet .wanted-tracker {
   max-height: 30px;
 }
-.blades68.crew.sheet .crew-upgrade-locked .item-name,
-.blades68.crew.sheet .crew-upgrade-locked .item-description {
+.fitd.crew.sheet .crew-upgrade-locked .item-name,
+.fitd.crew.sheet .crew-upgrade-locked .item-description {
   text-decoration: line-through;
 }
-.blades68.crew.sheet .crew-upgrade-price-pips {
+.fitd.crew.sheet .crew-upgrade-price-pips {
   display: inline-flex;
   gap: 4px;
   align-items: center;
   flex-shrink: 0;
 }
-.blades68.crew.sheet .crew-upgrade-price-pips .crew-upgrade-price-pip {
+.fitd.crew.sheet .crew-upgrade-price-pips .crew-upgrade-price-pip {
   cursor: pointer;
   margin-right: 0 !important;
   color: #999;
   font-size: 12px;
 }
-.blades68.crew.sheet .crew-upgrade-price-pips .crew-upgrade-price-pip i {
+.fitd.crew.sheet .crew-upgrade-price-pips .crew-upgrade-price-pip i {
   margin-right: 0 !important;
 }
-.blades68.crew.sheet .crew-upgrade-price-pips .crew-upgrade-price-pip.unlocked {
+.fitd.crew.sheet .crew-upgrade-price-pips .crew-upgrade-price-pip.unlocked {
   color: #e2571e;
 }
-.blades68.crew.sheet .name,
-.blades68.crew.sheet .lair {
+.fitd.crew.sheet .name,
+.fitd.crew.sheet .lair {
   margin-bottom: 10px;
 }
-.blades68.crew.sheet form.actor-sheet {
+.fitd.crew.sheet form.actor-sheet {
   padding: 20px;
 }
-.blades68.crew.sheet nav {
+.fitd.crew.sheet nav {
   padding-bottom: 10px;
 }
-.blades68.crew.sheet nav.tabs.folder-tabs {
+.fitd.crew.sheet nav.tabs.folder-tabs {
   justify-content: flex-start;
   align-items: flex-end;
   flex-wrap: wrap;
@@ -878,7 +877,7 @@
   border: none;
   overflow: visible;
 }
-.blades68.crew.sheet nav.tabs.folder-tabs > .item {
+.fitd.crew.sheet nav.tabs.folder-tabs > .item {
   position: relative;
   z-index: 2;
   margin: 0 18px -1px 0;
@@ -891,7 +890,7 @@
   white-space: nowrap;
   text-shadow: none;
 }
-.blades68.crew.sheet nav.tabs.folder-tabs > .item::before, .blades68.crew.sheet nav.tabs.folder-tabs > .item::after {
+.fitd.crew.sheet nav.tabs.folder-tabs > .item::before, .fitd.crew.sheet nav.tabs.folder-tabs > .item::after {
   content: "";
   position: absolute;
   top: 0;
@@ -902,28 +901,28 @@
   border-bottom: none;
   z-index: -1;
 }
-.blades68.crew.sheet nav.tabs.folder-tabs > .item::before {
+.fitd.crew.sheet nav.tabs.folder-tabs > .item::before {
   left: -6px;
   border-right: none;
   border-radius: 4px 0 0 0;
   transform: skewX(-20deg);
 }
-.blades68.crew.sheet nav.tabs.folder-tabs > .item::after {
+.fitd.crew.sheet nav.tabs.folder-tabs > .item::after {
   right: -6px;
   border-left: none;
   border-radius: 0 4px 0 0;
   transform: skewX(20deg);
 }
-.blades68.crew.sheet nav.tabs.folder-tabs > .item:hover {
+.fitd.crew.sheet nav.tabs.folder-tabs > .item:hover {
   background: rgb(83%, 80.3333333333%, 71.6666666667%);
 }
-.blades68.crew.sheet nav.tabs.folder-tabs > .item.active {
+.fitd.crew.sheet nav.tabs.folder-tabs > .item.active {
   z-index: 3;
   background: #f3eedd;
   padding-bottom: 5px;
   font-weight: bold;
 }
-.blades68.crew.sheet section.tab-content.folder-tab-content {
+.fitd.crew.sheet section.tab-content.folder-tab-content {
   position: relative;
   z-index: 1;
   background: #f3eedd;
@@ -931,25 +930,25 @@
   border-radius: 0 4px 4px 4px;
   padding: 10px;
 }
-.blades68.crew.sheet .crew-dossier {
+.fitd.crew.sheet .crew-dossier {
   color: #191813;
 }
-.blades68.crew.sheet .crew-dossier p,
-.blades68.crew.sheet .crew-dossier span,
-.blades68.crew.sheet .crew-dossier label,
-.blades68.crew.sheet .crew-dossier .item-name,
-.blades68.crew.sheet .crew-dossier .item-description {
+.fitd.crew.sheet .crew-dossier p,
+.fitd.crew.sheet .crew-dossier span,
+.fitd.crew.sheet .crew-dossier label,
+.fitd.crew.sheet .crew-dossier .item-name,
+.fitd.crew.sheet .crew-dossier .item-description {
   color: #191813;
 }
-.blades68.crew.sheet .crew-dossier .on-black-banner {
+.fitd.crew.sheet .crew-dossier .on-black-banner {
   color: white;
 }
-.blades68.crew.sheet .crew-coins {
+.fitd.crew.sheet .crew-coins {
   display: flex;
   flex-wrap: wrap;
 }
-.blades68.crew.sheet .crew-coins label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .crew-coins label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
   height: 20px;
   width: 20px;
   border: none;
@@ -958,40 +957,40 @@
   vertical-align: middle;
   background-image: none;
   background-color: var(--pip-color);
-  mask: var(--b68-coin-icon, url("assets/icons/money-stack.svg")) no-repeat center/contain;
+  mask: var(--fitd-coin-icon, url("assets/icons/money-stack.svg")) no-repeat center/contain;
   transition: filter 0.2s;
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68.crew.sheet .crew-coins label {
+  .fitd.crew.sheet .crew-coins label {
     transition: none;
   }
 }
-.blades68.crew.sheet .crew-coins label:hover {
+.fitd.crew.sheet .crew-coins label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .crew-coins input {
+.fitd.crew.sheet .crew-coins input {
   display: none;
 }
-.blades68.crew.sheet .crew-coins input:checked ~ label {
+.fitd.crew.sheet .crew-coins input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.crew.sheet .crew-coins input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .crew-coins input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.crew.sheet .crew-coins {
+.fitd.crew.sheet .crew-coins {
   max-width: 92px;
 }
-.blades68.crew.sheet .crew-gambits {
+.fitd.crew.sheet .crew-gambits {
   display: flex;
   flex-wrap: wrap;
 }
-.blades68.crew.sheet .crew-gambits label {
+.fitd.crew.sheet .crew-gambits label {
   height: 16px;
   width: 15px;
   background-color: transparent;
-  background-image: url("assets/blades68/dice_bg.webp");
+  background-image: url("assets/fitd/dice_bg.webp");
   background-repeat: no-repeat;
   background-size: 100% 100%;
   border: none;
@@ -1002,111 +1001,111 @@
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68.crew.sheet .crew-gambits label {
+  .fitd.crew.sheet .crew-gambits label {
     transition: none;
   }
 }
-.blades68.crew.sheet .crew-gambits label:hover {
+.fitd.crew.sheet .crew-gambits label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .crew-gambits input {
+.fitd.crew.sheet .crew-gambits input {
   display: none;
 }
-.blades68.crew.sheet .crew-gambits input:checked ~ label {
-  background-image: url("assets/blades68/dice_bg_black.webp");
+.fitd.crew.sheet .crew-gambits input:checked ~ label {
+  background-image: url("assets/fitd/dice_bg_black.webp");
 }
-.blades68.crew.sheet .crew-gambits input:checked + label {
-  background-image: url("assets/blades68/dice_bg.webp");
+.fitd.crew.sheet .crew-gambits input:checked + label {
+  background-image: url("assets/fitd/dice_bg.webp");
 }
-.blades68.crew.sheet .crew-gambits {
+.fitd.crew.sheet .crew-gambits {
   max-width: 72px;
 }
-.blades68.crew.sheet .crew-reputation {
+.fitd.crew.sheet .crew-reputation {
   border-top: 3px solid #191813;
   display: flex;
 }
-.blades68.crew.sheet .crew-reputation label {
+.fitd.crew.sheet .crew-reputation label {
   position: relative;
   background-image: none;
 }
-.blades68.crew.sheet .crew-reputation label::before {
+.fitd.crew.sheet .crew-reputation label::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 50px;
   height: 50px;
-  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--fitd-pill-rotate, -50deg)) scale(var(--fitd-pill-scale, 1));
   background-color: var(--pip-color);
-  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  mask: var(--fitd-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
   box-sizing: border-box;
   padding: 1px;
   background-clip: content-box;
 }
-.blades68.crew.sheet .crew-reputation label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .crew-reputation label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
   height: 50px;
   width: 17px;
   margin-right: 5px;
   transition: filter 0.1s;
   cursor: pointer;
 }
-.blades68.crew.sheet .crew-reputation label:last-of-type {
+.fitd.crew.sheet .crew-reputation label:last-of-type {
   margin-right: 0px;
 }
-.blades68.crew.sheet .crew-reputation label[for$="-0"] {
+.fitd.crew.sheet .crew-reputation label[for$="-0"] {
   width: auto;
   height: auto;
   color: #eeefff;
 }
-.blades68.crew.sheet .crew-reputation label[for$="-0"]::before {
+.fitd.crew.sheet .crew-reputation label[for$="-0"]::before {
   content: none;
 }
-.blades68.crew.sheet .crew-reputation label[for$="-0"] i {
+.fitd.crew.sheet .crew-reputation label[for$="-0"] i {
   margin-top: 4px;
 }
-.blades68.crew.sheet .crew-reputation label:hover {
+.fitd.crew.sheet .crew-reputation label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .crew-reputation input {
+.fitd.crew.sheet .crew-reputation input {
   display: none;
 }
-.blades68.crew.sheet .crew-reputation input:checked ~ label {
+.fitd.crew.sheet .crew-reputation input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.crew.sheet .crew-reputation input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .crew-reputation input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.crew.sheet .crew-reputation label.turf-claimed {
+.fitd.crew.sheet .crew-reputation label.turf-claimed {
   opacity: 0.45;
 }
-.blades68.crew.sheet .crew-reputation .turf-claimed-label {
+.fitd.crew.sheet .crew-reputation .turf-claimed-label {
   cursor: pointer;
 }
-.blades68.crew.sheet .turf-container {
+.fitd.crew.sheet .turf-container {
   overflow-x: scroll;
   overflow-y: clip;
 }
-.blades68.crew.sheet .turf-list {
+.fitd.crew.sheet .turf-list {
   display: flex;
   flex-direction: column;
   width: 855px;
 }
-.blades68.crew.sheet .turf-list .turf-row {
+.fitd.crew.sheet .turf-list .turf-row {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
 }
-.blades68.crew.sheet .turf-list .turf-row *:first-child {
+.fitd.crew.sheet .turf-list .turf-row *:first-child {
   margin-left: 0px;
 }
-.blades68.crew.sheet .turf-list .turf-row *:last-child {
+.fitd.crew.sheet .turf-list .turf-row *:last-child {
   margin-right: 0px;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block {
   transition: filter 0.1s;
   cursor: pointer;
   width: 130px;
@@ -1116,55 +1115,55 @@
   margin: 20px;
   flex-grow: initial;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block:hover {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block.turf-selected .connector {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block.turf-selected .connector {
   background-color: #999;
   z-index: 1;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block .connector {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block .connector {
   position: absolute;
   display: block;
   background-color: #aaa;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block .connector.right, .blades68.crew.sheet .turf-list.section-non-editable .turf-block .connector.left {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block .connector.right, .fitd.crew.sheet .turf-list.section-non-editable .turf-block .connector.left {
   width: 40px;
   height: 20px;
   top: 40px;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block .connector.left {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block .connector.left {
   left: -40px;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block .connector.right {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block .connector.right {
   left: 130px;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block .connector.top, .blades68.crew.sheet .turf-list.section-non-editable .turf-block .connector.bottom {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block .connector.top, .fitd.crew.sheet .turf-list.section-non-editable .turf-block .connector.bottom {
   height: 40px;
   width: 20px;
   left: 55px;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block .connector.top {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block .connector.top {
   top: -40px;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block .connector.bottom {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block .connector.bottom {
   top: 100px;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block.turf-selected {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block.turf-selected {
   background-color: #999;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block.turf-highlight {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block.turf-highlight {
   box-shadow: inset 0 0 0 3px #e2571e;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block.turf-base {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block.turf-base {
   cursor: default;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block.turf-base:hover {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block.turf-base:hover {
   filter: none;
   opacity: 1;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block .turf-description {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block .turf-description {
   border: none;
   background: none;
   resize: none;
@@ -1173,16 +1172,16 @@
   min-height: auto;
   font-size: 12px;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block .turf-name {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block .turf-name {
   border: none;
   border-radius: 0px;
   text-align: center;
   font-weight: bold;
 }
-.blades68.crew.sheet .turf-list.section-non-editable .turf-block input[type=checkbox] {
+.fitd.crew.sheet .turf-list.section-non-editable .turf-block input[type=checkbox] {
   transform: scale(1);
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block {
+.fitd.crew.sheet .turf-list.section-editable .turf-block {
   transition: filter 0.1s;
   cursor: pointer;
   width: 130px;
@@ -1192,55 +1191,55 @@
   margin: 20px;
   flex-grow: initial;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block:hover {
+.fitd.crew.sheet .turf-list.section-editable .turf-block:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block.turf-selected .connector {
+.fitd.crew.sheet .turf-list.section-editable .turf-block.turf-selected .connector {
   background-color: #999;
   z-index: 1;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block .connector {
+.fitd.crew.sheet .turf-list.section-editable .turf-block .connector {
   position: absolute;
   display: block;
   background-color: #aaa;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block .connector.right, .blades68.crew.sheet .turf-list.section-editable .turf-block .connector.left {
+.fitd.crew.sheet .turf-list.section-editable .turf-block .connector.right, .fitd.crew.sheet .turf-list.section-editable .turf-block .connector.left {
   width: 40px;
   height: 25px;
   top: 50px;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block .connector.left {
+.fitd.crew.sheet .turf-list.section-editable .turf-block .connector.left {
   left: -40px;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block .connector.right {
+.fitd.crew.sheet .turf-list.section-editable .turf-block .connector.right {
   left: 130px;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block .connector.top, .blades68.crew.sheet .turf-list.section-editable .turf-block .connector.bottom {
+.fitd.crew.sheet .turf-list.section-editable .turf-block .connector.top, .fitd.crew.sheet .turf-list.section-editable .turf-block .connector.bottom {
   height: 40px;
   width: 25px;
   left: 52.5px;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block .connector.top {
+.fitd.crew.sheet .turf-list.section-editable .turf-block .connector.top {
   top: -40px;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block .connector.bottom {
+.fitd.crew.sheet .turf-list.section-editable .turf-block .connector.bottom {
   top: 125px;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block.turf-selected {
+.fitd.crew.sheet .turf-list.section-editable .turf-block.turf-selected {
   background-color: #999;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block.turf-highlight {
+.fitd.crew.sheet .turf-list.section-editable .turf-block.turf-highlight {
   box-shadow: inset 0 0 0 3px #e2571e;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block.turf-base {
+.fitd.crew.sheet .turf-list.section-editable .turf-block.turf-base {
   cursor: default;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block.turf-base:hover {
+.fitd.crew.sheet .turf-list.section-editable .turf-block.turf-base:hover {
   filter: none;
   opacity: 1;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block .turf-description {
+.fitd.crew.sheet .turf-list.section-editable .turf-block .turf-description {
   border: none;
   background: none;
   resize: none;
@@ -1249,16 +1248,16 @@
   min-height: auto;
   font-size: 12px;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block .turf-name {
+.fitd.crew.sheet .turf-list.section-editable .turf-block .turf-name {
   border: none;
   border-radius: 0px;
   text-align: center;
   font-weight: bold;
 }
-.blades68.crew.sheet .turf-list.section-editable .turf-block input[type=checkbox] {
+.fitd.crew.sheet .turf-list.section-editable .turf-block input[type=checkbox] {
   transform: scale(1);
 }
-.blades68.crew.sheet .turf-header {
+.fitd.crew.sheet .turf-header {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1269,12 +1268,12 @@
   font-size: 12px;
   color: #191813;
 }
-.blades68.crew.sheet .turf-header .turf-header-title {
+.fitd.crew.sheet .turf-header .turf-header-title {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-.blades68.crew.sheet .turf-header .turf-header-unlock {
+.fitd.crew.sheet .turf-header .turf-header-unlock {
   display: inline-block;
   width: 12px;
   height: 12px;
@@ -1284,10 +1283,10 @@
   cursor: pointer;
   flex-shrink: 0;
 }
-.blades68.crew.sheet .turf-header .turf-header-unlock.unlocked {
+.fitd.crew.sheet .turf-header .turf-header-unlock.unlocked {
   background: #e2571e;
 }
-.blades68.crew.sheet .turf-header .turf-header-name {
+.fitd.crew.sheet .turf-header .turf-header-name {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1298,69 +1297,69 @@
   padding: 0;
   font-size: 13px;
 }
-.blades68.crew.sheet .turf-header input.turf-header-name {
+.fitd.crew.sheet .turf-header input.turf-header-name {
   width: 100%;
 }
-.blades68.crew.sheet .turf-header .turf-header-unlock-text {
+.fitd.crew.sheet .turf-header .turf-header-unlock-text {
   font-size: 11px;
   color: #666;
 }
-.blades68.crew.sheet .turf-header .turf-header-unlock-text input {
+.fitd.crew.sheet .turf-header .turf-header-unlock-text input {
   width: 100%;
   border: none;
   background: transparent;
   font-size: 11px;
   color: #666;
 }
-.blades68.crew.sheet .turf-header .turf-header-subheader {
+.fitd.crew.sheet .turf-header .turf-header-subheader {
   font-style: italic;
   font-size: 11px;
 }
-.blades68.crew.sheet .turf-header .turf-header-subheader input {
+.fitd.crew.sheet .turf-header .turf-header-subheader input {
   width: 100%;
   border: none;
   background: transparent;
   font-style: italic;
   font-size: 11px;
 }
-.blades68.crew.sheet .turf-header .turf-header-options {
+.fitd.crew.sheet .turf-header .turf-header-options {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 2px;
   font-size: 11px;
 }
-.blades68.crew.sheet .turf-header .turf-header-option {
+.fitd.crew.sheet .turf-header .turf-header-option {
   cursor: pointer;
   font-weight: 400;
 }
-.blades68.crew.sheet .turf-header .turf-header-option.selected {
+.fitd.crew.sheet .turf-header .turf-header-option.selected {
   font-weight: 700;
 }
-.blades68.crew.sheet .turf-header .turf-header-option-sep {
+.fitd.crew.sheet .turf-header .turf-header-option-sep {
   color: #999;
   margin: 0 2px;
 }
-.blades68.crew.sheet .turf-header .turf-header-units {
+.fitd.crew.sheet .turf-header .turf-header-units {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   margin-top: 4px;
 }
-.blades68.crew.sheet .turf-header .turf-header-units-label {
+.fitd.crew.sheet .turf-header .turf-header-units-label {
   font-weight: 700;
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding-top: 2px;
 }
-.blades68.crew.sheet .turf-header .turf-header-units-dots {
+.fitd.crew.sheet .turf-header .turf-header-units-dots {
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
   max-width: 780px;
 }
-.blades68.crew.sheet .turf-header .turf-header-unit {
+.fitd.crew.sheet .turf-header .turf-header-unit {
   display: inline-block;
   width: 10px;
   height: 10px;
@@ -1370,67 +1369,67 @@
   cursor: pointer;
   flex-shrink: 0;
 }
-.blades68.crew.sheet .turf-header .turf-header-unit:nth-child(6n) {
+.fitd.crew.sheet .turf-header .turf-header-unit:nth-child(6n) {
   margin-right: 6px;
 }
-.blades68.crew.sheet .turf-header .turf-header-unit.filled {
+.fitd.crew.sheet .turf-header .turf-header-unit.filled {
   background: #191813;
 }
-.blades68.crew.sheet .crew-hold {
+.fitd.crew.sheet .crew-hold {
   border-top: 3px solid #191813;
   display: flex;
 }
-.blades68.crew.sheet .crew-hold label {
+.fitd.crew.sheet .crew-hold label {
   transition: filter 0.1s;
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68.crew.sheet .crew-hold label {
+  .fitd.crew.sheet .crew-hold label {
     transition: none;
   }
 }
-.blades68.crew.sheet .crew-hold label:hover {
+.fitd.crew.sheet .crew-hold label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .crew-hold label {
+.fitd.crew.sheet .crew-hold label {
   position: relative;
   background-image: none;
 }
-.blades68.crew.sheet .crew-hold label::before {
+.fitd.crew.sheet .crew-hold label::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 50px;
   height: 50px;
-  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--fitd-pill-rotate, -50deg)) scale(var(--fitd-pill-scale, 1));
   background-color: var(--pip-color);
-  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  mask: var(--fitd-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
   box-sizing: border-box;
   padding: 1px;
   background-clip: content-box;
 }
-.blades68.crew.sheet .crew-hold label {
+.fitd.crew.sheet .crew-hold label {
   --pip-color: #666;
   height: 50px;
   width: 17px;
   margin-right: 5px;
 }
-.blades68.crew.sheet .crew-hold label:last-of-type {
+.fitd.crew.sheet .crew-hold label:last-of-type {
   margin-right: 0px;
 }
-.blades68.crew.sheet .crew-hold input {
+.fitd.crew.sheet .crew-hold input {
   display: none;
 }
-.blades68.crew.sheet .crew-hold input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .crew-hold input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.crew.sheet .crew-hold {
+.fitd.crew.sheet .crew-hold {
   width: 221px;
 }
-.blades68.crew.sheet .crew-tier {
+.fitd.crew.sheet .crew-tier {
   background-color: #999;
   height: 33px;
   width: 145px;
@@ -1440,20 +1439,20 @@
   display: flex;
   /* Hide the browser's default checkbox */
 }
-.blades68.crew.sheet .crew-tier label {
+.fitd.crew.sheet .crew-tier label {
   transition: filter 0.1s;
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68.crew.sheet .crew-tier label {
+  .fitd.crew.sheet .crew-tier label {
     transition: none;
   }
 }
-.blades68.crew.sheet .crew-tier label:hover {
+.fitd.crew.sheet .crew-tier label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .crew-tier label:not([for$="-0"]) {
+.fitd.crew.sheet .crew-tier label:not([for$="-0"]) {
   height: 18px;
   width: 18px;
   background-color: #191813;
@@ -1461,84 +1460,84 @@
   border: 2px solid #191813;
   border-radius: 9px;
 }
-.blades68.crew.sheet .crew-tier input {
+.fitd.crew.sheet .crew-tier input {
   display: none;
 }
-.blades68.crew.sheet .crew-tier input:checked ~ label:not([for$="-0"]) {
+.fitd.crew.sheet .crew-tier input:checked ~ label:not([for$="-0"]) {
   border-color: gray;
   background-color: #eeefff;
 }
-.blades68.crew.sheet .crew-tier input:checked + label:not([for$="-0"]) {
+.fitd.crew.sheet .crew-tier input:checked + label:not([for$="-0"]) {
   background-color: #191813;
   border-color: #191813;
 }
-.blades68.crew.sheet .crew-tier > * {
+.fitd.crew.sheet .crew-tier > * {
   margin-right: 5px;
 }
-.blades68.crew.sheet .heat-wanted .small-teeth {
+.fitd.crew.sheet .heat-wanted .small-teeth {
   height: 20px;
 }
-.blades68.crew.sheet .heat-wanted .small-teeth label {
+.fitd.crew.sheet .heat-wanted .small-teeth label {
   height: 100%;
   width: 100%;
   cursor: default;
 }
-.blades68.crew.sheet .experience-clues-container {
+.fitd.crew.sheet .experience-clues-container {
   width: 340px;
   font-size: 12px;
 }
-.blades68.crew.sheet .experience-clues-container .experience-clues-description {
+.fitd.crew.sheet .experience-clues-container .experience-clues-description {
   font-weight: bold;
 }
-.blades68.crew.sheet .experience-clues-container .experience-clues {
+.fitd.crew.sheet .experience-clues-container .experience-clues {
   font-style: italic;
 }
-.blades68.crew.sheet .edgeflaw input {
+.fitd.crew.sheet .edgeflaw input {
   display: none;
 }
-.blades68.crew.sheet .edgeflaw input:checked + label {
+.fitd.crew.sheet .edgeflaw input:checked + label {
   color: red;
 }
-.blades68.crew.sheet .gang-expert-type-selector .gang-type-boxes {
+.fitd.crew.sheet .gang-expert-type-selector .gang-type-boxes {
   flex-wrap: wrap;
 }
-.blades68.crew.sheet .cohorts {
+.fitd.crew.sheet .cohorts {
   flex-wrap: wrap;
 }
-.blades68.crew.sheet .cohorts .cohort-block-wrapper {
+.fitd.crew.sheet .cohorts .cohort-block-wrapper {
   width: 400px;
 }
-.blades68.crew.sheet .cohorts .label-stripe {
+.fitd.crew.sheet .cohorts .label-stripe {
   align-items: center;
   cursor: pointer;
   margin-bottom: 0px;
   padding-top: 0px;
   padding-bottom: 0px;
 }
-.blades68.crew.sheet .cohorts .item-control {
+.fitd.crew.sheet .cohorts .item-control {
   flex-grow: 0;
 }
-.blades68.crew.sheet .cohorts .cohort-body img {
+.fitd.crew.sheet .cohorts .cohort-body img {
   border: 2px solid #191813;
   width: 1.75rem;
   height: 1.75rem;
   border-top: none;
 }
-.blades68.crew.sheet .cohorts .cohort-body > div {
+.fitd.crew.sheet .cohorts .cohort-body > div {
   margin-bottom: 10px;
 }
-.blades68.crew.sheet .cohorts .cohort-block-harm {
+.fitd.crew.sheet .cohorts .cohort-block-harm {
   justify-content: space-around;
 }
-.blades68.crew.sheet .cohorts .cohort-block-harm input[type=radio] {
+.fitd.crew.sheet .cohorts .cohort-block-harm input[type=radio] {
   display: none;
 }
-.blades68.crew.sheet .cohorts .cohort-block-harm input[type=radio]:checked + label {
+.fitd.crew.sheet .cohorts .cohort-block-harm input[type=radio]:checked + label {
   color: #eeefff;
   font-weight: bold;
   background-color: #191813;
 }
-.blades68.crew.sheet .cohorts .cohort-block-harm label {
+.fitd.crew.sheet .cohorts .cohort-block-harm label {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1549,7 +1548,7 @@
   padding: 0 5px;
   text-align: center;
 }
-.blades68.crew.sheet .class-name {
+.fitd.crew.sheet .class-name {
   width: 412px;
   height: 120px;
   display: flex;
@@ -1559,154 +1558,154 @@
   text-transform: uppercase;
   border: 3px solid #191813;
 }
-.blades68.crew.sheet .class-name .big-name {
+.fitd.crew.sheet .class-name .big-name {
   font-weight: bold;
   font-family: Kirsty, serif;
 }
-.blades68.crew.sheet .class-name .big-description {
+.fitd.crew.sheet .class-name .big-description {
   font-size: 20px;
   font-family: "Crimson Text", serif;
-  color: var(--b68-ink, #191813);
+  color: var(--fitd-ink, #191813);
 }
-.blades68.crew.sheet .big-teeth-section {
+.fitd.crew.sheet .big-teeth-section {
   border-top: 3px solid #191813;
   display: flex;
   flex-direction: row;
   margin-bottom: 0px;
 }
-.blades68.crew.sheet .big-teeth-section > * {
+.fitd.crew.sheet .big-teeth-section > * {
   margin-right: 10px;
 }
-.blades68.crew.sheet .big-teeth-section > *:last-child {
+.fitd.crew.sheet .big-teeth-section > *:last-child {
   margin-right: 0px;
 }
-.blades68.crew.sheet .big-teeth-section:last-child {
+.fitd.crew.sheet .big-teeth-section:last-child {
   margin-right: 0px;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth {
+.fitd.crew.sheet .big-teeth-section .big-teeth {
   display: flex;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth label {
+.fitd.crew.sheet .big-teeth-section .big-teeth label {
   position: relative;
   background-image: none;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth label::before {
+.fitd.crew.sheet .big-teeth-section .big-teeth label::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 50px;
   height: 50px;
-  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--fitd-pill-rotate, -50deg)) scale(var(--fitd-pill-scale, 1));
   background-color: var(--pip-color);
-  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  mask: var(--fitd-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
   box-sizing: border-box;
   padding: 1px;
   background-clip: content-box;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .big-teeth-section .big-teeth label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
   height: 50px;
   width: 17px;
   margin-right: 5px;
   transition: filter 0.1s;
   cursor: pointer;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth label:last-of-type {
+.fitd.crew.sheet .big-teeth-section .big-teeth label:last-of-type {
   margin-right: 0px;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth label[for$="-0"] {
+.fitd.crew.sheet .big-teeth-section .big-teeth label[for$="-0"] {
   width: auto;
   height: auto;
   color: #eeefff;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth label[for$="-0"]::before {
+.fitd.crew.sheet .big-teeth-section .big-teeth label[for$="-0"]::before {
   content: none;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth label[for$="-0"] i {
+.fitd.crew.sheet .big-teeth-section .big-teeth label[for$="-0"] i {
   margin-top: 4px;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth label:hover {
+.fitd.crew.sheet .big-teeth-section .big-teeth label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth input {
+.fitd.crew.sheet .big-teeth-section .big-teeth input {
   display: none;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth input:checked ~ label {
+.fitd.crew.sheet .big-teeth-section .big-teeth input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.crew.sheet .big-teeth-section .big-teeth input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .big-teeth-section .big-teeth input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.crew.sheet .big-teeth-section {
+.fitd.crew.sheet .big-teeth-section {
   /* Trauma */
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap {
   display: flex;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label {
   position: relative;
   background-image: none;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label::before {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 50px;
   height: 50px;
-  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--fitd-pill-rotate, -50deg)) scale(var(--fitd-pill-scale, 1));
   background-color: var(--pip-color);
-  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  mask: var(--fitd-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
   box-sizing: border-box;
   padding: 1px;
   background-clip: content-box;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
   height: 50px;
   width: 17px;
   margin-right: 5px;
   cursor: not-allowed;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label:last-of-type {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label:last-of-type {
   margin-right: 0px;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
   width: auto;
   height: auto;
   color: #eeefff;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"]::before {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"]::before {
   content: none;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] i {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] i {
   margin-top: 4px;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap input {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap input {
   display: none;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked ~ label {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap {
   flex-direction: column;
 }
-.blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap .small-teeth {
+.fitd.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap .small-teeth {
   display: flex;
   flex-direction: row;
 }
-.blades68.crew.sheet .big-teeth-section .trauma-list {
+.fitd.crew.sheet .big-teeth-section .trauma-list {
   display: flex;
   flex-wrap: wrap;
 }
-.blades68.crew.sheet .big-teeth-section .trauma-list label {
+.fitd.crew.sheet .big-teeth-section .trauma-list label {
   cursor: pointer;
   font-size: 19px;
   -webkit-user-select: none;
@@ -1718,28 +1717,28 @@
   cursor: pointer;
   /* Hide the browser's default checkbox */
 }
-.blades68.crew.sheet .big-teeth-section .trauma-list label:hover {
+.fitd.crew.sheet .big-teeth-section .trauma-list label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.crew.sheet .big-teeth-section .trauma-list label input {
+.fitd.crew.sheet .big-teeth-section .trauma-list label input {
   display: none;
 }
-.blades68.crew.sheet .big-teeth-section .trauma-list label input:checked ~ .checkmark {
+.fitd.crew.sheet .big-teeth-section .trauma-list label input:checked ~ .checkmark {
   color: red;
 }
-.blades68.crew.sheet .big-teeth-section .trauma-list label .checkmark {
+.fitd.crew.sheet .big-teeth-section .trauma-list label .checkmark {
   text-decoration: none;
   font-weight: bold;
 }
-.blades68.crew.sheet .big-teeth-section .trauma-list {
+.fitd.crew.sheet .big-teeth-section .trauma-list {
   justify-content: space-between;
   align-items: flex-start;
 }
-.blades68.crew.sheet header {
+.fitd.crew.sheet header {
   margin-bottom: 10px;
 }
-.blades68.actor.pc {
+.fitd.actor.pc {
   /*
   *  Elements that can be changed will hint this by dimming and fading a little on hover
   */
@@ -1774,7 +1773,7 @@
    * empty. The icon is drawn on a ::before square sized to the label height, so it
    * can be rotated without rotating the clickable label box.
    *
-   * The pill pip reads its icon, angle and scale from --b68-pill-* custom
+   * The pill pip reads its icon, angle and scale from --fitd-pill-* custom
    * properties so a sheet class can swap it (see sharp-icons.scss).
    */
   /*
@@ -1787,161 +1786,161 @@
    * Custom Radio Round
    */
 }
-.blades68.actor.pc * .name-alias img.portrait {
+.fitd.actor.pc * .name-alias img.portrait {
   max-width: 200px;
   max-height: 200px;
   width: auto;
   height: auto;
 }
-.blades68.actor.pc * .tab[data-tab] {
+.fitd.actor.pc * .tab[data-tab] {
   display: none;
 }
-.blades68.actor.pc * .tab[data-tab].active {
+.fitd.actor.pc * .tab[data-tab].active {
   display: block;
 }
-.blades68.actor.pc * form.actor-sheet {
+.fitd.actor.pc * form.actor-sheet {
   padding: 20px;
 }
-.blades68.actor.pc * .big-teeth-section {
+.fitd.actor.pc * .big-teeth-section {
   border-top: 3px solid #191813;
   display: flex;
   flex-direction: row;
   margin-bottom: 0px;
   margin-top: 10px;
 }
-.blades68.actor.pc * .big-teeth-section > * {
+.fitd.actor.pc * .big-teeth-section > * {
   margin-right: 10px;
 }
-.blades68.actor.pc * .big-teeth-section > *:last-child {
+.fitd.actor.pc * .big-teeth-section > *:last-child {
   margin-right: 0px;
 }
-.blades68.actor.pc * .big-teeth-section:last-child {
+.fitd.actor.pc * .big-teeth-section:last-child {
   margin-right: 0px;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth {
+.fitd.actor.pc * .big-teeth-section .big-teeth {
   display: flex;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth label {
+.fitd.actor.pc * .big-teeth-section .big-teeth label {
   position: relative;
   background-image: none;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth label::before {
+.fitd.actor.pc * .big-teeth-section .big-teeth label::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 35px;
   height: 35px;
-  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--fitd-pill-rotate, -50deg)) scale(var(--fitd-pill-scale, 1));
   background-color: var(--pip-color);
-  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  mask: var(--fitd-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
   box-sizing: border-box;
   padding: 1px;
   background-clip: content-box;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.pc * .big-teeth-section .big-teeth label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
   height: 35px;
   width: 15px;
   margin-right: 5px;
   transition: filter 0.1s;
   cursor: pointer;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth label:last-of-type {
+.fitd.actor.pc * .big-teeth-section .big-teeth label:last-of-type {
   margin-right: 0px;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth label[for$="-0"] {
+.fitd.actor.pc * .big-teeth-section .big-teeth label[for$="-0"] {
   width: auto;
   height: auto;
   color: #eeefff;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth label[for$="-0"]::before {
+.fitd.actor.pc * .big-teeth-section .big-teeth label[for$="-0"]::before {
   content: none;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth label[for$="-0"] i {
+.fitd.actor.pc * .big-teeth-section .big-teeth label[for$="-0"] i {
   margin-top: 4px;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth label:hover {
+.fitd.actor.pc * .big-teeth-section .big-teeth label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth input {
+.fitd.actor.pc * .big-teeth-section .big-teeth input {
   display: none;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth input:checked ~ label {
+.fitd.actor.pc * .big-teeth-section .big-teeth input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.actor.pc * .big-teeth-section .big-teeth input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.pc * .big-teeth-section .big-teeth input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.actor.pc * .big-teeth-section {
+.fitd.actor.pc * .big-teeth-section {
   /* Trauma */
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap {
   display: flex;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label {
   position: relative;
   background-image: none;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label::before {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 35px;
   height: 35px;
-  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--fitd-pill-rotate, -50deg)) scale(var(--fitd-pill-scale, 1));
   background-color: var(--pip-color);
-  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  mask: var(--fitd-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
   box-sizing: border-box;
   padding: 1px;
   background-clip: content-box;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label {
   --pip-color: #666;
   height: 35px;
   width: 15px;
   margin-right: 5px;
   cursor: not-allowed;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label:last-of-type {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label:last-of-type {
   margin-right: 0px;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
   width: auto;
   height: auto;
   color: #eeefff;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"]::before {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"]::before {
   content: none;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] i {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] i {
   margin-top: 4px;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap input {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap input {
   display: none;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked ~ label {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked + label {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked + label {
   --pip-color: #666;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap {
   flex-direction: column;
 }
-.blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap .small-teeth {
+.fitd.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap .small-teeth {
   display: flex;
   flex-direction: row;
 }
-.blades68.actor.pc * .big-teeth-section .trauma-list {
+.fitd.actor.pc * .big-teeth-section .trauma-list {
   display: flex;
   flex-wrap: wrap;
 }
-.blades68.actor.pc * .big-teeth-section .trauma-list label {
+.fitd.actor.pc * .big-teeth-section .trauma-list label {
   cursor: pointer;
   font-size: 19px;
   -webkit-user-select: none;
@@ -1953,138 +1952,138 @@
   cursor: pointer;
   /* Hide the browser's default checkbox */
 }
-.blades68.actor.pc * .big-teeth-section .trauma-list label:hover {
+.fitd.actor.pc * .big-teeth-section .trauma-list label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.actor.pc * .big-teeth-section .trauma-list label input {
+.fitd.actor.pc * .big-teeth-section .trauma-list label input {
   display: none;
 }
-.blades68.actor.pc * .big-teeth-section .trauma-list label input:checked ~ .checkmark {
+.fitd.actor.pc * .big-teeth-section .trauma-list label input:checked ~ .checkmark {
   color: red;
 }
-.blades68.actor.pc * .big-teeth-section .trauma-list label .checkmark {
+.fitd.actor.pc * .big-teeth-section .trauma-list label .checkmark {
   text-decoration: none;
   font-weight: bold;
 }
-.blades68.actor.pc * .big-teeth-section .trauma-list {
+.fitd.actor.pc * .big-teeth-section .trauma-list {
   justify-content: space-between;
   align-items: flex-start;
 }
-.blades68.actor.pc * .character-stress label[for$="-0"] {
+.fitd.actor.pc * .character-stress label[for$="-0"] {
   margin-right: 0px;
 }
-.blades68.actor.pc * .character-stress label.bitd-stress-pulse {
+.fitd.actor.pc * .character-stress label.bitd-stress-pulse {
   animation: bitd-stress-vibrate 0.3s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68.actor.pc * .character-stress label.bitd-stress-pulse {
+  .fitd.actor.pc * .character-stress label.bitd-stress-pulse {
     animation: none;
   }
 }
-.blades68.actor.pc * .abilities .item-name,
-.blades68.actor.pc * .loadout .item-name {
+.fitd.actor.pc * .abilities .item-name,
+.fitd.actor.pc * .loadout .item-name {
   width: 100px;
 }
-.blades68.actor.pc * .abilities .item-body,
-.blades68.actor.pc * .loadout .item-body {
+.fitd.actor.pc * .abilities .item-body,
+.fitd.actor.pc * .loadout .item-body {
   width: auto;
 }
-.blades68.actor.pc * .abilities .item-description,
-.blades68.actor.pc * .loadout .item-description {
+.fitd.actor.pc * .abilities .item-description,
+.fitd.actor.pc * .loadout .item-description {
   width: 260px;
 }
-.blades68.actor.pc * .abilities .label-stripe p:first-child {
+.fitd.actor.pc * .abilities .label-stripe p:first-child {
   margin-right: 10px;
 }
-.blades68.actor.pc * .loadout .item-add-popup {
+.fitd.actor.pc * .loadout .item-add-popup {
   margin-left: 10px;
   cursor: pointer;
   display: flex;
 }
-.blades68.actor.pc * .teeth-experience {
+.fitd.actor.pc * .teeth-experience {
   display: flex;
 }
-.blades68.actor.pc * .teeth-experience label {
+.fitd.actor.pc * .teeth-experience label {
   position: relative;
   background-image: none;
 }
-.blades68.actor.pc * .teeth-experience label::before {
+.fitd.actor.pc * .teeth-experience label::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 25px;
   height: 25px;
-  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--fitd-pill-rotate, -50deg)) scale(var(--fitd-pill-scale, 1));
   background-color: var(--pip-color);
-  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  mask: var(--fitd-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
   box-sizing: border-box;
   padding: 1px;
   background-clip: content-box;
 }
-.blades68.actor.pc * .teeth-experience label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.pc * .teeth-experience label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
   height: 25px;
   width: 15px;
   margin-right: 5px;
   transition: filter 0.1s;
   cursor: pointer;
 }
-.blades68.actor.pc * .teeth-experience label:last-of-type {
+.fitd.actor.pc * .teeth-experience label:last-of-type {
   margin-right: 0px;
 }
-.blades68.actor.pc * .teeth-experience label[for$="-0"] {
+.fitd.actor.pc * .teeth-experience label[for$="-0"] {
   width: auto;
   height: auto;
   color: #eeefff;
 }
-.blades68.actor.pc * .teeth-experience label[for$="-0"]::before {
+.fitd.actor.pc * .teeth-experience label[for$="-0"]::before {
   content: none;
 }
-.blades68.actor.pc * .teeth-experience label[for$="-0"] i {
+.fitd.actor.pc * .teeth-experience label[for$="-0"] i {
   margin-top: 4px;
 }
-.blades68.actor.pc * .teeth-experience label:hover {
+.fitd.actor.pc * .teeth-experience label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.actor.pc * .teeth-experience input {
+.fitd.actor.pc * .teeth-experience input {
   display: none;
 }
-.blades68.actor.pc * .teeth-experience input:checked ~ label {
+.fitd.actor.pc * .teeth-experience input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.actor.pc * .teeth-experience input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.pc * .teeth-experience input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.actor.pc * .teeth-experience {
+.fitd.actor.pc * .teeth-experience {
   position: absolute;
   top: 0px;
   right: 10px;
 }
-.blades68.actor.pc * .harm-armor {
+.fitd.actor.pc * .harm-armor {
   display: flex;
 }
-.blades68.actor.pc * .harm-armor .character-harm {
+.fitd.actor.pc * .harm-armor .character-harm {
   width: 100%;
 }
-.blades68.actor.pc * .harm-armor .character-harm table {
+.fitd.actor.pc * .harm-armor .character-harm table {
   width: 100%;
 }
-.blades68.actor.pc * .harm-armor .character-harm table th {
+.fitd.actor.pc * .harm-armor .character-harm table th {
   background-color: #191813;
   color: #eeefff;
 }
-.blades68.actor.pc * .harm-armor .character-harm table input[type=text] {
+.fitd.actor.pc * .harm-armor .character-harm table input[type=text] {
   width: 100%;
 }
-.blades68.actor.pc * .harm-armor .character-health-clock {
+.fitd.actor.pc * .harm-armor .character-health-clock {
   margin: 0 auto;
   position: relative;
 }
-.blades68.actor.pc * .harm-armor .character-health-clock .blades-clock {
+.fitd.actor.pc * .harm-armor .character-health-clock .blades-clock {
   position: relative;
   padding: 0;
   width: 88px;
@@ -2094,7 +2093,7 @@
   overflow: hidden;
   background-size: cover;
 }
-.blades68.actor.pc * .harm-armor .character-health-clock .blades-clock label {
+.fitd.actor.pc * .harm-armor .character-health-clock .blades-clock label {
   overflow: hidden;
   position: absolute;
   top: -50%;
@@ -2106,137 +2105,137 @@
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68.actor.pc * .harm-armor .character-health-clock .blades-clock label {
+  .fitd.actor.pc * .harm-armor .character-health-clock .blades-clock label {
     transition: none;
   }
 }
-.blades68.actor.pc * .harm-armor .character-health-clock .blades-clock label:hover {
+.fitd.actor.pc * .harm-armor .character-health-clock .blades-clock label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.actor.pc * .harm-armor .character-health-clock .blades-clock input {
+.fitd.actor.pc * .harm-armor .character-health-clock .blades-clock input {
   position: absolute;
   display: none;
 }
-.blades68.actor.pc * .harm-armor .character-health-clock .blades-clock input[value="0"] {
+.fitd.actor.pc * .harm-armor .character-health-clock .blades-clock input[value="0"] {
   display: none;
 }
-.blades68.actor.pc * .harm-armor .character-health-clock .blades-clock *:nth-child(3) {
+.fitd.actor.pc * .harm-armor .character-health-clock .blades-clock *:nth-child(3) {
   transform: rotate(0deg) skewY(180deg);
 }
-.blades68.actor.pc * .harm-armor .character-health-clock .blades-clock *:nth-child(5) {
+.fitd.actor.pc * .harm-armor .character-health-clock .blades-clock *:nth-child(5) {
   transform: rotate(90deg) skewY(180deg);
 }
-.blades68.actor.pc * .harm-armor .character-health-clock .blades-clock *:nth-child(7) {
+.fitd.actor.pc * .harm-armor .character-health-clock .blades-clock *:nth-child(7) {
   transform: rotate(180deg) skewY(180deg);
 }
-.blades68.actor.pc * .harm-armor .character-health-clock .blades-clock *:nth-child(9) {
+.fitd.actor.pc * .harm-armor .character-health-clock .blades-clock *:nth-child(9) {
   transform: rotate(270deg) skewY(180deg);
 }
-.blades68.actor.pc * .harm-armor .character-armor-uses div {
+.fitd.actor.pc * .harm-armor .character-armor-uses div {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
-.blades68.actor.pc * .harm-armor .character-armor-uses .special-uses {
+.fitd.actor.pc * .harm-armor .character-armor-uses .special-uses {
   display: flex;
   flex-direction: row;
 }
-.blades68.actor.pc * .attributes {
+.fitd.actor.pc * .attributes {
   display: flex;
   flex-direction: column;
   width: 200px;
 }
-.blades68.actor.pc * .attributes .stripe {
+.fitd.actor.pc * .attributes .stripe {
   background-color: #191813;
   color: #eeefff;
   font-size: 17px;
   padding-left: 5px;
 }
-.blades68.actor.pc * .attributes .attribute-label,
-.blades68.actor.pc * .attributes .attribute-skill-label {
+.fitd.actor.pc * .attributes .attribute-label,
+.fitd.actor.pc * .attributes .attribute-skill-label {
   font-weight: bold;
   text-transform: uppercase;
 }
-.blades68.actor.pc * .attributes .on-black-banner {
+.fitd.actor.pc * .attributes .on-black-banner {
   color: white;
 }
-.blades68.actor.pc * .attributes .attribute-skill-label {
+.fitd.actor.pc * .attributes .attribute-skill-label {
   letter-spacing: 1.5px;
 }
-.blades68.actor.pc * .attributes .attributes-exp {
+.fitd.actor.pc * .attributes .attributes-exp {
   position: relative;
   margin-bottom: 10px;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body {
   display: flex;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body label {
   position: relative;
   background-image: none;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label::before {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body label::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 26px;
   height: 26px;
-  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--fitd-pill-rotate, -50deg)) scale(var(--fitd-pill-scale, 1));
   background-color: var(--pip-color);
-  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  mask: var(--fitd-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
   box-sizing: border-box;
   padding: 1px;
   background-clip: content-box;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
   height: 26px;
   width: 15px;
   margin-right: 5px;
   transition: filter 0.1s;
   cursor: pointer;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label:last-of-type {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body label:last-of-type {
   margin-right: 0px;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label[for$="-0"] {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body label[for$="-0"] {
   width: auto;
   height: auto;
   color: #eeefff;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label[for$="-0"]::before {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body label[for$="-0"]::before {
   content: none;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label[for$="-0"] i {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body label[for$="-0"] i {
   margin-top: 4px;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label:hover {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body input {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body input {
   display: none;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body input:checked ~ label {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body {
+.fitd.actor.pc * .attributes .attributes-exp .stripe-tooth-body {
   position: absolute;
   top: 0px;
   right: 1px;
 }
-.blades68.actor.pc * .attributes .attributes-container {
+.fitd.actor.pc * .attributes .attributes-container {
   display: flex;
   margin: 3px 0px;
   display: flex;
   /* Hide the browser's default checkbox */
 }
-.blades68.actor.pc * .attributes .attributes-container label {
+.fitd.actor.pc * .attributes .attributes-container label {
   height: 15px;
   width: 15px;
   background-color: green;
@@ -2246,7 +2245,7 @@
   transition: filter 0.1s;
   cursor: pointer;
 }
-.blades68.actor.pc * .attributes .attributes-container label[for$="-0"] {
+.fitd.actor.pc * .attributes .attributes-container label[for$="-0"] {
   height: 5px;
   width: 5px;
   border-radius: 24px;
@@ -2254,73 +2253,72 @@
   background-color: red !important;
   margin-right: 0px;
 }
-.blades68.actor.pc * .attributes .attributes-container label:hover {
+.fitd.actor.pc * .attributes .attributes-container label:hover {
   filter: brightness(0.7);
   opacity: 0.7;
 }
-.blades68.actor.pc * .attributes .attributes-container input {
+.fitd.actor.pc * .attributes .attributes-container input {
   display: none;
 }
-.blades68.actor.pc * .attributes .attributes-container input:checked ~ label {
+.fitd.actor.pc * .attributes .attributes-container input:checked ~ label {
   background-color: #eeefff;
 }
-.blades68.actor.pc * .attributes .attributes-container input:checked + label {
+.fitd.actor.pc * .attributes .attributes-container input:checked + label {
   transition: filter 0.1s;
   cursor: pointer;
   background-color: green;
 }
-.blades68.actor.pc * .attributes .attributes-container input:checked + label:hover {
+.fitd.actor.pc * .attributes .attributes-container input:checked + label:hover {
   filter: brightness(0.7);
   opacity: 0.7;
 }
-.blades68.actor.pc * .attributes .attributes-container * {
+.fitd.actor.pc * .attributes .attributes-container * {
   margin-right: 5px;
 }
-.blades68.actor.pc * .item {
+.fitd.actor.pc * .item {
   justify-content: space-between;
 }
-.blades68.actor.pc * .item .item-body {
+.fitd.actor.pc * .item .item-body {
   margin-bottom: 10px;
 }
-.blades68.actor.pc * .item .item-body * {
+.fitd.actor.pc * .item .item-body * {
   margin-right: 10px;
 }
-.blades68.actor.pc * .item .item-body .item-description {
+.fitd.actor.pc * .item .item-body .item-description {
   font-style: italic;
   text-align: justify;
 }
-.blades68.actor.pc * .item div {
+.fitd.actor.pc * .item div {
   flex-grow: 2;
 }
-.blades68.actor.pc * .item .item-control {
+.fitd.actor.pc * .item .item-control {
   flex-grow: 1;
 }
-.blades68.actor.pc * .item .item-body,
-.blades68.actor.pc * .item .item-class-label {
+.fitd.actor.pc * .item .item-body,
+.fitd.actor.pc * .item .item-class-label {
   width: 100px;
 }
-.blades68.actor.pc * .item-class-label {
+.fitd.actor.pc * .item-class-label {
   margin-bottom: 10px;
 }
-.blades68.actor.pc * .name,
-.blades68.actor.pc * .lair,
-.blades68.actor.pc * .alias {
+.fitd.actor.pc * .name,
+.fitd.actor.pc * .lair,
+.fitd.actor.pc * .alias {
   margin-bottom: 10px;
 }
-.blades68.actor.pc * {
+.fitd.actor.pc * {
   /*
    * Coin / stack pips. The money-stack SVG is used as a mask so its color comes
    * from --pip-color: filled up to the checked value, empty after it.
-   * The icon follows the Blades68Mode setting via --b68-coin-icon (see
-   * coin-icons.scss): meat in Dogs in the Bark, gold bar in Blades in the Dark.
+   * Swap the icon with --fitd-coin-icon (see coin-icons.scss).
    */
 }
-.blades68.actor.pc * .coins {
+.fitd.actor.pc * .coins {
   display: flex;
   flex-wrap: wrap;
 }
-.blades68.actor.pc * .coins label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.pc * .coins label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
   height: 20px;
   width: 20px;
   border: none;
@@ -2329,35 +2327,35 @@
   vertical-align: middle;
   background-image: none;
   background-color: var(--pip-color);
-  mask: var(--b68-coin-icon, url("assets/icons/money-stack.svg")) no-repeat center/contain;
+  mask: var(--fitd-coin-icon, url("assets/icons/money-stack.svg")) no-repeat center/contain;
   transition: filter 0.2s;
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68.actor.pc * .coins label {
+  .fitd.actor.pc * .coins label {
     transition: none;
   }
 }
-.blades68.actor.pc * .coins label:hover {
+.fitd.actor.pc * .coins label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.actor.pc * .coins input {
+.fitd.actor.pc * .coins input {
   display: none;
 }
-.blades68.actor.pc * .coins input:checked ~ label {
+.fitd.actor.pc * .coins input:checked ~ label {
   --pip-color: #666;
 }
-.blades68.actor.pc * .coins input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.pc * .coins input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.actor.pc * .coins.coins-hands {
+.fitd.actor.pc * .coins.coins-hands {
   width: 46px;
 }
-.blades68.actor.pc * .coins.coins-stashed {
+.fitd.actor.pc * .coins.coins-stashed {
   width: 230px;
 }
-.blades68.actor.pc * .header_subline .trait-line {
+.fitd.actor.pc * .header_subline .trait-line {
   flex-wrap: wrap;
   align-items: center;
   border-bottom: 1px solid #191813;
@@ -2367,7 +2365,7 @@
   margin-top: 4px;
   justify-content: flex-start;
 }
-.blades68.actor.pc * .header_subline .trait-line > .item-block {
+.fitd.actor.pc * .header_subline .trait-line > .item-block {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -2375,69 +2373,70 @@
   margin: 5px;
   margin-bottom: 0;
 }
-.blades68.actor.pc * .header_subline .trait-line .item,
-.blades68.actor.pc * .header_subline .trait-line .item-body,
-.blades68.actor.pc * .header_subline .trait-line .item-class-label,
-.blades68.actor.pc * .header_subline .trait-line .open-friend,
-.blades68.actor.pc * .header_subline .trait-line .item-control,
-.blades68.actor.pc * .header_subline .trait-line .crew-delete {
+.fitd.actor.pc * .header_subline .trait-line .item,
+.fitd.actor.pc * .header_subline .trait-line .item-body,
+.fitd.actor.pc * .header_subline .trait-line .item-class-label,
+.fitd.actor.pc * .header_subline .trait-line .open-friend,
+.fitd.actor.pc * .header_subline .trait-line .item-control,
+.fitd.actor.pc * .header_subline .trait-line .crew-delete {
   display: flex;
   align-items: center;
   margin-bottom: 0;
   width: auto;
 }
-.blades68.actor.pc * .header_subline .trait-line .item-control,
-.blades68.actor.pc * .header_subline .trait-line .crew-delete {
+.fitd.actor.pc * .header_subline .trait-line .item-control,
+.fitd.actor.pc * .header_subline .trait-line .crew-delete {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease-in-out;
 }
-.blades68.actor.pc * .header_subline .trait-line:hover .item-control,
-.blades68.actor.pc * .header_subline .trait-line:hover .crew-delete {
+.fitd.actor.pc * .header_subline .trait-line:hover .item-control,
+.fitd.actor.pc * .header_subline .trait-line:hover .crew-delete {
   opacity: 1;
   pointer-events: auto;
 }
-.blades68.actor.pc * .header_subline .trait-line .subheader-item {
+.fitd.actor.pc * .header_subline .trait-line .subheader-item {
   height: auto;
 }
-.blades68.actor.pc * .header_subline .trait-line img {
+.fitd.actor.pc * .header_subline .trait-line img {
   display: block;
 }
-.blades68.actor.pc * .header-identity {
+.fitd.actor.pc * .header-identity {
   align-items: flex-start;
   gap: 6px;
 }
-.blades68.actor.pc * .header-identity .header-identity-text {
+.fitd.actor.pc * .header-identity .header-identity-text {
   flex: 1;
   min-width: 0;
 }
-.blades68.actor.pc * .pronouns-line,
-.blades68.actor.pc * .look-line {
+.fitd.actor.pc * .pronouns-line,
+.fitd.actor.pc * .look-line {
   margin-bottom: 4px;
 }
-.blades68.actor.pc * .pronouns-line input,
-.blades68.actor.pc * .look-line input {
+.fitd.actor.pc * .pronouns-line input,
+.fitd.actor.pc * .look-line input {
   width: 100%;
   font-style: italic;
   border: 0;
   background: none;
 }
-.blades68.actor.pc * .ability-short-list {
+.fitd.actor.pc * .ability-short-list {
   font-weight: bold;
   margin-bottom: 6px;
 }
-.blades68.actor.pc * .attributes-row .attributes {
+.fitd.actor.pc * .attributes-row .attributes {
   flex-direction: row;
+  flex-wrap: wrap;
   width: auto;
   gap: 10px;
 }
-.blades68.actor.pc * .attributes-row .attributes .attribute {
-  flex: 1;
+.fitd.actor.pc * .attributes-row .attributes .attribute {
+  flex: 1 1 160px;
 }
-.blades68.actor.pc * .section-block {
+.fitd.actor.pc * .section-block {
   margin-bottom: 10px;
 }
-.blades68.actor.pc * .section-block .section-header {
+.fitd.actor.pc * .section-block .section-header {
   text-transform: uppercase;
   background-color: #191813;
   color: #eeefff;
@@ -2449,47 +2448,47 @@
   gap: 8px;
   margin-bottom: 4px;
 }
-.blades68.actor.pc * .section-block .section-header span:first-child {
+.fitd.actor.pc * .section-block .section-header span:first-child {
   flex-grow: 1;
 }
-.blades68.actor.pc * .section-block .section-header a {
+.fitd.actor.pc * .section-block .section-header a {
   color: #eeefff;
 }
-.blades68.actor.pc * .section-block .section-body {
+.fitd.actor.pc * .section-block .section-body {
   padding: 4px 2px;
 }
-.blades68.actor.pc * .playbook-columns {
+.fitd.actor.pc * .playbook-columns {
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 10px;
   align-items: start;
   margin-top: 10px;
 }
-.blades68.actor.pc * .playbook-columns .col-abilities,
-.blades68.actor.pc * .playbook-columns .col-notes {
+.fitd.actor.pc * .playbook-columns .col-abilities,
+.fitd.actor.pc * .playbook-columns .col-notes {
   display: flex;
   flex-direction: column;
 }
-.blades68.actor.pc * .special-abilities-panel .hint {
+.fitd.actor.pc * .special-abilities-panel .hint {
   font-style: italic;
   color: #999;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities {
+.fitd.actor.pc * .special-abilities-panel .other-abilities {
   margin-top: 10px;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item {
   align-items: flex-start;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-control {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item .item-control {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease-in-out;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item:hover .item-control, .blades68.actor.pc * .special-abilities-panel .other-abilities .item:focus-within .item-control {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item:hover .item-control, .fitd.actor.pc * .special-abilities-panel .other-abilities .item:focus-within .item-control {
   opacity: 1;
   pointer-events: auto;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-controls-stack {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item .item-controls-stack {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2497,94 +2496,94 @@
   flex: 0 0 auto;
   margin-left: 6px;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-controls-stack .item-control {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item .item-controls-stack .item-control {
   margin-left: 0;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-name-row {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item .item-name-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 6px;
   margin-bottom: 2px;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-name-row .item-name {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item .item-name-row .item-name {
   margin: 0;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-name-row .ability-uses-text {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item .item-name-row .ability-uses-text {
   font-size: 13px;
   font-weight: normal;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item .ability-uses {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item .ability-uses {
   display: flex;
   gap: 2px;
   flex-shrink: 0;
   align-items: center;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item .ability-uses input[type=checkbox] {
+.fitd.actor.pc * .special-abilities-panel .other-abilities .item .ability-uses input[type=checkbox] {
   margin: 0;
 }
-.blades68.actor.pc * .items-panel .section-header .load-fraction {
+.fitd.actor.pc * .items-panel .section-header .load-fraction {
   white-space: nowrap;
 }
-.blades68.actor.pc * .items-panel .section-header .load-fraction.over-load {
+.fitd.actor.pc * .items-panel .section-header .load-fraction.over-load {
   color: #b02020;
   font-weight: bold;
 }
-.blades68.actor.pc * .items-panel .section-header .load-bonus {
+.fitd.actor.pc * .items-panel .section-header .load-bonus {
   cursor: help;
   opacity: 0.85;
 }
-.blades68.actor.pc * .items-panel .item-catalog {
+.fitd.actor.pc * .items-panel .item-catalog {
   list-style: none;
   margin: 0 0 6px 0;
   padding: 0;
 }
-.blades68.actor.pc * .items-panel .item-catalog .item-catalog-item {
+.fitd.actor.pc * .items-panel .item-catalog .item-catalog-item {
   display: flex;
   align-items: center;
   gap: 6px;
   margin-bottom: 3px;
 }
-.blades68.actor.pc * .items-panel .item-catalog .item-catalog-item .item-slots,
-.blades68.actor.pc * .items-panel .item-catalog .item-catalog-item .item-uses {
+.fitd.actor.pc * .items-panel .item-catalog .item-catalog-item .item-slots,
+.fitd.actor.pc * .items-panel .item-catalog .item-catalog-item .item-uses {
   display: flex;
   gap: 2px;
   flex-shrink: 0;
 }
-.blades68.actor.pc * .items-panel .item-catalog .item-catalog-item .item-slots input[type=checkbox],
-.blades68.actor.pc * .items-panel .item-catalog .item-catalog-item .item-uses input[type=checkbox] {
+.fitd.actor.pc * .items-panel .item-catalog .item-catalog-item .item-slots input[type=checkbox],
+.fitd.actor.pc * .items-panel .item-catalog .item-catalog-item .item-uses input[type=checkbox] {
   margin: 0;
 }
-.blades68.actor.pc * .items-panel .item-catalog .item-catalog-item label {
+.fitd.actor.pc * .items-panel .item-catalog .item-catalog-item label {
   font-size: 13px;
   flex-grow: 1;
 }
-.blades68.actor.pc * .items-panel .item-catalog .item-catalog-item .item-load-icons {
+.fitd.actor.pc * .items-panel .item-catalog .item-catalog-item .item-load-icons {
   display: flex;
   gap: 3px;
   flex-shrink: 0;
   font-size: 11px;
   opacity: 0.7;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-bonus-toggle {
+.fitd.actor.pc * .items-panel .other-items .item-catalog-item .item-bonus-toggle {
   margin: 0;
   flex-shrink: 0;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-bonus-label {
+.fitd.actor.pc * .items-panel .other-items .item-catalog-item .item-bonus-label {
   flex-grow: 0;
   font-size: 12px;
   white-space: nowrap;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-control {
+.fitd.actor.pc * .items-panel .other-items .item-catalog-item .item-control {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease-in-out;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item:hover .item-control, .blades68.actor.pc * .items-panel .other-items .item-catalog-item:focus-within .item-control {
+.fitd.actor.pc * .items-panel .other-items .item-catalog-item:hover .item-control, .fitd.actor.pc * .items-panel .other-items .item-catalog-item:focus-within .item-control {
   opacity: 1;
   pointer-events: auto;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-trailing {
+.fitd.actor.pc * .items-panel .other-items .item-catalog-item .item-trailing {
   position: relative;
   display: flex;
   justify-content: flex-end;
@@ -2593,10 +2592,10 @@
   min-width: 56px;
   margin-left: auto;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-load-icons {
+.fitd.actor.pc * .items-panel .other-items .item-catalog-item .item-load-icons {
   transition: opacity 0.15s ease-in-out;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-row-controls {
+.fitd.actor.pc * .items-panel .other-items .item-catalog-item .item-row-controls {
   position: absolute;
   right: 0;
   top: 50%;
@@ -2604,17 +2603,17 @@
   display: flex;
   gap: 6px;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item:hover .item-load-icons, .blades68.actor.pc * .items-panel .other-items .item-catalog-item:focus-within .item-load-icons {
+.fitd.actor.pc * .items-panel .other-items .item-catalog-item:hover .item-load-icons, .fitd.actor.pc * .items-panel .other-items .item-catalog-item:focus-within .item-load-icons {
   opacity: 0;
 }
-.blades68.actor.pc * .struck {
+.fitd.actor.pc * .struck {
   text-decoration: line-through;
   opacity: 0.55;
 }
-.blades68.actor.pc * .item-drag {
+.fitd.actor.pc * .item-drag {
   cursor: grab;
 }
-.blades68.actor.pc * .item-drag .b68-drag-icon {
+.fitd.actor.pc * .item-drag .fitd-drag-icon {
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -2622,34 +2621,34 @@
   background-color: currentColor;
   mask: url("assets/icons/hamburger-menu.svg") center/contain no-repeat;
 }
-.blades68.actor.pc * .item-drag:active {
+.fitd.actor.pc * .item-drag:active {
   cursor: grabbing;
 }
-.blades68.actor.pc * .item.compact .item-body img {
+.fitd.actor.pc * .item.compact .item-body img {
   width: 20px;
   height: 20px;
 }
-.blades68.actor.pc * .item.compact .item-control {
+.fitd.actor.pc * .item.compact .item-control {
   font-size: 11px;
   margin-left: 4px;
 }
-.blades68.actor.faction .faction-sheet-header {
+.fitd.actor.faction .faction-sheet-header {
   align-items: center;
   gap: 6px;
   margin: 0 5px 3px 0;
 }
-.blades68.actor.faction .faction-sheet-header input[name=name] {
+.fitd.actor.faction .faction-sheet-header input[name=name] {
   flex: 1 1 auto;
   border: 1px solid transparent;
   font-size: 26px;
   font-weight: normal;
 }
-.blades68.actor.faction .faction-sheet-header .faction-sort {
+.fitd.actor.faction .faction-sheet-header .faction-sort {
   flex: 0 0 auto;
   width: auto;
   white-space: nowrap;
 }
-.blades68.actor.faction #faction-list .faction-row {
+.fitd.actor.faction #faction-list .faction-row {
   height: 64px;
   align-items: stretch;
   gap: 12px;
@@ -2657,10 +2656,10 @@
   padding: 0 10px 0 0;
   overflow: hidden;
 }
-.blades68.actor.faction .faction-img {
+.fitd.actor.faction .faction-img {
   flex: 0 0 auto;
 }
-.blades68.actor.faction .faction-img img {
+.fitd.actor.faction .faction-img img {
   display: block;
   width: 64px;
   height: 64px;
@@ -2668,24 +2667,24 @@
   border: none;
   background-color: #191813;
 }
-.blades68.actor.faction .faction-open {
+.fitd.actor.faction .faction-open {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
   min-width: 0;
 }
-.blades68.actor.faction .faction-info {
+.fitd.actor.faction .faction-info {
   display: flex;
   flex-direction: column;
   min-width: 0;
   line-height: 1.2;
 }
-.blades68.actor.faction .faction-info .faction-name {
+.fitd.actor.faction .faction-info .faction-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.blades68.actor.faction .faction-status-label {
+.fitd.actor.faction .faction-status-label {
   display: flex;
   flex: 0 0 8em;
   flex-direction: column;
@@ -2693,66 +2692,66 @@
   align-items: flex-start;
   line-height: 1.2;
 }
-.blades68.actor.faction .status-defeated {
+.fitd.actor.faction .status-defeated {
   color: #191813;
 }
-.blades68.actor.faction .status-negative {
+.fitd.actor.faction .status-negative {
   color: #a01010;
 }
-.blades68.actor.faction .status-positive {
+.fitd.actor.faction .status-positive {
   color: #04578f;
 }
-.blades68.actor.faction .faction-status-meter {
+.fitd.actor.faction .faction-status-meter {
   display: flex;
 }
-.blades68.actor.faction .faction-status-meter label {
+.fitd.actor.faction .faction-status-meter label {
   transition: filter 0.1s;
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .blades68.actor.faction .faction-status-meter label {
+  .fitd.actor.faction .faction-status-meter label {
     transition: none;
   }
 }
-.blades68.actor.faction .faction-status-meter label:hover {
+.fitd.actor.faction .faction-status-meter label:hover {
   filter: brightness(0.8);
   opacity: 0.9;
 }
-.blades68.actor.faction .faction-status-meter label {
+.fitd.actor.faction .faction-status-meter label {
   position: relative;
   background-image: none;
 }
-.blades68.actor.faction .faction-status-meter label::before {
+.fitd.actor.faction .faction-status-meter label::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   width: 26px;
   height: 26px;
-  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--fitd-pill-rotate, -50deg)) scale(var(--fitd-pill-scale, 1));
   background-color: var(--pip-color);
-  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  mask: var(--fitd-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
   box-sizing: border-box;
   padding: 1px;
   background-clip: content-box;
 }
-.blades68.actor.faction .faction-status-meter label {
+.fitd.actor.faction .faction-status-meter label {
   --pip-color: #666;
   height: 26px;
   width: 15px;
   margin-right: 5px;
 }
-.blades68.actor.faction .faction-status-meter label:last-of-type {
+.fitd.actor.faction .faction-status-meter label:last-of-type {
   margin-right: 0px;
 }
-.blades68.actor.faction .faction-status-meter input {
+.fitd.actor.faction .faction-status-meter input {
   display: none;
 }
-.blades68.actor.faction .faction-status-meter input:checked + label {
-  --pip-color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.faction .faction-status-meter input:checked + label {
+  --pip-color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.actor.faction .faction-status-meter {
+.fitd.actor.faction .faction-status-meter {
   display: grid;
   flex: 0 0 auto;
   grid-template-columns: repeat(8, 15px);
@@ -2761,86 +2760,86 @@
   align-content: center;
   justify-items: center;
 }
-.blades68.actor.faction .faction-status-meter label {
+.fitd.actor.faction .faction-status-meter label {
   margin-right: 0;
 }
-.blades68.actor.faction .faction-status-meter label[for$="-0"] {
+.fitd.actor.faction .faction-status-meter label[for$="-0"] {
   display: flex;
   align-items: center;
   justify-content: center;
   color: #666;
 }
-.blades68.actor.faction .faction-status-meter label[for$="-0"]::before {
+.fitd.actor.faction .faction-status-meter label[for$="-0"]::before {
   content: none;
 }
-.blades68.actor.faction .faction-status-meter input:checked + label[for$="-0"] {
-  color: var(--b68-pill-fill, #e2571e);
+.fitd.actor.faction .faction-status-meter input:checked + label[for$="-0"] {
+  color: var(--fitd-pill-fill, #e2571e);
 }
-.blades68.actor.faction .faction-status-meter .status-number {
+.fitd.actor.faction .faction-status-meter .status-number {
   font-size: 12px;
   line-height: 1;
 }
-.blades68.actor.faction .faction-controls {
+.fitd.actor.faction .faction-controls {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   gap: 10px;
 }
-.blades68.item.sheet .item {
+.fitd.item.sheet .item {
   justify-content: space-between;
 }
-.blades68.item.sheet .item .item-body {
+.fitd.item.sheet .item .item-body {
   margin-bottom: 10px;
 }
-.blades68.item.sheet .item .item-body * {
+.fitd.item.sheet .item .item-body * {
   margin-right: 10px;
 }
-.blades68.item.sheet .item .item-body .item-description {
+.fitd.item.sheet .item .item-body .item-description {
   font-style: italic;
   text-align: justify;
 }
-.blades68.item.sheet .item div {
+.fitd.item.sheet .item div {
   flex-grow: 2;
 }
-.blades68.item.sheet .item .item-control {
+.fitd.item.sheet .item .item-control {
   flex-grow: 1;
 }
-.blades68.item.sheet .item .item-body,
-.blades68.item.sheet .item .item-class-label {
+.fitd.item.sheet .item .item-body,
+.fitd.item.sheet .item .item-class-label {
   width: auto;
 }
-.blades68.item.sheet .item-class-label {
+.fitd.item.sheet .item-class-label {
   margin-bottom: 10px;
 }
-.blades68.item.sheet .sheet-header img {
+.fitd.item.sheet .sheet-header img {
   background-color: #191813;
   border-radius: 3px;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
   margin-right: 10px;
   max-width: 250px;
 }
-.blades68.item.sheet .sheet-header .header-fields {
+.fitd.item.sheet .sheet-header .header-fields {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
-.blades68.item.sheet .sheet-header .header-fields .charname,
-.blades68.item.sheet .sheet-header .header-fields input {
+.fitd.item.sheet .sheet-header .header-fields .charname,
+.fitd.item.sheet .sheet-header .header-fields input {
   height: 100%;
 }
-.blades68.item.sheet #cohort-type-list.cohort-type-row {
+.fitd.item.sheet #cohort-type-list.cohort-type-row {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 16px;
   justify-content: flex-start;
 }
-.blades68.item.sheet #cohort-type-list.cohort-type-row label {
+.fitd.item.sheet #cohort-type-list.cohort-type-row label {
   margin-right: 4px;
 }
-.blades68.item.sheet #gang-type-boxes.gang-type-row {
+.fitd.item.sheet #gang-type-boxes.gang-type-row {
   align-items: flex-start;
 }
-.blades68.item.sheet #gang-type-boxes.gang-type-row select[multiple] {
+.fitd.item.sheet #gang-type-boxes.gang-type-row select[multiple] {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -2848,154 +2847,154 @@
   width: 100%;
   height: auto;
 }
-.blades68.item.sheet #gang-type-boxes.gang-type-row select[multiple] option {
+.fitd.item.sheet #gang-type-boxes.gang-type-row select[multiple] option {
   display: inline-block;
   width: auto;
   padding: 2px 6px;
 }
-.blades68.item.sheet #cohort-harm #harm-list {
+.fitd.item.sheet #cohort-harm #harm-list {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 16px;
   justify-content: flex-start;
 }
-.blades68.item.sheet #cohort-harm #harm-list label {
+.fitd.item.sheet #cohort-harm #harm-list label {
   margin-right: 4px;
 }
-.blades68.item.sheet #quality-scale .quality-scale-row {
+.fitd.item.sheet #quality-scale .quality-scale-row {
   flex-wrap: wrap;
   gap: 10px 16px;
   justify-content: flex-start;
 }
-.blades68.item.sheet #quality-scale .quality-scale-row .field-under {
+.fitd.item.sheet #quality-scale .quality-scale-row .field-under {
   align-items: center;
   gap: 6px;
-  color: var(--b68-ink, #220e10);
+  color: var(--fitd-ink, #220e10);
 }
-.blades68.item.sheet #quality-scale .quality-scale-row .field-under input[type=number] {
+.fitd.item.sheet #quality-scale .quality-scale-row .field-under input[type=number] {
   width: 40px;
   text-align: center;
 }
-.blades68.blades68-theme {
+.fitd.fitd-theme {
   background-color: #e9e4ce;
   color: #220e10;
-  --b68-pill-fill: red;
-  --b68-ink: #220e10;
+  --fitd-pill-fill: red;
+  --fitd-ink: #220e10;
 }
-.blades68.blades68-theme .window-content {
+.fitd.fitd-theme .window-content {
   background-color: #e9e4ce;
 }
-.blades68.blades68-theme .on-light-banner {
+.fitd.fitd-theme .on-light-banner {
   color: black;
 }
-.blades68.blades68-theme .on-black-banner {
+.fitd.fitd-theme .on-black-banner {
   color: white;
 }
-.blades68.blades68-theme .black-label,
-.blades68.blades68-theme .label-stripe,
-.blades68.blades68-theme .label-stripe-chat {
+.fitd.fitd-theme .black-label,
+.fitd.fitd-theme .label-stripe,
+.fitd.fitd-theme .label-stripe-chat {
   background-color: #4c372a;
   color: #e9e4ce;
 }
-.blades68.blades68-theme .gray-label,
-.blades68.blades68-theme .label-stripe-gray,
-.blades68.blades68-theme .label-stripe-chat-small {
+.fitd.fitd-theme .gray-label,
+.fitd.fitd-theme .label-stripe-gray,
+.fitd.fitd-theme .label-stripe-chat-small {
   background-color: #dad1bc;
   color: #220e10;
 }
-.blades68.blades68-theme a.item-add-popup,
-.blades68.blades68-theme a.import-contacts,
-.blades68.blades68-theme .rollable-text {
+.fitd.fitd-theme a.item-add-popup,
+.fitd.fitd-theme a.import-contacts,
+.fitd.fitd-theme .rollable-text {
   color: #4c372a;
   text-shadow: none;
 }
-.blades68.blades68-theme .rollable-text:hover {
+.fitd.fitd-theme .rollable-text:hover {
   color: #eb5000;
   text-shadow: 1px 1px 1px #e8c05b;
 }
-.blades68.blades68-theme .black-label.rollable-text:not(:hover),
-.blades68.blades68-theme .black-white .rollable-text:not(:hover) {
+.fitd.fitd-theme .black-label.rollable-text:not(:hover),
+.fitd.fitd-theme .black-white .rollable-text:not(:hover) {
   color: inherit;
 }
-.blades68.blades68-theme .black-label.rollable-text:hover,
-.blades68.blades68-theme .black-white .rollable-text:hover,
-.blades68.blades68-theme .roll-die-attribute.rollable-text:hover {
+.fitd.fitd-theme .black-label.rollable-text:hover,
+.fitd.fitd-theme .black-white .rollable-text:hover,
+.fitd.fitd-theme .roll-die-attribute.rollable-text:hover {
   text-shadow: 0 0 4px #e8c05b, 0 0 10px #e8c05b, 0 0 16px rgba(232, 192, 91, 0.6);
 }
-.blades68.blades68-theme .black-label.rollable-text:hover,
-.blades68.blades68-theme .black-white .rollable-text:hover,
-.blades68.blades68-theme .on-black-banner.rollable-text:hover {
+.fitd.fitd-theme .black-label.rollable-text:hover,
+.fitd.fitd-theme .black-white .rollable-text:hover,
+.fitd.fitd-theme .on-black-banner.rollable-text:hover {
   color: white;
 }
-.blades68.blades68-theme input[type=text],
-.blades68.blades68-theme input[type=number],
-.blades68.blades68-theme textarea,
-.blades68.blades68-theme select {
+.fitd.fitd-theme input[type=text],
+.fitd.fitd-theme input[type=number],
+.fitd.fitd-theme textarea,
+.fitd.fitd-theme select {
   background-color: #ddd7be;
   color: #220e10;
   border-color: #795c4a;
 }
-.blades68.blades68-theme .section-header {
+.fitd.fitd-theme .section-header {
   background-color: #4c372a;
   color: #e9e4ce;
 }
-.blades68.blades68-theme.crew.sheet nav.tabs.folder-tabs > .item {
+.fitd.fitd-theme.crew.sheet nav.tabs.folder-tabs > .item {
   background: #dad1bc;
   border-color: #795c4a;
   color: black;
 }
-.blades68.blades68-theme.crew.sheet nav.tabs.folder-tabs > .item::before, .blades68.blades68-theme.crew.sheet nav.tabs.folder-tabs > .item::after {
+.fitd.fitd-theme.crew.sheet nav.tabs.folder-tabs > .item::before, .fitd.fitd-theme.crew.sheet nav.tabs.folder-tabs > .item::after {
   border-color: #795c4a;
 }
-.blades68.blades68-theme.crew.sheet nav.tabs.folder-tabs > .item.active {
+.fitd.fitd-theme.crew.sheet nav.tabs.folder-tabs > .item.active {
   background: #e8c05b;
 }
-.blades68.blades68-theme.crew.sheet section.tab-content.folder-tab-content {
+.fitd.fitd-theme.crew.sheet section.tab-content.folder-tab-content {
   background: #e9e4ce;
   border-color: #795c4a;
 }
-.blades68.blades68-theme-dark {
-  background-color: var(--blades68-sheet-bg, rgba(34, 14, 16, 0.85));
+.fitd.fitd-theme-dark {
+  background-color: var(--fitd-sheet-bg, rgba(34, 14, 16, 0.85));
   color: white;
-  --b68-pill-fill: yellow;
-  --b68-ink: lightgrey;
+  --fitd-pill-fill: yellow;
+  --fitd-ink: lightgrey;
 }
-.blades68.blades68-theme-dark .window-content {
-  background-color: var(--blades68-sheet-bg, rgba(34, 14, 16, 0.85));
+.fitd.fitd-theme-dark .window-content {
+  background-color: var(--fitd-sheet-bg, rgba(34, 14, 16, 0.85));
 }
-.blades68.blades68-theme-dark .on-light-banner {
+.fitd.fitd-theme-dark .on-light-banner {
   color: black;
 }
-.blades68.blades68-theme-dark .on-black-banner {
+.fitd.fitd-theme-dark .on-black-banner {
   color: white;
 }
-.blades68.blades68-theme-dark a.item-add-popup,
-.blades68.blades68-theme-dark a.import-contacts,
-.blades68.blades68-theme-dark .rollable-text {
+.fitd.fitd-theme-dark a.item-add-popup,
+.fitd.fitd-theme-dark a.import-contacts,
+.fitd.fitd-theme-dark .rollable-text {
   color: white;
 }
-.blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item {
+.fitd.fitd-theme-dark.crew.sheet nav.tabs.folder-tabs > .item {
   background: #dad1bc;
   border-color: #795c4a;
   color: black;
 }
-.blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item::before, .blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item::after {
+.fitd.fitd-theme-dark.crew.sheet nav.tabs.folder-tabs > .item::before, .fitd.fitd-theme-dark.crew.sheet nav.tabs.folder-tabs > .item::after {
   border-color: #795c4a;
 }
-.blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item.active {
+.fitd.fitd-theme-dark.crew.sheet nav.tabs.folder-tabs > .item.active {
   background: #e8c05b;
 }
-.blades68.blades68-theme-dark.crew.sheet section.tab-content.folder-tab-content {
+.fitd.fitd-theme-dark.crew.sheet section.tab-content.folder-tab-content {
   background: #e9e4ce;
   border-color: #795c4a;
 }
-.blades68 {
+.fitd {
   /*
-   * Coin / stash pip icon. Change --b68-coin-icon here (or in a theme) to swap
+   * Coin / stash pip icon. Change --fitd-coin-icon here (or in a theme) to swap
    * the money stack from coins.scss for another icon in assets/icons/.
    */
 }
-.blades68.sharp-icons {
+.fitd.sharp-icons {
   /*
    * Sharp pip icon style: knives instead of pills.
    * Applied only when the sheet root also carries .sharp-icons
@@ -3004,12 +3003,12 @@
    * keep their key icon.
    */
 }
-.blades68.sharp-icons {
-  --b68-pill-icon: url("assets/icons/bowie-knife_blade.svg");
-  --b68-pill-rotate: -35deg;
-  --b68-pill-scale: 0.75;
+.fitd.sharp-icons {
+  --fitd-pill-icon: url("assets/icons/bowie-knife_blade.svg");
+  --fitd-pill-rotate: -35deg;
+  --fitd-pill-scale: 0.75;
 }
-.blades68.meat-icons {
+.fitd.meat-icons {
   /*
    * Meat pip icon style: meat on the bone instead of pills.
    * Applied only when the sheet root also carries .meat-icons
@@ -3018,12 +3017,12 @@
    * keep their key icon.
    */
 }
-.blades68.meat-icons {
-  --b68-pill-icon: url("assets/icons/meat.svg");
-  --b68-pill-rotate: -45deg;
-  --b68-pill-scale: 0.9;
+.fitd.meat-icons {
+  --fitd-pill-icon: url("assets/icons/meat.svg");
+  --fitd-pill-rotate: -45deg;
+  --fitd-pill-scale: 0.9;
 }
-.blades68.plain-icons {
+.fitd.plain-icons {
   /*
    * Plain pip icon style: the original orange and yellow pill images.
    * Applied only when the sheet root also carries .plain-icons
@@ -3032,169 +3031,169 @@
    * paints the webp pills as label backgrounds, as the sheets did before.
    */
 }
-.blades68.plain-icons .big-teeth-section .big-teeth label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .big-teeth-section .big-teeth label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.plain-icons .big-teeth-section .big-teeth label::before {
+.fitd.plain-icons .big-teeth-section .big-teeth label::before {
   content: none !important;
 }
-.blades68.plain-icons .big-teeth-section .big-teeth label[for$="-0"] {
+.fitd.plain-icons .big-teeth-section .big-teeth label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.plain-icons .big-teeth-section .big-teeth input:checked ~ label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .big-teeth-section .big-teeth input:checked ~ label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
 }
-.blades68.plain-icons .big-teeth-section .big-teeth input:checked + label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .big-teeth-section .big-teeth input:checked + label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
 }
-.blades68.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label::before {
+.fitd.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label::before {
   content: none !important;
 }
-.blades68.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
+.fitd.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked ~ label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked ~ label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
 }
-.blades68.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked + label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked + label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
 }
-.blades68.plain-icons .attributes-exp .stripe-tooth-body label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .attributes-exp .stripe-tooth-body label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.plain-icons .attributes-exp .stripe-tooth-body label::before {
+.fitd.plain-icons .attributes-exp .stripe-tooth-body label::before {
   content: none !important;
 }
-.blades68.plain-icons .attributes-exp .stripe-tooth-body label[for$="-0"] {
+.fitd.plain-icons .attributes-exp .stripe-tooth-body label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.plain-icons .attributes-exp .stripe-tooth-body input:checked ~ label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .attributes-exp .stripe-tooth-body input:checked ~ label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
 }
-.blades68.plain-icons .attributes-exp .stripe-tooth-body input:checked + label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .attributes-exp .stripe-tooth-body input:checked + label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
 }
-.blades68.plain-icons .teeth-experience label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .teeth-experience label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.plain-icons .teeth-experience label::before {
+.fitd.plain-icons .teeth-experience label::before {
   content: none !important;
 }
-.blades68.plain-icons .teeth-experience label[for$="-0"] {
+.fitd.plain-icons .teeth-experience label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.plain-icons .teeth-experience input:checked ~ label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .teeth-experience input:checked ~ label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
 }
-.blades68.plain-icons .teeth-experience input:checked + label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .teeth-experience input:checked + label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
 }
-.blades68.plain-icons .key-marks label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .key-marks label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.plain-icons .key-marks label::before {
+.fitd.plain-icons .key-marks label::before {
   content: none !important;
 }
-.blades68.plain-icons .key-marks label[for$="-0"] {
+.fitd.plain-icons .key-marks label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.plain-icons .key-marks input:checked ~ label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .key-marks input:checked ~ label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
 }
-.blades68.plain-icons .key-marks input:checked + label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .key-marks input:checked + label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
 }
-.blades68.plain-icons .crew-reputation label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .crew-reputation label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.plain-icons .crew-reputation label::before {
+.fitd.plain-icons .crew-reputation label::before {
   content: none !important;
 }
-.blades68.plain-icons .crew-reputation label[for$="-0"] {
+.fitd.plain-icons .crew-reputation label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.plain-icons .crew-reputation input:checked ~ label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .crew-reputation input:checked ~ label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
 }
-.blades68.plain-icons .crew-reputation input:checked + label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .crew-reputation input:checked + label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
 }
-.blades68.plain-icons .crew-hold label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .crew-hold label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
   background-repeat: no-repeat;
   background-size: contain;
 }
-.blades68.plain-icons .crew-hold label::before {
+.fitd.plain-icons .crew-hold label::before {
   content: none !important;
 }
-.blades68.plain-icons .crew-hold input:checked + label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .crew-hold input:checked + label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
 }
-.blades68.plain-icons .faction-status-meter label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .faction-status-meter label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
   background-repeat: no-repeat;
   background-size: contain;
 }
-.blades68.plain-icons .faction-status-meter label::before {
+.fitd.plain-icons .faction-status-meter label::before {
   content: none !important;
 }
-.blades68.plain-icons .faction-status-meter input:checked + label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .faction-status-meter input:checked + label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
 }
-.blades68.plain-icons .faction-status-meter label[for$="-0"],
-.blades68.plain-icons .faction-status-meter input:checked + label[for$="-0"] {
+.fitd.plain-icons .faction-status-meter label[for$="-0"],
+.fitd.plain-icons .faction-status-meter input:checked + label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.plain-icons .big-teeth label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .big-teeth label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.plain-icons .big-teeth label::before {
+.fitd.plain-icons .big-teeth label::before {
   content: none !important;
 }
-.blades68.plain-icons .big-teeth label[for$="-0"] {
+.fitd.plain-icons .big-teeth label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.plain-icons .big-teeth input:checked ~ label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .big-teeth input:checked ~ label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
 }
-.blades68.plain-icons .big-teeth input:checked + label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .big-teeth input:checked + label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
 }
-.blades68.plain-icons .small-teeth-container .small-teeth-wrap label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .small-teeth-container .small-teeth-wrap label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.plain-icons .small-teeth-container .small-teeth-wrap label::before {
+.fitd.plain-icons .small-teeth-container .small-teeth-wrap label::before {
   content: none !important;
 }
-.blades68.plain-icons .small-teeth-container .small-teeth-wrap label[for$="-0"] {
+.fitd.plain-icons .small-teeth-container .small-teeth-wrap label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.plain-icons .small-teeth-container .small-teeth-wrap input:checked ~ label {
-  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+.fitd.plain-icons .small-teeth-container .small-teeth-wrap input:checked ~ label {
+  background-image: url("assets/fitd/stresspill_empty.webp") !important;
 }
-.blades68.plain-icons .small-teeth-container .small-teeth-wrap input:checked + label {
-  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+.fitd.plain-icons .small-teeth-container .small-teeth-wrap input:checked + label {
+  background-image: url("assets/fitd/stresspill_filled.webp") !important;
 }
-.blades68.square-icons {
+.fitd.square-icons {
   /*
    * Square (classic "teeth") pip icon style.
    * Applied only when the sheet root also carries .square-icons
@@ -3203,169 +3202,169 @@
    * paints the original pointy tooth assets from ../assets/teeth.
    */
 }
-.blades68.square-icons .big-teeth-section .big-teeth label {
+.fitd.square-icons .big-teeth-section .big-teeth label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.square-icons .big-teeth-section .big-teeth label::before {
+.fitd.square-icons .big-teeth-section .big-teeth label::before {
   content: none !important;
 }
-.blades68.square-icons .big-teeth-section .big-teeth label[for$="-0"] {
+.fitd.square-icons .big-teeth-section .big-teeth label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.square-icons .big-teeth-section .big-teeth input:checked ~ label {
+.fitd.square-icons .big-teeth-section .big-teeth input:checked ~ label {
   background-image: url("assets/teeth/stresstooth-halfgrey.webp") !important;
 }
-.blades68.square-icons .big-teeth-section .big-teeth input:checked + label {
+.fitd.square-icons .big-teeth-section .big-teeth input:checked + label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
 }
-.blades68.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label {
+.fitd.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label {
   background-image: url("assets/teeth/shorttooth-red.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label::before {
+.fitd.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label::before {
   content: none !important;
 }
-.blades68.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
+.fitd.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked ~ label {
+.fitd.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked ~ label {
   background-image: url("assets/teeth/shorttooth-grey.webp") !important;
 }
-.blades68.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked + label {
+.fitd.square-icons .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked + label {
   background-image: url("assets/teeth/shorttooth-red.webp") !important;
 }
-.blades68.square-icons .attributes-exp .stripe-tooth-body label {
+.fitd.square-icons .attributes-exp .stripe-tooth-body label {
   background-image: url("assets/teeth/xptooth-red.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.square-icons .attributes-exp .stripe-tooth-body label::before {
+.fitd.square-icons .attributes-exp .stripe-tooth-body label::before {
   content: none !important;
 }
-.blades68.square-icons .attributes-exp .stripe-tooth-body label[for$="-0"] {
+.fitd.square-icons .attributes-exp .stripe-tooth-body label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.square-icons .attributes-exp .stripe-tooth-body input:checked ~ label {
+.fitd.square-icons .attributes-exp .stripe-tooth-body input:checked ~ label {
   background-image: url("assets/teeth/xptooth-white.webp") !important;
 }
-.blades68.square-icons .attributes-exp .stripe-tooth-body input:checked + label {
+.fitd.square-icons .attributes-exp .stripe-tooth-body input:checked + label {
   background-image: url("assets/teeth/xptooth-red.webp") !important;
 }
-.blades68.square-icons .teeth-experience label {
+.fitd.square-icons .teeth-experience label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.square-icons .teeth-experience label::before {
+.fitd.square-icons .teeth-experience label::before {
   content: none !important;
 }
-.blades68.square-icons .teeth-experience label[for$="-0"] {
+.fitd.square-icons .teeth-experience label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.square-icons .teeth-experience input:checked ~ label {
+.fitd.square-icons .teeth-experience input:checked ~ label {
   background-image: url("assets/teeth/stresstooth-halfgrey.webp") !important;
 }
-.blades68.square-icons .teeth-experience input:checked + label {
+.fitd.square-icons .teeth-experience input:checked + label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
 }
-.blades68.square-icons .key-marks label {
+.fitd.square-icons .key-marks label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.square-icons .key-marks label::before {
+.fitd.square-icons .key-marks label::before {
   content: none !important;
 }
-.blades68.square-icons .key-marks label[for$="-0"] {
+.fitd.square-icons .key-marks label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.square-icons .key-marks input:checked ~ label {
+.fitd.square-icons .key-marks input:checked ~ label {
   background-image: url("assets/teeth/stresstooth-halfgrey.webp") !important;
 }
-.blades68.square-icons .key-marks input:checked + label {
+.fitd.square-icons .key-marks input:checked + label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
 }
-.blades68.square-icons .crew-reputation label {
+.fitd.square-icons .crew-reputation label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.square-icons .crew-reputation label::before {
+.fitd.square-icons .crew-reputation label::before {
   content: none !important;
 }
-.blades68.square-icons .crew-reputation label[for$="-0"] {
+.fitd.square-icons .crew-reputation label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.square-icons .crew-reputation input:checked ~ label {
+.fitd.square-icons .crew-reputation input:checked ~ label {
   background-image: url("assets/teeth/stresstooth-halfgrey.webp") !important;
 }
-.blades68.square-icons .crew-reputation input:checked + label {
+.fitd.square-icons .crew-reputation input:checked + label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
 }
-.blades68.square-icons .crew-reputation label.turf-claimed {
+.fitd.square-icons .crew-reputation label.turf-claimed {
   opacity: 0.45;
 }
-.blades68.square-icons .crew-hold label {
+.fitd.square-icons .crew-hold label {
   background-image: url("assets/teeth/stresstooth-halfgrey.webp") !important;
   background-repeat: no-repeat;
   background-size: contain;
 }
-.blades68.square-icons .crew-hold label::before {
+.fitd.square-icons .crew-hold label::before {
   content: none !important;
 }
-.blades68.square-icons .crew-hold input:checked + label {
+.fitd.square-icons .crew-hold input:checked + label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
 }
-.blades68.square-icons .faction-status-meter label {
+.fitd.square-icons .faction-status-meter label {
   background-image: url("assets/teeth/stresstooth-halfgrey.webp") !important;
   background-repeat: no-repeat;
   background-size: contain;
 }
-.blades68.square-icons .faction-status-meter label::before {
+.fitd.square-icons .faction-status-meter label::before {
   content: none !important;
 }
-.blades68.square-icons .faction-status-meter input:checked + label {
+.fitd.square-icons .faction-status-meter input:checked + label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
 }
-.blades68.square-icons .faction-status-meter label[for$="-0"],
-.blades68.square-icons .faction-status-meter input:checked + label[for$="-0"] {
+.fitd.square-icons .faction-status-meter label[for$="-0"],
+.fitd.square-icons .faction-status-meter input:checked + label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.square-icons .big-teeth label {
+.fitd.square-icons .big-teeth label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.square-icons .big-teeth label::before {
+.fitd.square-icons .big-teeth label::before {
   content: none !important;
 }
-.blades68.square-icons .big-teeth label[for$="-0"] {
+.fitd.square-icons .big-teeth label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.square-icons .big-teeth input:checked ~ label {
+.fitd.square-icons .big-teeth input:checked ~ label {
   background-image: url("assets/teeth/stresstooth-halfgrey.webp") !important;
 }
-.blades68.square-icons .big-teeth input:checked + label {
+.fitd.square-icons .big-teeth input:checked + label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
 }
-.blades68.square-icons .small-teeth-container .small-teeth-wrap label {
+.fitd.square-icons .small-teeth-container .small-teeth-wrap label {
   background-image: url("assets/teeth/shorttooth-red.webp") !important;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.blades68.square-icons .small-teeth-container .small-teeth-wrap label::before {
+.fitd.square-icons .small-teeth-container .small-teeth-wrap label::before {
   content: none !important;
 }
-.blades68.square-icons .small-teeth-container .small-teeth-wrap label[for$="-0"] {
+.fitd.square-icons .small-teeth-container .small-teeth-wrap label[for$="-0"] {
   background-image: none !important;
 }
-.blades68.square-icons .small-teeth-container .small-teeth-wrap input:checked ~ label {
+.fitd.square-icons .small-teeth-container .small-teeth-wrap input:checked ~ label {
   background-image: url("assets/teeth/shorttooth-grey.webp") !important;
 }
-.blades68.square-icons .small-teeth-container .small-teeth-wrap input:checked + label {
+.fitd.square-icons .small-teeth-container .small-teeth-wrap input:checked + label {
   background-image: url("assets/teeth/shorttooth-red.webp") !important;
 }
 
@@ -3438,14 +3437,14 @@
   color: red;
 }
 
-dialog.blades68-dialog {
+dialog.fitd-dialog {
   max-height: 90vh;
 }
-dialog.blades68-dialog .window-content {
+dialog.fitd-dialog .window-content {
   min-height: 0;
   overflow: hidden auto;
 }
-dialog.blades68-dialog .form-footer {
+dialog.fitd-dialog .form-footer {
   position: sticky;
   bottom: 0;
 }
@@ -3625,6 +3624,85 @@ dialog.blades68-dialog .form-footer {
   outline: 2px solid #eeefff;
   outline-offset: 1px;
   transition: outline-color 0.15s ease;
+}
+
+.fitd-attribute-layout .window-content {
+  padding: 0;
+}
+.fitd-attribute-layout .attribute-layout-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 8px;
+  padding: 8px;
+}
+.fitd-attribute-layout .attribute-layout-body > .hint {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.fitd-attribute-layout .attribute-layout-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fitd-attribute-layout fieldset.attribute-layout-attribute {
+  margin: 0;
+  padding: 6px 8px;
+}
+.fitd-attribute-layout fieldset.attribute-layout-attribute legend {
+  font-weight: bold;
+}
+.fitd-attribute-layout .layout-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fitd-attribute-layout .layout-row input[name=label] {
+  flex: 2;
+}
+.fitd-attribute-layout .layout-row input[name=hint] {
+  flex: 3;
+}
+.fitd-attribute-layout .attribute-fields {
+  margin-bottom: 6px;
+}
+.fitd-attribute-layout .attribute-layout-actions {
+  margin: 0 0 6px 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fitd-attribute-layout .layout-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.fitd-attribute-layout .layout-controls button {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  line-height: 1;
+}
+.fitd-attribute-layout .layout-key {
+  font-size: 10px;
+  opacity: 0.7;
+  margin: 0 4px;
+}
+.fitd-attribute-layout .layout-add-action {
+  width: auto;
+  margin-left: 16px;
+}
+.fitd-attribute-layout .form-footer {
+  display: flex;
+  gap: 6px;
+}
+.fitd-attribute-layout .form-footer button {
+  flex: 1;
 }
 
 @keyframes bitd-stress-vibrate {

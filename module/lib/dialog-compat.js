@@ -100,7 +100,7 @@ export async function openFormDialog({
   const { classes: extraClasses = [], ...windowRest } = windowOptions;
 
   const result = await DialogV2.wait({
-    classes: ["blades68-dialog", ...extraClasses],
+    classes: ["fitd-dialog", ...extraClasses],
     window: { title, ...windowRest },
     content,
     buttons,

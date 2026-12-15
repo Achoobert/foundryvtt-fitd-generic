@@ -3,7 +3,7 @@ import {
   getBladesRollStatus,
   getBladesRollStress,
   getBladesRollVice,
-} from "/systems/blades68/module/blades-roll.js";
+} from "/systems/fitd-generic/module/blades-roll.js";
 
 function dice(...results) {
   return results.map((result) => ({ result }));
@@ -11,7 +11,7 @@ function dice(...results) {
 
 export default function register(quench) {
   quench.registerBatch(
-    "blades68.dice-math",
+    "fitd-generic.dice-math",
     (context) => {
       const { describe, it, assert } = context;
 

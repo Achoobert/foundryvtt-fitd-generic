@@ -183,8 +183,8 @@ section.tab-content.folder-tab-content {
   @include image_multibox(
     15px,
     16px,
-    "assets/blades68/dice_bg.webp",
-    "assets/blades68/dice_bg_black.webp",
+    "assets/fitd/dice_bg.webp",
+    "assets/fitd/dice_bg_black.webp",
     $coin_margin
   );
   max-width: 4 * (15px + $coin_margin);
@@ -524,7 +524,7 @@ section.tab-content.folder-tab-content {
   .big-description {
     font-size: 20px;
     font-family: "Crimson Text", serif;
-    color: var(--b68-ink, #{$almost_black});
+    color: var(--fitd-ink, #{$almost_black});
   }
 }
 

@@ -2,6 +2,7 @@ import { bladesRoll } from "./blades-roll.js";
 import { BladesHelpers } from "./blades-helpers.js";
 import { openFormDialog } from "./lib/dialog-compat.js";
 import { buildDiceRowHtml, wireDiceRow } from "./lib/dice-row.js";
+import { applyLayoutToAttributes, buildInitialAttributes } from "./data/attributes.js";
 
 export class BladesActor extends Actor {
   static async create(data, options = {}) {
@@ -20,6 +21,39 @@ export class BladesActor extends Actor {
     return super.create(data, options);
   }
 
+  /**
+   * A character made under an older attribute layout has no stored entry for
+   * attributes or actions the GM added later. When the sheet writes a dot to
+   * one, seed the full entry first so the stored data is never half-built.
+   */
+  async _preUpdate(changed, options, user) {
+    const allowed = await super._preUpdate(changed, options, user);
+    if (allowed === false) return false;
+    if (this.type !== "character") return allowed;
+
+    const incoming = foundry.utils.getProperty(changed, "system.attributes");
+    if (!incoming || typeof incoming !== "object") return allowed;
+
+    const stored = this._source.system?.attributes ?? {};
+    const blank = buildInitialAttributes();
+    for (const [attrKey, attrChange] of Object.entries(incoming)) {
+      if (attrKey.startsWith("-=") || !attrChange || typeof attrChange !== "object") continue;
+      const base = foundry.utils.deepClone(
+        stored[attrKey] ??
+          blank[attrKey] ?? { exp: 0, exp_max: 6, bonus: 0, label: "", skills: {} },
+      );
+      base.skills ??= {};
+      for (const skillKey of Object.keys(attrChange.skills ?? {})) {
+        if (skillKey.startsWith("-=")) continue;
+        base.skills[skillKey] ??= foundry.utils.deepClone(
+          blank[attrKey]?.skills?.[skillKey] ?? { label: "", value: 0, max: 3, min: 0 },
+        );
+      }
+      incoming[attrKey] = foundry.utils.mergeObject(base, attrChange, { inplace: false });
+    }
+    return allowed;
+  }
+
   getRollData() {
     const rollData = super.getRollData();
 
@@ -29,13 +63,15 @@ export class BladesActor extends Actor {
   }
 
   /**
-   * Lowest of insight/prowess/resolve (first one wins on a tie). Indulge
+   * Lowest attribute in the current layout (first one wins on a tie). Indulge
    * Vice rolls this attribute.
    * @returns {string}
    */
   getWeakestAttribute() {
     const dice = this.getAttributeDiceToThrow();
-    return ["insight", "prowess", "resolve"].reduce((low, name) =>
+    const names = Object.keys(this.system.attributes ?? {});
+    if (!names.length) return "";
+    return names.reduce((low, name) =>
       Number(dice[name] ?? 0) < Number(dice[low] ?? 0) ? name : low,
     );
   }
@@ -55,13 +91,13 @@ export class BladesActor extends Actor {
           dice_amount[attribute_name]++;
         }
       }
-
-      dice_amount["BITD.Vice"] = Math.min(
-        dice_amount["insight"],
-        dice_amount["prowess"],
-        dice_amount["resolve"],
-      );
     }
+
+    // Vice rolls the lowest attribute, whatever the layout calls them.
+    const attributeDice = Object.keys(this.system.attributes ?? {}).map((name) =>
+      Number(dice_amount[name] ?? 0),
+    );
+    if (attributeDice.length) dice_amount["BITD.Vice"] = Math.min(...attributeDice);
 
     return dice_amount;
   }
@@ -95,7 +131,7 @@ export class BladesActor extends Actor {
       console.error(error);
     }
 
-    const actionRollEnabled = game.settings.get("blades68", "ActionRoll");
+    const actionRollEnabled = game.settings.get("fitd-generic", "ActionRoll");
 
     // The dice row shows the absolute pool, but everything downstream works in
     // modifiers, so the row writes `mod` as (chosen - base).
@@ -122,7 +158,7 @@ export class BladesActor extends Actor {
             <input type="hidden" id="rollSelection" name="rollSelection" value="actionRoll">
         <fieldset class="form-group" style="display:grid; gap:0.5em;">
           <legend>Downtime Actions</legend>`;
-      if (game.settings.get("blades68", "ThreatRoll")) {
+      if (game.settings.get("fitd-generic", "ThreatRoll")) {
         content += `
           <div style="display:grid; grid-template-columns:auto auto auto auto; gap:0.5em 1em; align-items:center;">
             <span>${game.i18n.localize("BITD.ThreatRoll")}</span>
@@ -187,7 +223,7 @@ export class BladesActor extends Actor {
     }
     const showNotes = (() => {
       try {
-        return Boolean(game.settings.get("blades68", "RollNotes"));
+        return Boolean(game.settings.get("fitd-generic", "RollNotes"));
       } catch (err) {
         return false;
       }
@@ -591,11 +627,13 @@ export class BladesActor extends Actor {
     for (attribute in attributes) {
       const skills = attributes[attribute].skills;
 
-      text += `<optgroup label="${attribute} Actions">`;
-      text += `<option value="${attribute}">${attribute} (Resist)</option>`;
+      const attrLabel = game.i18n.localize(attributes[attribute].label || attribute);
+      text += `<optgroup label="${attrLabel} Actions">`;
+      text += `<option value="${attribute}">${attrLabel} (Resist)</option>`;
 
       for (skill in skills) {
-        text += `<option value="${skill}">${skill}</option>`;
+        const skillLabel = game.i18n.localize(skills[skill].label || skill);
+        text += `<option value="${skill}">${skillLabel}</option>`;
       }
 
       text += `</optgroup>`;
@@ -629,7 +667,9 @@ export class BladesActor extends Actor {
   }
 
   getComputedAttributes() {
-    let attributes = this.system.attributes;
+    // Shape the stored data to the GM's attribute layout: its attributes and
+    // actions, in its order, with its labels.
+    let attributes = applyLayoutToAttributes(this.system.attributes);
     for (const a in attributes) {
       for (const s in attributes[a].skills) {
         if (attributes[a].skills[s].max === undefined || attributes[a].skills[s].max === 4) {

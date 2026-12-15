@@ -242,7 +242,7 @@ test("resolveItemRefs reuses pack documents and applies overrides", () => {
         { pack: "gear", name: "Armor", overrides: { system: { uses_used: 2, equipped: true } } },
       ],
     },
-    { index: REF_INDEX, scope: "blades68" },
+    { index: REF_INDEX, scope: "fitd-generic" },
   );
 
   assert.deepEqual(problems, []);
@@ -257,7 +257,7 @@ test("resolveItemRefs reuses pack documents and applies overrides", () => {
   assert.equal(item.system.equipped, true);
   assert.ok(!("folder" in item));
   assert.ok(!("ownership" in item));
-  assert.equal(item._stats.compendiumSource, "Compendium.blades68.gear.Item.armor01");
+  assert.equal(item._stats.compendiumSource, "Compendium.fitd-generic.gear.Item.armor01");
   assert.equal(item._id, embeddedItemId("actor01", "gear", "armor01", 0));
 });
 
@@ -271,7 +271,7 @@ test("resolveItemRefs keeps inline documents and orders items by ref position", 
         { inline: { name: "Getaway drivers", type: "cohort", system: { cohort: "Gang" } } },
       ],
     },
-    { index: REF_INDEX, scope: "blades68" },
+    { index: REF_INDEX, scope: "fitd-generic" },
   );
 
   assert.deepEqual(problems, []);
@@ -299,7 +299,7 @@ test("resolveItemRefs reports unknown and ambiguous references", () => {
         { pack: "gear", id: "nope" },
       ],
     },
-    { index: REF_INDEX, scope: "blades68" },
+    { index: REF_INDEX, scope: "fitd-generic" },
   );
 
   assert.equal(problems.length, 3);
@@ -323,17 +323,17 @@ test("compileYmlPacks compiles build_order: last packs after the rest", () => {
   fs.writeFileSync(
     path.join(root, "system.json"),
     JSON.stringify({
-      id: "blades68",
+      id: "fitd-generic",
       packs: [
         { name: "gear", label: "Gear", type: "Item", path: "./packs/gear.db" },
         { name: "examples", label: "Examples", type: "Actor", path: "./packs/examples.db" },
       ],
-      packFolders: [{ name: "Blades '68 Content", packs: ["gear", "examples"] }],
+      packFolders: [{ name: "My Game Content", packs: ["gear", "examples"] }],
     }),
   );
 
   // "examples" sorts before "gear" on disk, so only build_order can fix the order.
-  const gearDir = path.join(sourceDir, "blades68", "blades_68_content", "gear");
+  const gearDir = path.join(sourceDir, "fitd-generic", "mygame_content", "gear");
   fs.mkdirSync(gearDir, { recursive: true });
   fs.writeFileSync(
     path.join(gearDir, PACK_MANIFEST),
@@ -344,7 +344,7 @@ test("compileYmlPacks compiles build_order: last packs after the rest", () => {
     dumpDocumentYamlSmart({ _id: "armor01", name: "Armor", type: "item", system: { load: "1" } }),
   );
 
-  const exDir = path.join(sourceDir, "blades68", "blades_68_content", "examples");
+  const exDir = path.join(sourceDir, "fitd-generic", "mygame_content", "examples");
   fs.mkdirSync(exDir, { recursive: true });
   fs.writeFileSync(
     path.join(exDir, PACK_MANIFEST),
@@ -374,7 +374,7 @@ test("compileYmlPacks compiles build_order: last packs after the rest", () => {
   assert.equal(actor.items.length, 1);
   assert.equal(actor.items[0].system.load, "1");
   assert.equal(actor.items[0].system.equipped, true);
-  assert.equal(actor.items[0]._stats.compendiumSource, "Compendium.blades68.gear.Item.armor01");
+  assert.equal(actor.items[0]._stats.compendiumSource, "Compendium.fitd-generic.gear.Item.armor01");
 });
 
 test("compileYmlPacks rejects a build_order: last pack with a dangling reference", () => {
@@ -385,12 +385,12 @@ test("compileYmlPacks rejects a build_order: last pack with a dangling reference
   fs.writeFileSync(
     path.join(root, "system.json"),
     JSON.stringify({
-      id: "blades68",
+      id: "fitd-generic",
       packs: [{ name: "examples", label: "Examples", type: "Actor", path: "./packs/examples.db" }],
-      packFolders: [{ name: "Blades '68 Content", packs: ["examples"] }],
+      packFolders: [{ name: "My Game Content", packs: ["examples"] }],
     }),
   );
-  const exDir = path.join(sourceDir, "blades68", "blades_68_content", "examples");
+  const exDir = path.join(sourceDir, "fitd-generic", "mygame_content", "examples");
   fs.mkdirSync(exDir, { recursive: true });
   fs.writeFileSync(
     path.join(exDir, PACK_MANIFEST),

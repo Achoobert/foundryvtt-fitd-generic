@@ -287,7 +287,7 @@
           <a data-action="bid.expClockDown" data-tooltip="{{localize 'BITD.MinusXP'}}"><i class="fas fa-caret-down"></i></a>
         </div>
         <img
-          src="systems/blades68/themes/yellow/{{system.exp_clock.size}}clock_{{system.exp_clock.value}}.svg"
+          src="systems/fitd-generic/themes/yellow/{{system.exp_clock.size}}clock_{{system.exp_clock.value}}.svg"
           height="40" width="40" style="border-style: none; padding-top: 8px" />
         {{#if (gteq system.exp_clock.number 1)}}
         <div class="flex-vertical" style="font-size: 14px; padding-left: 2px; padding-right: 2px">
@@ -296,11 +296,11 @@
         </div>
         {{#if (lteq system.exp_clock.number 4)}}
         {{#times_from 1 system.exp_clock.number}}
-        <img src="systems/blades68/themes/yellow/6clock_6.svg" height="40"
+        <img src="systems/fitd-generic/themes/yellow/6clock_6.svg" height="40"
           width="40" style="border-style: none; padding-top: 8px" />
         {{/times_from}}
         {{else}}
-        <img src="systems/blades68/themes/yellow/6clock_6.svg" height="40"
+        <img src="systems/fitd-generic/themes/yellow/6clock_6.svg" height="40"
           width="40" style="border-style: none; padding-top: 8px" />
         <p style="font-family: Kirsty, serif; font-size: 21px; padding-top: 7px">x {{system.exp_clock.number}}</p>
         {{/if}}

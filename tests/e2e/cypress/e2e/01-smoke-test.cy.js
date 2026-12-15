@@ -14,7 +14,7 @@ describe("Smoke tests", () => {
     cy.get("body").should("exist", { timeout: 10000 });
   });
 
-  it("loads the Blades68 system", () => {
+  it("loads the FitD Generic system", () => {
     cy.visit("/");
     cy.licenseAgreeAndClickAccept();
     cy.setupInputPasswordAndClickLogin();
@@ -23,11 +23,11 @@ describe("Smoke tests", () => {
     cy.loginAsGM();
 
     cy.window({ timeout: 120000 }).should((win) => {
-      expect(win.game.system.id, "game.system.id").to.eq("blades68");
+      expect(win.game.system.id, "game.system.id").to.eq("fitd-generic");
       expect(win.game.modules.get("quench")?.active, "quench module active").to.eq(true);
       expect(
-        win.game.modules.get("blades68-quench-tests")?.active,
-        "blades68-quench-tests module active",
+        win.game.modules.get("fitd-generic-quench-tests")?.active,
+        "fitd-generic-quench-tests module active",
       ).to.eq(true);
     });
   });

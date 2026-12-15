@@ -8,7 +8,7 @@ export class ItemSheetV2 extends HandlebarsApplicationMixin(
   foundry.applications.sheets.ItemSheetV2,
 ) {
   static DEFAULT_OPTIONS = {
-    classes: ["blades68", "sheet", "item"],
+    classes: ["fitd", "sheet", "item"],
     window: { resizable: true },
     position: { width: 560, height: "auto" },
     form: { submitOnChange: true, closeOnSubmit: false },
@@ -22,7 +22,7 @@ export class ItemSheetV2 extends HandlebarsApplicationMixin(
   };
 
   static PARTS = {
-    body: { template: "systems/blades68/templates/items/item.html", scrollable: [""] },
+    body: { template: "systems/fitd-generic/templates/items/item.html", scrollable: [""] },
   };
 
   static TEMPLATE_BY_TYPE = {
@@ -34,7 +34,7 @@ export class ItemSheetV2 extends HandlebarsApplicationMixin(
 
   _templatePath() {
     const name = ItemSheetV2.TEMPLATE_BY_TYPE[this.item.type] ?? this.item.type;
-    return `systems/blades68/templates/items/${name}.html`;
+    return `systems/fitd-generic/templates/items/${name}.html`;
   }
 
   async _onRender(context, options) {
@@ -162,7 +162,7 @@ export class ItemSheetV2 extends HandlebarsApplicationMixin(
         return this.item.createEmbeddedDocuments("ActiveEffect", [
           {
             name: "New Effect",
-            img: "systems/blades68/styles/assets/icons/Icon.3_13.webp",
+            img: "systems/fitd-generic/styles/assets/icons/Icon.3_13.webp",
             origin: this.item.uuid,
             "duration.rounds": row?.dataset.effectType === "temporary" ? 1 : undefined,
             disabled: row?.dataset.effectType === "inactive",

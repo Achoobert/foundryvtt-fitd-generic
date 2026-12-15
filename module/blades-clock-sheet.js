@@ -13,7 +13,7 @@ export class BladesClockSheet extends BladesSheetV2 {
   };
 
   static PARTS = {
-    body: { template: "systems/blades68/templates/actors/clock-sheet.html", scrollable: [""] },
+    body: { template: "systems/fitd-generic/templates/actors/clock-sheet.html", scrollable: [""] },
   };
 
   async _prepareContext(options) {

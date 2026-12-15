@@ -1,9 +1,9 @@
 import { createdDocsTracker, requireSystemActive } from "../helpers.js";
-import { BladesHelpers } from "/systems/blades68/module/blades-helpers.js";
+import { BladesHelpers } from "/systems/fitd-generic/module/blades-helpers.js";
 
 export default function register(quench) {
   quench.registerBatch(
-    "blades68.actors",
+    "fitd-generic.actors",
     (context) => {
       const { describe, it, assert, after } = context;
       const tracker = createdDocsTracker();

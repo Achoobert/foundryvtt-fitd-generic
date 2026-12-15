@@ -545,18 +545,6 @@
       "Name": "Maximum Gambits",
       "Hint": "Number of Gambit boxes on crew sheets."
     },
-    "Blades68": {
-      "Name": "Rules & Compendium Source",
-      "Hint": "Which compendium content populates popups. Existing items always appear.",
-      "BladesInTheDark": "Blades in the Dark",
-      "Blades68": "Blades '68",
-      "DogsInTheBark": "Dogs in the Bark",
-      "ImportedOnly": "Imported only"
-    },
-    "ShowKeys": {
-      "Name": "Show Keys & Deadlocks",
-      "Hint": "Shows the Keys & Deadlocks section on character sheets, independent of Blades '68 Mode."
-    },
     "SheetTheme": {
       "Name": "Sheet Theme",
       "Hint": "Visual look of character, crew, NPC, faction, and item sheet windows. Independent of the Rules & Compendium Source setting above.",
@@ -585,14 +573,6 @@
     "SheetBackgroundOpacity": {
       "Name": "Sheet Background Opacity",
       "Hint": "How transparent the Sheet Background Color is (Light and Dark Sheet Theme options only). 0 is fully transparent, 1 is fully opaque."
-    },
-    "PauseAnimation": {
-      "Name": "Pause Screen Animation",
-      "Hint": "Animated background behind the pause logo.",
-      "VHS": "VHS tape",
-      "Bluetime": "Bluetime",
-      "Vanilla": "None (logo only)",
-      "Classic": "Classic (original Blades in the Dark logo)"
     }
   },
   "BITD.log": {
@@ -604,5 +584,26 @@
       "NoNPC": "This NPC does not exist in the World or in a Compendium."
     }
   },
-  "BITD.Resources": "Resources"
+  "BITD.Resources": "Resources",
+  "BITD.AttributeLayout": {
+    "Title": "Attributes and Actions",
+    "Button": "Edit Attributes and Actions",
+    "MenuHint": "Rename the attributes and actions on character sheets, or change how many there are, to match your game.",
+    "Hint": "Each attribute is rolled for resistance and gets one die for every action under it with at least one dot. Changes apply to every character. Removing an action hides it but keeps its dots, so adding it back restores them.",
+    "Attribute": "Attribute",
+    "Label": "Attribute name",
+    "ActionLabel": "Action name",
+    "Tooltip": "Tooltip (optional)",
+    "KeyHint": "Storage key. It stays the same when you rename, so dots are kept.",
+    "AddAttribute": "Add attribute",
+    "AddAction": "Add action",
+    "RemoveAttribute": "Remove attribute",
+    "RemoveAction": "Remove action",
+    "MoveUp": "Move up",
+    "MoveDown": "Move down",
+    "Reset": "Reset to default",
+    "Save": "Save",
+    "NewAttribute": "New Attribute",
+    "NewAction": "New Action"
+  }
 }

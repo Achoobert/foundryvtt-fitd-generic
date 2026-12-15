@@ -9,13 +9,13 @@ export const preloadHandlebarsTemplates = async function () {
   // Define template paths to load
   const templatePaths = [
     // Actor Sheet Partials
-    "systems/blades68/templates/parts/coins.html",
-    "systems/blades68/templates/parts/attributes.html",
-    "systems/blades68/templates/parts/turf-list.html",
-    "systems/blades68/templates/parts/turf-header.html",
-    "systems/blades68/templates/parts/cohort-block.html",
-    "systems/blades68/templates/parts/factions.html",
-    "systems/blades68/templates/parts/active-effects.html",
+    "systems/fitd-generic/templates/parts/coins.html",
+    "systems/fitd-generic/templates/parts/attributes.html",
+    "systems/fitd-generic/templates/parts/turf-list.html",
+    "systems/fitd-generic/templates/parts/turf-header.html",
+    "systems/fitd-generic/templates/parts/cohort-block.html",
+    "systems/fitd-generic/templates/parts/factions.html",
+    "systems/fitd-generic/templates/parts/active-effects.html",
   ];
 
   // Load the template parts

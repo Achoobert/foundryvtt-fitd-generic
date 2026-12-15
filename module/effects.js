@@ -13,7 +13,7 @@ export function onManageActiveEffect(event, owner) {
       return owner.createEmbeddedDocuments("ActiveEffect", [
         {
           name: "New Effect",
-          icon: "systems/blades68/styles/assets/icons/Icon.3_13.webp",
+          icon: "systems/fitd-generic/styles/assets/icons/Icon.3_13.webp",
           origin: owner.uuid,
           "duration.rounds": selector.dataset.effectType === "temporary" ? 1 : undefined,
           disabled: selector.dataset.effectType === "inactive",

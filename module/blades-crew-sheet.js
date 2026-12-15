@@ -38,14 +38,14 @@ export class BladesCrewSheet extends BladesSheetV2 {
   };
 
   static PARTS = {
-    body: { template: "systems/blades68/templates/crew-sheet.html", scrollable: [""] },
+    body: { template: "systems/fitd-generic/templates/crew-sheet.html", scrollable: [""] },
   };
 
   async _prepareContext(options) {
     const ctx = await super._prepareContext(options);
     this._activeTab ??= "turfs";
 
-    const gambitsMax = Number(game.settings.get("blades68", "GambitsMax")) || 0;
+    const gambitsMax = Number(game.settings.get("fitd-generic", "GambitsMax")) || 0;
     const gambitsValue = Math.min(
       Math.max(Number(this.actor.system.gambits?.value) || 0, 0),
       gambitsMax,

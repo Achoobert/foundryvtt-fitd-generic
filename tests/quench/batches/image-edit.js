@@ -19,7 +19,7 @@ function stubFilePickerRender() {
 
 export default function register(quench) {
   quench.registerBatch(
-    "blades68.image-edit",
+    "fitd-generic.image-edit",
     (context) => {
       const { describe, it, assert, after } = context;
       const tracker = createdDocsTracker();

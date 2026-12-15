@@ -8,7 +8,7 @@ export class BladesNPCSheet extends BladesSheetV2 {
   };
 
   static PARTS = {
-    body: { template: "systems/blades68/templates/npc-sheet.html", scrollable: [""] },
+    body: { template: "systems/fitd-generic/templates/npc-sheet.html", scrollable: [""] },
   };
 
   async _prepareContext(options) {

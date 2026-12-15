@@ -2,7 +2,7 @@
 // dialog grows off the top of the screen with nothing to scroll. Cap the window
 // and scroll its content; keep the button footer pinned. Structure-agnostic on
 // purpose - we only rely on .window-content existing.
-dialog.blades68-dialog {
+dialog.fitd-dialog {
   max-height: 90vh;
 
   .window-content {

@@ -1,0 +1,58 @@
+<div class="attribute-layout-body">
+  <p class="hint">{{localize "BITD.AttributeLayout.Hint"}}</p>
+
+  <div class="attribute-layout-list">
+    {{#each attributes as |attr|}}
+    <fieldset class="attribute-layout-attribute" data-attribute-index="{{attr.index}}">
+      <legend>
+        {{localize "BITD.AttributeLayout.Attribute"}}
+        {{#if attr.key}}<code class="layout-key" data-tooltip="{{localize 'BITD.AttributeLayout.KeyHint'}}">{{attr.key}}</code>{{/if}}
+      </legend>
+
+      <div class="attribute-fields layout-row">
+        <input type="text" name="label" value="{{attr.shownLabel}}" data-original="{{attr.label}}"
+          placeholder="{{localize 'BITD.AttributeLayout.Label'}}" aria-label="{{localize 'BITD.AttributeLayout.Label'}}">
+        <input type="text" name="hint" value="{{attr.shownHint}}" data-original="{{attr.hint}}"
+          placeholder="{{localize 'BITD.AttributeLayout.Tooltip'}}" aria-label="{{localize 'BITD.AttributeLayout.Tooltip'}}">
+        <span class="layout-controls">
+          <button type="button" data-action="moveAttribute" data-direction="-1" {{#if attr.isFirst}}disabled{{/if}}
+            data-tooltip="{{localize 'BITD.AttributeLayout.MoveUp'}}"><i class="fas fa-arrow-up"></i></button>
+          <button type="button" data-action="moveAttribute" data-direction="1" {{#if attr.isLast}}disabled{{/if}}
+            data-tooltip="{{localize 'BITD.AttributeLayout.MoveDown'}}"><i class="fas fa-arrow-down"></i></button>
+          <button type="button" data-action="removeAttribute"
+            data-tooltip="{{localize 'BITD.AttributeLayout.RemoveAttribute'}}"><i class="fas fa-trash"></i></button>
+        </span>
+      </div>
+
+      <ol class="attribute-layout-actions">
+        {{#each attr.actions as |act|}}
+        <li class="layout-row" data-action-index="{{act.index}}">
+          <input type="text" name="label" value="{{act.shownLabel}}" data-original="{{act.label}}"
+            placeholder="{{localize 'BITD.AttributeLayout.ActionLabel'}}" aria-label="{{localize 'BITD.AttributeLayout.ActionLabel'}}">
+          <input type="text" name="hint" value="{{act.shownHint}}" data-original="{{act.hint}}"
+            placeholder="{{localize 'BITD.AttributeLayout.Tooltip'}}" aria-label="{{localize 'BITD.AttributeLayout.Tooltip'}}">
+          <span class="layout-controls">
+            {{#if act.key}}<code class="layout-key" data-tooltip="{{localize 'BITD.AttributeLayout.KeyHint'}}">{{act.key}}</code>{{/if}}
+            <button type="button" data-action="moveAction" data-direction="-1" {{#if act.isFirst}}disabled{{/if}}
+              data-tooltip="{{localize 'BITD.AttributeLayout.MoveUp'}}"><i class="fas fa-arrow-up"></i></button>
+            <button type="button" data-action="moveAction" data-direction="1" {{#if act.isLast}}disabled{{/if}}
+              data-tooltip="{{localize 'BITD.AttributeLayout.MoveDown'}}"><i class="fas fa-arrow-down"></i></button>
+            <button type="button" data-action="removeAction"
+              data-tooltip="{{localize 'BITD.AttributeLayout.RemoveAction'}}"><i class="fas fa-minus"></i></button>
+          </span>
+        </li>
+        {{/each}}
+      </ol>
+      <button type="button" class="layout-add-action" data-action="addAction">
+        <i class="fas fa-plus"></i> {{localize "BITD.AttributeLayout.AddAction"}}
+      </button>
+    </fieldset>
+    {{/each}}
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="addAttribute"><i class="fas fa-plus"></i> {{localize "BITD.AttributeLayout.AddAttribute"}}</button>
+    <button type="button" data-action="resetDefault"><i class="fas fa-undo"></i> {{localize "BITD.AttributeLayout.Reset"}}</button>
+    <button type="submit"><i class="fas fa-save"></i> {{localize "BITD.AttributeLayout.Save"}}</button>
+  </footer>
+</div>

@@ -119,7 +119,7 @@ async function showChatRollMessage(
           roll_status = "failure";
         }
       }
-      result = await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {
+      result = await renderTemplate("systems/fitd-generic/templates/chat/threat-roll.html", {
         rolls: z_rolls,
         zeromode: zeromode,
         method: method,
@@ -170,7 +170,7 @@ async function showChatRollMessage(
 
       //render the html
       if (firstLoop) {
-        result = await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {
+        result = await renderTemplate("systems/fitd-generic/templates/chat/threat-roll.html", {
           rolls: use_die,
           zeromode: zeromode,
           method: method,
@@ -185,7 +185,7 @@ async function showChatRollMessage(
         });
         firstLoop = false;
       } else {
-        result += await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {
+        result += await renderTemplate("systems/fitd-generic/templates/chat/threat-roll.html", {
           rolls: use_die,
           zeromode: zeromode,
           method: method,
@@ -202,7 +202,7 @@ async function showChatRollMessage(
     } //end for loop
 
     // render html for the note and the remaining die results
-    result += await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {
+    result += await renderTemplate("systems/fitd-generic/templates/chat/threat-roll.html", {
       rolls: s_rolls,
       zeromode: zeromode,
       method: method,
@@ -249,7 +249,7 @@ async function showChatRollMessage(
         effect_localize = "BITD.EffectStandard";
     }
 
-    result = await renderTemplate("systems/blades68/templates/chat/action-roll.html", {
+    result = await renderTemplate("systems/fitd-generic/templates/chat/action-roll.html", {
       rolls: rolls,
       zeromode: zeromode,
       method: method,
@@ -266,9 +266,9 @@ async function showChatRollMessage(
   // Check for Resistance roll
   else if (BladesHelpers.isAttributeAttribute(attribute_name)) {
     let stress = getBladesRollStress(rolls, zeromode);
-    let filepath = "systems/blades68/templates/chat/resistance-roll.html";
-    if (game.settings.get("blades68", "PushYourself")) {
-      filepath = "systems/blades68/templates/chat/push-yourself-roll.html";
+    let filepath = "systems/fitd-generic/templates/chat/resistance-roll.html";
+    if (game.settings.get("fitd-generic", "PushYourself")) {
+      filepath = "systems/fitd-generic/templates/chat/push-yourself-roll.html";
     }
     result = await renderTemplate(filepath, {
       rolls: rolls,
@@ -295,7 +295,7 @@ async function showChatRollMessage(
     // Don't write stress; the player updates their tracker by hand.
     ui.notifications?.info?.(game.i18n.localize("BITD.StressReminder"));
 
-    result = await renderTemplate("systems/blades68/templates/chat/vice-roll.html", {
+    result = await renderTemplate("systems/fitd-generic/templates/chat/vice-roll.html", {
       rolls: rolls,
       zeromode: zeromode,
       method: method,
@@ -309,7 +309,7 @@ async function showChatRollMessage(
   }
   // Check for Gather Information roll
   else if (attribute_name == "BITD.GatherInformation") {
-    result = await renderTemplate("systems/blades68/templates/chat/gather-info-roll.html", {
+    result = await renderTemplate("systems/fitd-generic/templates/chat/gather-info-roll.html", {
       rolls: rolls,
       zeromode: zeromode,
       method: method,
@@ -320,7 +320,7 @@ async function showChatRollMessage(
       edge: edge,
     });
   } else if (attribute_name == "BITD.ReduceHeat") {
-    result = await renderTemplate("systems/blades68/templates/chat/heat-roll.html", {
+    result = await renderTemplate("systems/fitd-generic/templates/chat/heat-roll.html", {
       rolls: rolls,
       zeromode: zeromode,
       method: method,
@@ -333,7 +333,7 @@ async function showChatRollMessage(
   }
   // Long-term project and healing both tick a clock by the same table.
   else if (attribute_name == "BITD.LongTermProject" || attribute_name == "BITD.Healing") {
-    result = await renderTemplate("systems/blades68/templates/chat/clock-roll.html", {
+    result = await renderTemplate("systems/fitd-generic/templates/chat/clock-roll.html", {
       rolls: rolls,
       zeromode: zeromode,
       method: method,
@@ -349,7 +349,7 @@ async function showChatRollMessage(
   }
   // Check for Engagement roll
   else if (attribute_name == "BITD.Engagement") {
-    result = await renderTemplate("systems/blades68/templates/chat/engagement-roll.html", {
+    result = await renderTemplate("systems/fitd-generic/templates/chat/engagement-roll.html", {
       rolls: rolls,
       zeromode: zeromode,
       method: method,
@@ -379,7 +379,7 @@ async function showChatRollMessage(
         break;
     }
 
-    result = await renderTemplate("systems/blades68/templates/chat/asset-roll.html", {
+    result = await renderTemplate("systems/fitd-generic/templates/chat/asset-roll.html", {
       rolls: rolls,
       zeromode: zeromode,
       method: method,
@@ -393,7 +393,7 @@ async function showChatRollMessage(
   }
   // Fortune roll if not specified
   else {
-    result = await renderTemplate("systems/blades68/templates/chat/fortune-roll.html", {
+    result = await renderTemplate("systems/fitd-generic/templates/chat/fortune-roll.html", {
       rolls: rolls,
       zeromode: zeromode,
       method: method,
@@ -579,7 +579,7 @@ export async function simpleRollPopup({ actor = null, selection = "fortune" } = 
 
   const showNotes = (() => {
     try {
-      return Boolean(game.settings.get("blades68", "RollNotes"));
+      return Boolean(game.settings.get("fitd-generic", "RollNotes"));
     } catch (error) {
       return false;
     }

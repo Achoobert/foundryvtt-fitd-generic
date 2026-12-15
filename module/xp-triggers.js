@@ -38,7 +38,7 @@ function defaultCrewHtml() {
 
 function isEnabled() {
   try {
-    return Boolean(game.settings.get("blades68", "CustomXpTriggers"));
+    return Boolean(game.settings.get("fitd-generic", "CustomXpTriggers"));
   } catch (err) {
     return false;
   }
@@ -71,7 +71,7 @@ export async function ensureXpTriggersJournal() {
       ],
     });
   } catch (err) {
-    console.error("blades68 | Failed to create the XP Triggers journal:", err);
+    console.error("fitd-generic | Failed to create the XP Triggers journal:", err);
     return null;
   }
 }
@@ -111,18 +111,18 @@ export async function getXpTriggerHtml(kind, cluesHtml) {
       async: true,
     });
   } catch (err) {
-    console.error("blades68 | Failed to render custom XP triggers:", err);
+    console.error("fitd-generic | Failed to render custom XP triggers:", err);
     return null;
   }
 }
 
-export function rerenderBlades68Sheets() {
+export function rerenderSystemSheets() {
   for (const app of Object.values(ui.windows).concat(
     Array.from(foundry.applications.instances?.values?.() ?? []),
   )) {
     const el = app.element;
-    const hasBlades68Class = el?.classList?.contains?.("blades68") ?? el?.hasClass?.("blades68");
-    if (hasBlades68Class) app.render(false);
+    const hasSystemClass = el?.classList?.contains?.("fitd") ?? el?.hasClass?.("fitd");
+    if (hasSystemClass) app.render(false);
   }
 }
 
@@ -131,7 +131,7 @@ export function registerXpTriggerHooks() {
     if (!isEnabled()) return;
     const journalName = doc?.parent?.name ?? doc?.name;
     if (journalName !== XP_TRIGGERS_JOURNAL_NAME) return;
-    rerenderBlades68Sheets();
+    rerenderSystemSheets();
   };
 
   Hooks.on("updateJournalEntryPage", onJournalChange);

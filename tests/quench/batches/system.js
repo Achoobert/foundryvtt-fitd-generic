@@ -2,14 +2,14 @@ import { requireSystemActive } from "../helpers.js";
 
 export default function register(quench) {
   quench.registerBatch(
-    "blades68.system",
+    "fitd-generic.system",
     (context) => {
       const { describe, it, assert } = context;
 
-      describe("Blades68 system config", function () {
+      describe("FitD Generic system config", function () {
         it("is the active system", function () {
           const system = requireSystemActive();
-          assert.equal(system.id, "blades68");
+          assert.equal(system.id, "fitd-generic");
         });
 
         it("exposes the dice API on game.blades", function () {

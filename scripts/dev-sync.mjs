@@ -6,7 +6,7 @@ import { ClassicLevel } from "classic-level";
 import { DATA_DIR } from "./lib/fvtt-config.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const TARGET = path.join(DATA_DIR, "systems", "blades68");
+const TARGET = path.join(DATA_DIR, "systems", "fitd-generic");
 
 const ENTRIES_TO_SYNC = [
   "system.json",

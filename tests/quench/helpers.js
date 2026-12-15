@@ -1,11 +1,11 @@
 /* global game */
 
-export const SYSTEM_ID = "blades68";
+export const SYSTEM_ID = "fitd-generic";
 
 export function requireSystemActive() {
   if (game.system.id !== SYSTEM_ID) {
     throw new Error(
-      `Expected system "${SYSTEM_ID}" active, got "${game.system.id}" — is Blades68 the world's system?`,
+      `Expected system "${SYSTEM_ID}" active, got "${game.system.id}" — is FitD Generic the world's system?`,
     );
   }
   return game.system;

@@ -1,0 +1,98 @@
+// GM window for the attribute and action layout
+// (module/apps/attribute-layout-config.js).
+.fitd-attribute-layout {
+  .window-content {
+    padding: 0;
+  }
+
+  .attribute-layout-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 8px;
+    padding: 8px;
+
+    > .hint {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+  }
+
+  .attribute-layout-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  fieldset.attribute-layout-attribute {
+    margin: 0;
+    padding: 6px 8px;
+
+    legend {
+      font-weight: bold;
+    }
+  }
+
+  .layout-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    input[name="label"] {
+      flex: 2;
+    }
+
+    input[name="hint"] {
+      flex: 3;
+    }
+  }
+
+  .attribute-fields {
+    margin-bottom: 6px;
+  }
+
+  .attribute-layout-actions {
+    margin: 0 0 6px 16px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .layout-controls {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    button {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 26px;
+      padding: 0;
+      line-height: 1;
+    }
+  }
+
+  .layout-key {
+    font-size: 10px;
+    opacity: 0.7;
+    margin: 0 4px;
+  }
+
+  .layout-add-action {
+    width: auto;
+    margin-left: 16px;
+  }
+
+  .form-footer {
+    display: flex;
+    gap: 6px;
+
+    button {
+      flex: 1;
+    }
+  }
+}

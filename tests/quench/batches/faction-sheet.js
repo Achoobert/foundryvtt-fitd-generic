@@ -28,7 +28,7 @@ async function waitFor(check) {
 
 export default function register(quench) {
   quench.registerBatch(
-    "blades68.faction-sheet",
+    "fitd-generic.faction-sheet",
     (context) => {
       const { describe, it, assert, after } = context;
       const tracker = createdDocsTracker();

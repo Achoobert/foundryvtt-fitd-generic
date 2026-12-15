@@ -1,131 +1,80 @@
-# FoundryVTT Blades in the Dark character and crew sheets
+# Forged in the Dark (Generic) for Foundry VTT
 
-<p align="center">
-<img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/Achoobert/foundryvtt_blades68"> <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/Achoobert/foundryvtt_blades68"> <img alt="GitHub All Releases" src="https://img.shields.io/github/downloads/Achoobert/foundryvtt_blades68/total" /> <img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/Achoobert/foundryvtt_blades68?label=latest%20release" />
-</p>
-<p align="center">
-<img alt="GitHub" src="https://img.shields.io/github/license/Achoobert/foundryvtt_blades68"> <a href="https://github.com/Achoobert/foundryvtt_blades68/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/Achoobert/foundryvtt_blades68"></a> <a href="https://github.com/Achoobert/foundryvtt_blades68/network"><img alt="GitHub forks" src="https://img.shields.io/github/forks/Achoobert/foundryvtt_blades68"></a> <a href="https://github.com/Achoobert/foundryvtt_blades68/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Achoobert/foundryvtt_blades68"></a>
-</p>
+A Foundry VTT game system for any Forged in the Dark game. It gives you
+character, crew, faction, NPC, and clock sheets plus the dice rolls, but no
+game content. You bring the playbooks, abilities, items, and factions for the
+game you run.
 
-<https://foundryvtt.com/packages/blades68>
+Manifest URL:
 
 ```console
-https://github.com/achoobert/foundryvtt_blades68/releases/latest/download/system.json
+https://github.com/Achoobert/foundryvtt-fitd-generic/releases/latest/download/system.json
 ```
 
-🚧 🚧 🚧 🚧
-WARNING this is a UNOFFICIAL work in progress.
-My goal is to provide nice player-facing sheets and rolls NOT to perfectly model everything in the rulebook!
-I seriously doubt this can be merged back into the base blades system at this point, and I'm going to be too busy running games to try anytime soon. Thus even though I'm keeping it close to the base Blades system this will be a seperate fork for the time being.
-
-If this game system helped you, I may have some games open if you want to play some blades68!
-<https://startplaying.games/gm/schubert>
-🚧 🚧 🚧
-
-If you like our work - use the system, use it all, and may the shadows cover your way.
-If you have questions, please ask them on the #forged-in-the-dark channel of the [FoundryVTT Discord](https://discord.gg/foundryvtt)
+This is an unofficial work in progress. The goal is nice player-facing sheets
+and rolls, not a perfect model of every rulebook.
 
 ## Usage
 
-`"Item" - all classes, crew types, upgrades, items, abilities, upgrades, etc.`
+`"Item"` covers playbooks (classes), crew types, upgrades, items, abilities,
+heritages, backgrounds, vices, and so on.
 
-- All bars can be adjusted by clicking on the box that you want to check. Clicking or right-clicking a checked box will uncheck it.
-- To add items you can click a corresponding link or drag items from compendium/game to the sheet.
-- To enable Deep Cuts options, use the settings menu.
+- Click a box on any bar to fill it. Click or right-click a filled box to clear it.
+- Add items with the link on the sheet, or drag them in from a compendium or the
+  Items sidebar.
+- Click an added item (playbook, vice, background, and so on) to see its details.
+- To make a custom ability, create a new Item of that type, fill it in, then drag
+  it onto the sheet or add it with the sheet button.
+- Optional rules (Deep Cuts load, XP clocks, push yourself, threat rolls, and
+  more) live in the system settings.
 
-- To see the description of Class, Vice, Background, etc you can just click added item and see all the info in the popup.
-- To add Custom abilities just add a new "Foundry Item" of the corresponding type and fill all the necessary info. Then drag it to the sheet or add via button on a sheet.
+## Attributes and actions
 
-I left in the old Blades classes: since 68 is MEANT to be able to cross-play with old playbooks.
+Every Forged in the Dark game names its attributes and actions its own way, and
+some use a different number of them. As GM, open **Game Settings → Configure
+Settings → Forged in the Dark (Generic) → Edit Attributes and Actions**.
 
-### Random NPC (Shattered Isles Names Macro compendium)
+- Rename any attribute or action, and give it an optional tooltip.
+- Add or remove attributes, and add or remove actions under each one.
+- Reorder them with the arrows.
+- **Reset to default** brings back the Blades in the Dark layout
+  (Insight, Prowess, Resolve with four actions each).
 
-Click **Random NPC** → new NPC. Random culture, random gender, random name. Trait, interest, goal, look, method → actor notes.
+Changes apply to every character right away, no reload needed. Each attribute
+and action keeps a storage key (shown small in the editor) that does not change
+when you rename it, so dots stay put. Removing an action only hides it, so adding
+it back with the same key brings its dots back.
 
-- Actor → **Random Basic NPC** folder. No folder? Made.
-- Token linked. Token dropped middle of view.
-- **Actor Namer**, no token selected → same thing, its own culture + gender.
-- **Actor Namer**, tokens selected → rename them. Same as before.
-- Script own: `game.blades.names` (`applyRandomName`, `createRandomNpc`, `createBasicNpc`).
-- Rulebook imported? Random NPC → '68 names. Every new NPC → '68 look, style, profession, trait, interest.
+## Adding your game's content
 
-### Import Blades '68 Rulebook (Blades '68 Macros compendium)
+The system ships with no compendium packs. You can:
 
-Own books → pick PDFs → content in world. Nothing from books ships with system. PDFs read in browser.
-
-- Rulebook PDF (`blades68_v1.0.1_digital.pdf`) → People roll tables (names, family names, hull designations, looks, styles, professions, traits, interests) → **Blades '68 People** RollTable folder.
-- BLUE Files PDF (`b68_BLUEfiles_v1.2_digital.pdf`) → 7 "Freedom on Their Terms" factions + logo art → **The BLUE Files Factions** Item folder. Art → `blades68/factions/`.
-- Either PDF optional. Run again → same tables/items refreshed, no dupes.
-
-## Compendium sources
-
-Compendium data lives as lossless YAML under `yml_source/` (mirrors the Foundry sidebar folders). Generated `packs/*.db` files are build artifacts — not tracked in git.
-
-```console
-npm run packs:build
-```
-
-Local `npm run watch` / `npm run dev` rebuild packs from YAML before syncing into Foundry. Release workflows build packs before zipping.
-
-## Screenshots
-
-### Character Sheet
-
-![alt screen][character_sheet]
-
-### Crew Sheet
-
-![alt screen][crew_sheet]
-![alt screen][crew_abilities]
-![alt screen][hull_special]
-
-### NPCs and Factions
-
-![alt screen][npc_sheet]
-![alt screen][faction_relationships]
-
-### Rolls
-
-![alt screen][screenshot_roll_1]
-![alt screen][screenshot_roll_2]
-![alt screen][chat_cards_3]
-
-### Clocks
-
-![alt screen][industrial_clock]
-
-### Pause Screen
-
-![alt screen][pause_screen]
-
-### Compendium
-
-![alt screen][screenshot_compendium]
-
-### PDF import
-
-![alt screen][faction_image_import]
+- Build Items and Actors in your world and use them right away. Sheet catalogs
+  list world items of the right type.
+- Put them in a compendium from any module. Sheet catalogs also read every
+  compendium the world can see, so a content module just works.
+- Keep content in this repo as YAML under `yml_source/` and build it with
+  `npm run packs:build`. See [yml_source/README.md](yml_source/README.md).
 
 ## Clocks
 
-- To add clock go to Actors tab and create a new Actor of type "🕛 clock".
-- To share it to other players just drag it to a scene.
+- Create an Actor of type "🕛 clock" in the Actors tab.
+- Drag it onto a scene to share it with players.
 
 ## Supported Languages
 
 - English
-  (old translation of old content has not been removed, but is entirely untested)
+- Older translations from the upstream system are still here but untested.
 
 ## Troubleshooting
 
-- If you can't find the drag-n-dropped item, refer to "All Items" tab on each sheet.
+- Can't find an item you dropped? Check the "All Items" tab on the sheet.
 
 ## Credits
 
 - This work is based on Blades in the Dark (found at <http://www.bladesinthedark.com/>), product of One Seven Design, developed and authored by John Harper, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (<http://creativecommons.org/licenses/by/3.0/>).
-- TODO attribute blades68
-- TODO attribute trouble engine
-- This game system for FoundryVTT was originally made and maintained by Megastruktur (<https://github.com/megastruktur/foundryvtt-blades-in-the-dark>_)
+- This system started as a fork of the Blades in the Dark system for Foundry VTT, made and maintained by Megastruktur (<https://github.com/megastruktur/foundryvtt-blades-in-the-dark>), with later work by drewg13, justinross, Dez384, and others.
+- It was then split out of the Blades '68 system (<https://github.com/Achoobert/foundryvtt_blades68>), with the Blades '68 content and rules removed.
 - Some assets were taken from here (thank you timdenee and joesinghaus): <https://github.com/joesinghaus/Blades-in-the-Dark>
 - Some icons are from <https://game-icons.net/>, licensed under CC BY 3.0 (<https://creativecommons.org/licenses/by/3.0/>):
   - [Bowie knife](https://game-icons.net/1x1/skoll/bowie-knife.html) by Skoll (modified)
@@ -134,42 +83,3 @@ Local `npm run watch` / `npm run dev` rebuild packs from YAML before syncing int
   - [Meat](https://game-icons.net/1x1/lorc/meat.html) by Lorc
   - [Money stack](https://game-icons.net/1x1/delapouite/money-stack.html) by Delapouite
   - [Pill](https://game-icons.net/1x1/lorc/pill.html) by Lorc
-
-[character_sheet]: ./info_images/character_sheet.webp "character sheet"
-[crew_sheet]: ./info_images/crew_sheet.webp "crew sheet"
-[crew_abilities]: ./info_images/crew_abilities.webp "crew abilities"
-[hull_special]: ./info_images/hull_special.webp "hull special abilities"
-[npc_sheet]: ./info_images/npc_sheet.webp "NPC sheet"
-[faction_relationships]: ./info_images/faction_relationships.webp "faction relationships"
-[chat_cards_3]: ./info_images/chat_cards_3.webp "roll chat cards"
-[pause_screen]: ./info_images/pause_screen.webp "pause screen"
-[industrial_clock]: ./info_images/industrial_clocks.webp "industrial clocks from old dog games"
-[screenshot_compendium]: ./info_images/screenshot_compendium.webp "screenshot_compendium"
-[screenshot_roll_1]: ./info_images/screenshot_roll_1.webp "screenshot_roll_1"
-[screenshot_roll_2]: ./info_images/screenshot_roll_2.webp "screenshot_roll_2"
-[faction_image_import]: ./info_images/faction_image_import.webp "faction_image_import"
-
-Get the runaways
-<https://moth-lands.itch.io/runnaways>
-
-text and icons imported from:
-<https://github.com/Roll20/roll20-character-sheets/tree/master/Blades%2068>
-under an MIT lisence
-
-Industrial-Fantasy Clocks from Tim Denee
-<https://www.olddog.games/Industrial-Fantasy-Clocks>
-
-Credits and License
-This work is based on Blades 68, product of Evil Hat, developed and authored by  Tim Denee
-text and icons imported from: roll20-character-sheets where they are shared under an MIT lisence
-
-Also contains work is based on Blades in the Dark, product of One Seven Design, developed and authored by John Harper, and licensed for our use under the Creative Commons Attribution 3.0 Unported license.
-This game system is a modified fork of one originally made and maintained by Dez384: foundryvtt-blades-in-the-dark who forked it from Megastruktur: <https://github.com/megastruktur/foundryvtt-blades-in-the-dark>
-
-Also uses character sheet styling from foundry-bitd-alternate-sheets
-
-Dice popup styling from foundryvtt-fitdroller, with some design taken from the foundryvtt-scum-and-villainy system
-Some assets were taken from here (thank you timdenee and joesinghaus): <https://github.com/joesinghaus/Blades-in-the-Dark>
-
-Industrial-Fantasy Clocks from Tim Denee <https://www.olddog.games/Industrial-Fantasy-Clocks>
-Get rules for the "Runaways" crew here: Runnaways

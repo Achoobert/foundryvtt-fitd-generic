@@ -29,7 +29,10 @@ export class BladesItem extends Item {
     if (itemData.img.includes("/mystery-man")) {
       itemData.img = null;
     }
-    const html = await renderTemplate("systems/blades68/templates/chat/chat-item.html", itemData);
+    const html = await renderTemplate(
+      "systems/fitd-generic/templates/chat/chat-item.html",
+      itemData,
+    );
     const chatData = {
       user: game.userId,
       content: html,

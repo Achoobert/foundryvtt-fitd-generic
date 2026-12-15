@@ -14,7 +14,7 @@ try {
 const baseUrl = process.env.FOUNDRY_BASE_URL || fvttConfig?.baseURL || "http://localhost:30000";
 const adminPassword =
   process.env.FOUNDRY_ADMIN_KEY || process.env.FOUNDRY_PASSWORD || fvttConfig?.adminPassword || "";
-const foundryWorld = process.env.FOUNDRY_WORLD || fvttConfig?.testWorldName || "blades68";
+const foundryWorld = process.env.FOUNDRY_WORLD || fvttConfig?.testWorldName || "fitd-generic";
 
 const isCiRun = process.env.CI === "true" || process.env.CYPRESS_CI === "1";
 

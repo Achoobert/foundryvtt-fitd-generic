@@ -19,7 +19,7 @@ function api() {
 
 export default function register(quench) {
   quench.registerBatch(
-    "blades68.token-action-hud",
+    "fitd-generic.token-action-hud",
     (context) => {
       const { describe, it, assert, before, beforeEach, after } = context;
       const tracker = createdDocsTracker();
@@ -192,6 +192,6 @@ export default function register(quench) {
         });
       });
     },
-    { displayName: "Blades68: Token Action HUD" },
+    { displayName: "Token Action HUD" },
   );
 }

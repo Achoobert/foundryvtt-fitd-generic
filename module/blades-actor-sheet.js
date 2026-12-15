@@ -7,7 +7,7 @@ import { simpleRollPopup } from "./blades-roll.js";
 
 export class BladesActorSheet extends BladesSheetV2 {
   static DEFAULT_OPTIONS = {
-    classes: [...super.DEFAULT_OPTIONS.classes, "blades68", "pc"],
+    classes: [...super.DEFAULT_OPTIONS.classes, "fitd", "pc"],
     position: { width: 790, height: 890 },
     actions: {
       "bid.rollAttribute": BladesActorSheet._onRollAttribute,
@@ -33,7 +33,7 @@ export class BladesActorSheet extends BladesSheetV2 {
   };
 
   static PARTS = {
-    body: { template: "systems/blades68/templates/actor-sheet.html", scrollable: [""] },
+    body: { template: "systems/fitd-generic/templates/actor-sheet.html", scrollable: [""] },
   };
 
   static TABS = {
@@ -70,7 +70,7 @@ export class BladesActorSheet extends BladesSheetV2 {
         usesUsed,
         usesText,
         usesIndexes: Array.from({ length: usesMax }, (_, idx) => idx + 1),
-        struck: Boolean(i.getFlag("blades68", "struck")),
+        struck: Boolean(i.getFlag("fitd-generic", "struck")),
       };
     });
     const abilityShortList = ownedAbilities
@@ -97,13 +97,13 @@ export class BladesActorSheet extends BladesSheetV2 {
         bonusLabel: `x${numAvailable}`,
         loadIndexes: Array.from({ length: loadValue }, (_, idx) => idx + 1),
         hasNoLoad: loadValue === 0,
-        struck: Boolean(i.getFlag("blades68", "struck")),
+        struck: Boolean(i.getFlag("fitd-generic", "struck")),
       };
     });
 
     let deepCutLoad = false;
     try {
-      deepCutLoad = Boolean(game.settings.get("blades68", "DeepCutLoad"));
+      deepCutLoad = Boolean(game.settings.get("fitd-generic", "DeepCutLoad"));
     } catch (err) {
       deepCutLoad = false;
     }
@@ -191,13 +191,13 @@ export class BladesActorSheet extends BladesSheetV2 {
     if (itemId) {
       const item = this.actor.items.get(itemId);
       if (!item) return;
-      await item.setFlag("blades68", "struck", !item.getFlag("blades68", "struck"));
+      await item.setFlag("fitd-generic", "struck", !item.getFlag("fitd-generic", "struck"));
       return;
     }
     const sourceId = target.closest("[data-source-id]")?.dataset.sourceId;
     if (!sourceId) return;
-    const struck = this.actor.getFlag("blades68", "struckCatalog")?.[sourceId];
-    await this.actor.setFlag("blades68", `struckCatalog.${sourceId}`, !struck);
+    const struck = this.actor.getFlag("fitd-generic", "struckCatalog")?.[sourceId];
+    await this.actor.setFlag("fitd-generic", `struckCatalog.${sourceId}`, !struck);
   }
 
   /**
@@ -219,7 +219,7 @@ export class BladesActorSheet extends BladesSheetV2 {
     const owned = this.actor.items
       .filter((i) => i.type === itemType)
       .sort((a, b) => a.sort - b.sort);
-    const struckCatalog = this.actor.getFlag("blades68", "struckCatalog") ?? {};
+    const struckCatalog = this.actor.getFlag("fitd-generic", "struckCatalog") ?? {};
 
     if (!selectedClass) {
       return { catalog: [], other: owned };
@@ -313,8 +313,8 @@ export class BladesActorSheet extends BladesSheetV2 {
     await simpleRollPopup({ actor: this.actor, selection: target?.dataset?.rollSelection });
   }
 
-  // Stress header: open the normal attribute roll for the lowest of
-  // insight/prowess/resolve (first one wins on a tie).
+  // Stress header: open the normal attribute roll for the lowest attribute
+  // in the layout (first one wins on a tie).
   static async _onRollWeakestAttribute(event) {
     event.preventDefault();
     const dice = this.actor.getRollData()?.dice_amount ?? {};

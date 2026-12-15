@@ -215,7 +215,7 @@
       <a class="down-exp-clock" data-action="bid.expClockDown" data-tooltip="{{localize 'BITD.MinusXP'}}"><i class="fas fa-caret-down"></i></a>
     </div>
     <img
-      src="systems/blades68/themes/yellow/{{system.exp_clock.size}}clock_{{system.exp_clock.value}}.svg"
+      src="systems/fitd-generic/themes/yellow/{{system.exp_clock.size}}clock_{{system.exp_clock.value}}.svg"
       height="45" width="45" style="border-style: none" />
     {{#if (gteq system.exp_clock.number 1)}}
     <div class="flex-vertical" style="font-size: 16px">
@@ -225,12 +225,12 @@
     </div>
     {{#if (lteq system.exp_clock.number 10)}}
     {{#times_from 1 system.exp_clock.number}}
-    <img src="systems/blades68/themes/yellow/6clock_6.svg" height="45"
+    <img src="systems/fitd-generic/themes/yellow/6clock_6.svg" height="45"
       width="45"
       style="border-style: none" />
     {{/times_from}}
     {{else}}
-    <img src="systems/blades68/themes/yellow/6clock_6.svg" height="45"
+    <img src="systems/fitd-generic/themes/yellow/6clock_6.svg" height="45"
       width="45"
       style="border-style: none" />
     <p style="font-family: Kirsty, serif; font-size: 24px">x {{system.exp_clock.number}}</p>
@@ -249,7 +249,7 @@
       <div id="character-{{../_id}}-attributes-{{attribute_name}}" class="attribute">
         <div id="character-{{../_id}}-attributes-{{attribute_name}}-title" class="attributes-exp">
           <div class="stripe">
-            <a class="attribute-label roll-die-attribute rollable-text on-black-banner" data-action="bid.rollAttribute" data-roll-attribute="{{attribute_name}}" data-tooltip="{{localize (concat attribute.label 'Context')}}">{{localize attribute.label}}</a>
+            <a class="attribute-label roll-die-attribute rollable-text on-black-banner" data-action="bid.rollAttribute" data-roll-attribute="{{attribute_name}}" {{#if attribute.hint}}data-tooltip="{{localize attribute.hint}}"{{/if}}>{{localize attribute.label}}</a>
           </div>
           <div class="stripe-tooth-body">
             {{#if (getSetting 'ClockXP')}}
@@ -297,7 +297,7 @@
               <label data-tooltip="{{localize "BITD.NoMastery"}}" style="filter: unset; opacity: unset; cursor: unset; background-color: #dadbed; border-color: gray"></label>
             {{/if}}
 
-            <div class="attribute-skill-label roll-die-attribute rollable-text" data-action="bid.rollAttribute" data-roll-attribute="{{skill_name}}" data-tooltip="{{localize (concat skill.label 'Context')}}">{{localize skill.label}}</div>
+            <div class="attribute-skill-label roll-die-attribute rollable-text" data-action="bid.rollAttribute" data-roll-attribute="{{skill_name}}" {{#if skill.hint}}data-tooltip="{{localize skill.hint}}"{{/if}}>{{localize skill.label}}</div>
             {{/multiboxes}}
           </div>
         </div>
@@ -420,7 +420,7 @@
                 <div class="item-description">{{{item.system.description}}}</div>
               </div>
               <div class="item-controls-stack">
-                <a class="item-control item-drag draggable" data-tooltip="{{localize 'BITD.DragToReorder'}}"><i class="b68-drag-icon"></i></a>
+                <a class="item-control item-drag draggable" data-tooltip="{{localize 'BITD.DragToReorder'}}"><i class="fitd-drag-icon"></i></a>
                 <a class="item-control item-post" data-action="bid.itemPost"
                   data-tooltip="{{localize 'BITD.TitlePostItem'}}"><i class="fas fa-comment"></i></a>
                 <a class="item-control item-delete" data-action="bid.itemDelete"
@@ -510,7 +510,7 @@
                     {{/if}}
                   </span>
                   <span class="item-row-controls">
-                    <a class="item-control item-drag draggable" data-tooltip="{{localize 'BITD.DragToReorder'}}"><i class="b68-drag-icon"></i></a>
+                    <a class="item-control item-drag draggable" data-tooltip="{{localize 'BITD.DragToReorder'}}"><i class="fitd-drag-icon"></i></a>
                     <a class="item-control item-post" data-action="bid.itemPost" data-tooltip="{{localize 'BITD.TitlePostItem'}}"><i class="fas fa-comment"></i></a>
                     <a class="item-control other-item-delete" data-action="bid.otherItemDelete" data-tooltip="{{localize 'BITD.TitleDeleteItem'}}"><i class="fas fa-trash"></i></a>
                   </span>

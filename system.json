@@ -1,8 +1,8 @@
 {
-  "id": "blades68",
-  "title": "Blades '68",
-  "description": "Blades '68, a swinging system.",
-  "version": "7.0.0",
+  "id": "fitd-generic",
+  "title": "Forged in the Dark (Generic)",
+  "description": "A generic Forged in the Dark system. Rename attributes and actions, bring your own playbooks.",
+  "version": "0.1.0",
   "compatibility": {
     "minimum": 14,
     "verified": "14.371"
@@ -24,123 +24,70 @@
       "name": "achoobert"
     }
   ],
-  "esmodules": [
-    "module/blades.js"
-  ],
-  "styles": [
-    "styles/blades.css"
-  ],
+  "esmodules": ["module/blades.js"],
+  "styles": ["styles/blades.css"],
   "flags": {
     "hotReload": {
-      "extensions": [
-        "hbs",
-        "css",
-        "json",
-        "js",
-        "html"
-      ],
-      "paths": [
-        "styles/",
-        "lang/",
-        "templates/",
-        "themes/",
-        "packs/",
-        "module/"
-      ]
+      "extensions": ["hbs", "css", "json", "js", "html"],
+      "paths": ["styles/", "lang/", "templates/", "themes/", "packs/", "module/"]
     }
   },
   "documentTypes": {
     "Actor": {
       "character": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "crew": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "npc": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "factions": {},
-      "\ud83d\udd5b clock": {}
+      "🕛 clock": {}
     },
     "Item": {
       "faction": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "item": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "class": {
-        "htmlFields": [
-          "description",
-          "experience_clues"
-        ]
+        "htmlFields": ["description", "experience_clues"]
       },
       "ability": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "heritage": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "background": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "vice": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "hunting_grounds": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "cohort": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "crew_type": {
-        "htmlFields": [
-          "description",
-          "experience_clues"
-        ]
+        "htmlFields": ["description", "experience_clues"]
       },
       "crew_reputation": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "crew_upgrade": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "crew_ability": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "prison": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       }
     }
   },
@@ -165,6 +112,7 @@
       }
     ]
   },
-  "manifest": "https://github.com/Achoobert/foundryvtt_blades68/releases/latest/download/system.json",
-  "download": "https://github.com/Achoobert/foundryvtt_blades68/releases/latest/download/system.zip"
+  "manifest": "https://github.com/Achoobert/foundryvtt-fitd-generic/releases/latest/download/system.json",
+  "download": "https://github.com/Achoobert/foundryvtt-fitd-generic/releases/latest/download/system.zip",
+  "url": "https://github.com/Achoobert/foundryvtt-fitd-generic"
 }

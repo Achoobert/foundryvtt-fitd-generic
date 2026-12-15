@@ -51,7 +51,7 @@ Cypress.Commands.add("confirmWorldMigrationIfShown", () => {
 });
 
 Cypress.Commands.add("launchTestWorldFromSetup", (worldTitle) => {
-  const name = worldTitle ?? Cypress.env("FOUNDRY_WORLD") ?? "blades68";
+  const name = worldTitle ?? Cypress.env("FOUNDRY_WORLD") ?? "fitd-generic";
   cy.url().then((url) => {
     if (url.includes("/join")) {
       cy.log("World already running (join page) — skip setup launch");

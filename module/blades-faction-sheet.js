@@ -23,7 +23,7 @@ const FACTION_SORTS = {
 
 export class BladesFactionSheet extends BladesSheetV2 {
   static DEFAULT_OPTIONS = {
-    classes: [...super.DEFAULT_OPTIONS.classes, "blades68", "faction"],
+    classes: [...super.DEFAULT_OPTIONS.classes, "fitd", "faction"],
     position: { width: 730, height: "auto" },
     actions: {
       "bid.updateBox": BladesFactionSheet._onUpdateBox,
@@ -31,7 +31,7 @@ export class BladesFactionSheet extends BladesSheetV2 {
   };
 
   static PARTS = {
-    body: { template: "systems/blades68/templates/faction-sheet.html", scrollable: [""] },
+    body: { template: "systems/fitd-generic/templates/faction-sheet.html", scrollable: [""] },
   };
 
   async _prepareContext(options) {

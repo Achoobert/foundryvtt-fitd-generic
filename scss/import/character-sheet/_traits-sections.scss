@@ -98,11 +98,14 @@
   .attributes-row {
     .attributes {
       flex-direction: row;
+      flex-wrap: wrap;
       width: auto;
       gap: 10px;
 
+      // The GM picks how many attributes there are (attribute layout setting),
+      // so let them wrap onto a second row instead of squeezing.
       .attribute {
-        flex: 1;
+        flex: 1 1 160px;
       }
     }
   }

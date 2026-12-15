@@ -1,6 +1,6 @@
 import { generateRandomId } from "./compat.js";
 import { openFormDialog } from "./lib/dialog-compat.js";
-import { ATTRIBUTES } from "./data/attributes.js";
+import { getAttributes } from "./data/attributes.js";
 
 export class BladesHelpers {
   /**
@@ -131,7 +131,7 @@ export class BladesHelpers {
   static getAttributeLabel(attribute_name) {
     let attribute_labels = {};
 
-    for (const [att_name, attribute] of Object.entries(ATTRIBUTES)) {
+    for (const [att_name, attribute] of Object.entries(getAttributes())) {
       attribute_labels[att_name] = attribute.label;
       for (const [skill_name, skill_label] of Object.entries(attribute.skills)) {
         attribute_labels[skill_name] = skill_label;
@@ -148,7 +148,7 @@ export class BladesHelpers {
    * @returns {string}
    */
   static getRollLabel(roll_name) {
-    for (const [att_name, attribute] of Object.entries(ATTRIBUTES)) {
+    for (const [att_name, attribute] of Object.entries(getAttributes())) {
       if (att_name == roll_name) {
         return attribute.label;
       }
@@ -169,7 +169,7 @@ export class BladesHelpers {
    * @returns {Boolean}
    */
   static isAttributeAction(attribute_name) {
-    for (const attribute of Object.values(ATTRIBUTES)) {
+    for (const attribute of Object.values(getAttributes())) {
       if (attribute_name in attribute.skills) {
         return true;
       }
@@ -185,7 +185,7 @@ export class BladesHelpers {
    * @returns {Boolean}
    */
   static isAttributeAttribute(attribute_name) {
-    return attribute_name in ATTRIBUTES;
+    return attribute_name in getAttributes();
   }
 
   /**
@@ -205,7 +205,7 @@ export class BladesHelpers {
    */
   static sheetClockColor() {
     try {
-      const setting = game.settings.get("blades68", "ClockColor");
+      const setting = game.settings.get("fitd-generic", "ClockColor");
       if (setting && setting !== "auto") return setting;
     } catch (e) {
       // settings not registered yet
@@ -218,7 +218,7 @@ export class BladesHelpers {
     const size = String(type);
     const tick = String(value ?? 0);
     const themeColor = color || "black";
-    return `systems/blades68/themes/${themeColor}/${size}clock_${tick}.svg`;
+    return `systems/fitd-generic/themes/${themeColor}/${size}clock_${tick}.svg`;
   }
 
   /**

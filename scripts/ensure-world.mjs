@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { DATA_DIR } from "./lib/fvtt-config.mjs";
 
-const WORLD_ID = "blades68";
+const WORLD_ID = "fitd-generic";
 const WORLD_DIR = path.join(DATA_DIR, "worlds", WORLD_ID);
 const WORLD_JSON_PATH = path.join(WORLD_DIR, "world.json");
 
@@ -16,13 +16,13 @@ if (existsSync(WORLD_JSON_PATH)) {
 }
 
 const worldJson = {
-  title: "Blades68",
-  system: "blades68",
+  title: "FitD Generic",
+  system: "fitd-generic",
   id: WORLD_ID,
   coreVersion: "14",
   compatibility: { minimum: "13", verified: "14" },
   systemVersion: "0.1.0",
-  description: "Local dev world for the Blades68 system.",
+  description: "Local dev world for the generic Forged in the Dark system.",
   flags: {},
 };
 

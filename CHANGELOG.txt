@@ -1,3 +1,10 @@
+## 0.1.0 (fitd-generic)
+- Split from the Blades '68 system as a generic Forged in the Dark system (id `fitd-generic`)
+- Removed all bundled compendium content (Blades in the Dark, Blades '68, Dogs in the Bark)
+- Removed Blades '68 and Dogs specific rules: mode switch, Keys and deadlocks, Troubles, PDF import, playbook panels, themed pause screen
+- Sheet catalogs read any compendium that holds the item type
+
+## Earlier history (Blades '68)
 - Fixed sheet-embedded clocks (healing)
   per-clock color picker
 - Disable Foundry's Automatic Token Rotation world setting by default (portraits don't need facing)

@@ -267,7 +267,7 @@ function lookupRef(ref, index) {
  * Expand a document's `item_refs` list into a concrete embedded `items` array.
  *
  * Each entry is either a reference to a document in an already-compiled pack:
- *   - pack: blades68_items
+ *   - pack: mygame_items
  *     name: Armor            # or `id:` for exact match, `type:` to disambiguate
  *     overrides:             # deep-merged onto the pack document
  *       system: { equipped: true }

@@ -1,5 +1,5 @@
 import { createdDocsTracker, requireSystemActive } from "../helpers.js";
-import { BladesHelpers } from "/systems/blades68/module/blades-helpers.js";
+import { BladesHelpers } from "/systems/fitd-generic/module/blades-helpers.js";
 
 /**
  * Click a checkbox and wait for `until()`. `target` is the element or a fn that
@@ -44,7 +44,7 @@ async function waitForOpenDialog() {
 
 export default function register(quench) {
   quench.registerBatch(
-    "blades68.actor-sheet-catalogs",
+    "fitd-generic.actor-sheet-catalogs",
     (context) => {
       const { describe, it, assert, after } = context;
       const tracker = createdDocsTracker();
@@ -285,21 +285,21 @@ export default function register(quench) {
               await waitFor(() => abilityName()?.classList.contains("struck")),
               "right-click should strike the ability",
             );
-            assert.isTrue(ability.getFlag("blades68", "struck"));
+            assert.isTrue(ability.getFlag("fitd-generic", "struck"));
 
             rightClick(abilityName());
             assert.isTrue(
               await waitFor(() => abilityName() && !abilityName().classList.contains("struck")),
               "second right-click should clear the strike",
             );
-            assert.isFalse(ability.getFlag("blades68", "struck"));
+            assert.isFalse(ability.getFlag("fitd-generic", "struck"));
 
             rightClick(gearLabel());
             assert.isTrue(
               await waitFor(() => gearLabel()?.classList.contains("struck")),
               "right-click should strike the item",
             );
-            assert.isTrue(gear.getFlag("blades68", "struck"));
+            assert.isTrue(gear.getFlag("fitd-generic", "struck"));
           } finally {
             await sheet.close();
           }
@@ -336,7 +336,7 @@ export default function register(quench) {
               await waitFor(() => label()?.classList.contains("struck")),
               "right-click should strike the catalog row",
             );
-            assert.isTrue(actor.getFlag("blades68", "struckCatalog")?.[source.id]);
+            assert.isTrue(actor.getFlag("fitd-generic", "struckCatalog")?.[source.id]);
             assert.lengthOf(
               actor.items.filter((i) => i.name === "Strike Catalog Rope"),
               0,

@@ -5,7 +5,7 @@
  */
 
 import { BladesHelpers } from "./blades-helpers.js";
-import { ATTRIBUTES } from "./data/attributes.js";
+import { getAttributeLayout } from "./data/attributes.js";
 
 const CORE_MODULE_ID = "token-action-hud-core";
 
@@ -13,12 +13,17 @@ const REQUIRED_CORE_MODULE_VERSION = "2";
 
 const VICE_KEY = "BITD.Vice";
 
-const GROUP = {
-  insight: { id: "insight", name: "BITD.SkillsInsight", type: "system" },
-  prowess: { id: "prowess", name: "BITD.SkillsProwess", type: "system" },
-  resolve: { id: "resolve", name: "BITD.SkillsResolve", type: "system" },
-  resistance: { id: "resistance", name: "BITD.Resistance", type: "system" },
-};
+const RESISTANCE_GROUP = { id: "resistance", name: "BITD.Resistance", type: "system" };
+
+/** One HUD group per attribute in the GM's layout, then the resistance group. */
+function buildGroups() {
+  const groups = {};
+  for (const attr of getAttributeLayout()) {
+    groups[attr.key] = { id: attr.key, name: attr.label, type: "system" };
+  }
+  groups[RESISTANCE_GROUP.id] = { ...RESISTANCE_GROUP };
+  return groups;
+}
 
 const LAYOUT_ACTIONS = "actions";
 const LAYOUT_ATTRIBUTES = "attributes";
@@ -52,7 +57,8 @@ export function registerTokenActionHud() {
 }
 
 function buildDefaults() {
-  const groups = foundry.utils.deepClone(GROUP);
+  const groups = buildGroups();
+  const attributeGroups = Object.values(groups).filter((g) => g.id !== RESISTANCE_GROUP.id);
 
   for (const group of Object.values(groups)) {
     group.name = game.i18n.localize(group.name);
@@ -70,15 +76,13 @@ function buildDefaults() {
         nestId: LAYOUT_ACTIONS,
         id: LAYOUT_ACTIONS,
         name: game.i18n.localize("BITD.TAHActions"),
-        groups: [groups.insight, groups.prowess, groups.resolve].map((group) =>
-          nest(LAYOUT_ACTIONS, group),
-        ),
+        groups: attributeGroups.map((group) => nest(LAYOUT_ACTIONS, group)),
       },
       {
         nestId: LAYOUT_ATTRIBUTES,
         id: LAYOUT_ATTRIBUTES,
         name: game.i18n.localize("BITD.TAHAttributes"),
-        groups: [nest(LAYOUT_ATTRIBUTES, groups.resistance)],
+        groups: [nest(LAYOUT_ATTRIBUTES, groups[RESISTANCE_GROUP.id])],
       },
     ],
     groups: Object.values(groups),
@@ -91,20 +95,19 @@ export function buildHudActionGroups(actor) {
   const dice = actor.getRollData?.()?.dice_amount ?? {};
   const groups = [];
 
-  for (const [attributeName, attribute] of Object.entries(ATTRIBUTES)) {
-    const skillNames = Object.keys(attribute.skills);
+  const layout = getAttributeLayout();
+
+  for (const attr of layout) {
     groups.push({
-      groupData: { id: attributeName, type: "system" },
-      actions: skillNames.map((skillName) => buildAction(actor, dice, skillName)),
+      groupData: { id: attr.key, type: "system" },
+      actions: attr.actions.map((act) => buildAction(actor, dice, act.key)),
     });
   }
 
-  const resistance = Object.keys(ATTRIBUTES).map((attributeName) =>
-    buildAction(actor, dice, attributeName),
-  );
+  const resistance = layout.map((attr) => buildAction(actor, dice, attr.key));
   resistance.push(buildAction(actor, dice, VICE_KEY, "BITD.Vice"));
   groups.push({
-    groupData: { id: GROUP.resistance.id, type: "system" },
+    groupData: { id: RESISTANCE_GROUP.id, type: "system" },
     actions: resistance,
   });
 

@@ -1,0 +1,60 @@
+$fitd-bg: #e9e4ce;
+$fitd-bg-alt: #ddd7be;
+$fitd-ink: #220e10;
+$fitd-dark-ink: black;
+
+$fitd-pip: yellow;
+
+$fitd-header: #4c372a;
+$fitd-header-text: #e9e4ce;
+$fitd-accent: #eb5000;
+$fitd-accent-2: #dad1bc;
+$fitd-gold: #e8c05b;
+$fitd-border: #795c4a;
+
+& {
+  background-color: var(--fitd-sheet-bg, rgba(34, 14, 16, 0.85));
+  color: white;
+
+  --fitd-pill-fill: #{$fitd-pip};
+  --fitd-ink: lightgrey;
+
+  .window-content {
+    background-color: var(--fitd-sheet-bg, rgba(34, 14, 16, 0.85));
+  }
+
+  .on-light-banner {
+    color: black;
+  }
+  .on-black-banner {
+    color: white;
+  }
+
+  a.item-add-popup,
+  a.import-contacts,
+  .rollable-text {
+    color: white;
+  }
+
+  &.crew.sheet {
+    nav.tabs.folder-tabs > .item {
+      background: $fitd-accent-2;
+      border-color: $fitd-border;
+      color: $fitd-dark-ink;
+
+      &::before,
+      &::after {
+        border-color: $fitd-border;
+      }
+
+      &.active {
+        background: $fitd-gold;
+      }
+    }
+
+    section.tab-content.folder-tab-content {
+      background: $fitd-bg;
+      border-color: $fitd-border;
+    }
+  }
+}

@@ -1,25 +1,25 @@
-$b68-bg: #e9e4ce;
-$b68-bg-alt: #ddd7be;
-$b68-ink: #220e10;
-$b68-dark-ink: black;
-$b68-pip: red;
+$fitd-bg: #e9e4ce;
+$fitd-bg-alt: #ddd7be;
+$fitd-ink: #220e10;
+$fitd-dark-ink: black;
+$fitd-pip: red;
 
-$b68-header: #4c372a;
-$b68-header-text: #e9e4ce;
-$b68-accent: #eb5000;
-$b68-accent-2: #dad1bc;
-$b68-gold: #e8c05b;
-$b68-border: #795c4a;
+$fitd-header: #4c372a;
+$fitd-header-text: #e9e4ce;
+$fitd-accent: #eb5000;
+$fitd-accent-2: #dad1bc;
+$fitd-gold: #e8c05b;
+$fitd-border: #795c4a;
 
 & {
-  background-color: $b68-bg;
-  color: $b68-ink;
+  background-color: $fitd-bg;
+  color: $fitd-ink;
 
-  --b68-pill-fill: #{$b68-pip};
-  --b68-ink: #{$b68-ink};
+  --fitd-pill-fill: #{$fitd-pip};
+  --fitd-ink: #{$fitd-ink};
 
   .window-content {
-    background-color: $b68-bg;
+    background-color: $fitd-bg;
   }
 
   .on-light-banner {
@@ -31,26 +31,26 @@ $b68-border: #795c4a;
   .black-label,
   .label-stripe,
   .label-stripe-chat {
-    background-color: $b68-header;
-    color: $b68-header-text;
+    background-color: $fitd-header;
+    color: $fitd-header-text;
   }
 
   .gray-label,
   .label-stripe-gray,
   .label-stripe-chat-small {
-    background-color: $b68-accent-2;
-    color: $b68-ink;
+    background-color: $fitd-accent-2;
+    color: $fitd-ink;
   }
 
   a.item-add-popup,
   a.import-contacts,
   .rollable-text {
-    color: $b68-header;
+    color: $fitd-header;
     text-shadow: none;
   }
   .rollable-text:hover {
-    color: $b68-accent;
-    text-shadow: 1px 1px 1px $b68-gold;
+    color: $fitd-accent;
+    text-shadow: 1px 1px 1px $fitd-gold;
   }
   // Roll links that sit on a header bar keep the bar's text color.
   .black-label.rollable-text:not(:hover),
@@ -62,9 +62,9 @@ $b68-border: #795c4a;
   .black-white .rollable-text:hover,
   .roll-die-attribute.rollable-text:hover {
     text-shadow:
-      0 0 4px $b68-gold,
-      0 0 10px $b68-gold,
-      0 0 16px rgba($b68-gold, 0.6);
+      0 0 4px $fitd-gold,
+      0 0 10px $fitd-gold,
+      0 0 16px rgba($fitd-gold, 0.6);
   }
   .black-label.rollable-text:hover,
   .black-white .rollable-text:hover,
@@ -76,36 +76,36 @@ $b68-border: #795c4a;
   input[type="number"],
   textarea,
   select {
-    background-color: $b68-bg-alt;
-    color: $b68-ink;
-    border-color: $b68-border;
+    background-color: $fitd-bg-alt;
+    color: $fitd-ink;
+    border-color: $fitd-border;
   }
 
   .section-header {
-    background-color: $b68-header;
-    color: $b68-header-text;
+    background-color: $fitd-header;
+    color: $fitd-header-text;
   }
 
   &.crew.sheet {
     nav.tabs.folder-tabs > .item {
-      background: $b68-accent-2;
-      border-color: $b68-border;
+      background: $fitd-accent-2;
+      border-color: $fitd-border;
       // todo
-      color: $b68-dark-ink;
+      color: $fitd-dark-ink;
 
       &::before,
       &::after {
-        border-color: $b68-border;
+        border-color: $fitd-border;
       }
 
       &.active {
-        background: $b68-gold;
+        background: $fitd-gold;
       }
     }
 
     section.tab-content.folder-tab-content {
-      background: $b68-bg;
-      border-color: $b68-border;
+      background: $fitd-bg;
+      border-color: $fitd-border;
     }
   }
 }

@@ -6,7 +6,7 @@ textarea {
 }
 
 .window-content {
-  background-color: var(--blades68-sheet-bg, rgba(56, 44, 147, 0.9));
+  background-color: var(--fitd-sheet-bg, rgba(56, 44, 147, 0.9));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -58,7 +58,7 @@ label.text-line + textarea,
 
 // Roll links (Stress, Healing, attributes, skills) glow on hover so they
 // read as buttons. Ones on a black bar also turn white; skills keep their
-// theme color so the light theme stays readable. blades68-theme.scss
+// theme color so the light theme stays readable. fitd-theme.scss
 // repeats the hover rule to beat its own.
 .black-label.rollable-text,
 .black-white .rollable-text,

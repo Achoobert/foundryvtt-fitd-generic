@@ -17,7 +17,7 @@ $hover-brightness: 0.8;
 @import "import/mixin";
 @import "fonts.scss";
 
-.blades68 {
+.fitd {
   font-family: "Crimson Text", serif;
 
   @import "import/general-styles.scss";
@@ -42,16 +42,16 @@ $hover-brightness: 0.8;
     @import "import/item-sheet.scss";
   }
 
-  &.blades68-theme {
-    @import "import/blades68-theme.scss";
+  &.fitd-theme {
+    @import "import/fitd-theme.scss";
   }
 
-  &.blades68-theme-light {
-    @import "import/blades68-theme-light.scss";
+  &.fitd-theme-light {
+    @import "import/fitd-theme-light.scss";
   }
 
-  &.blades68-theme-dark {
-    @import "import/blades68-theme-dark.scss";
+  &.fitd-theme-dark {
+    @import "import/fitd-theme-dark.scss";
   }
 
   @import "import/coin-icons.scss";
@@ -75,6 +75,7 @@ $hover-brightness: 0.8;
 
 @import "import/chat.scss";
 @import "import/dialogs.scss";
+@import "import/attribute-layout.scss";
 
 @keyframes bitd-stress-vibrate {
   0%,

@@ -113,7 +113,7 @@ Hooks.once("init", async function () {
   // Optional: Token Action HUD Core integration (no-op without the module)
   registerTokenActionHud();
 
-  if (game.settings.get("blades68", "PublicClocks")) {
+  if (game.settings.get("fitd-generic", "PublicClocks")) {
     Hooks.on("preCreateActor", (actor, createData, options, userId) => {
       if (actor.type === "\uD83D\uDD5B clock") {
         actor.updateSource({
@@ -375,7 +375,7 @@ Hooks.once("init", async function () {
   });
 
   Handlebars.registerHelper("getSetting", function (string) {
-    return game.settings.get("blades68", string);
+    return game.settings.get("fitd-generic", string);
   });
 });
 
