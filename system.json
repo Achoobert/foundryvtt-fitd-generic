@@ -7,7 +7,6 @@
     "minimum": 14,
     "verified": "14.371"
   },
-  "background": "systems/blades68/images/blades68/blades68_cover.webp",
   "authors": [
     {
       "name": "megastruktur"
@@ -25,11 +24,21 @@
       "name": "achoobert"
     }
   ],
-  "esmodules": ["module/blades.js"],
-  "styles": ["styles/blades.css"],
+  "esmodules": [
+    "module/blades.js"
+  ],
+  "styles": [
+    "styles/blades.css"
+  ],
   "flags": {
     "hotReload": {
-      "extensions": ["hbs", "css", "json", "js", "html"],
+      "extensions": [
+        "hbs",
+        "css",
+        "json",
+        "js",
+        "html"
+      ],
       "paths": [
         "styles/",
         "lang/",
@@ -42,28 +51,97 @@
   },
   "documentTypes": {
     "Actor": {
-      "character": { "htmlFields": ["description"] },
-      "crew": { "htmlFields": ["description"] },
-      "npc": { "htmlFields": ["description"] },
+      "character": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "crew": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "description"
+        ]
+      },
       "factions": {},
-      "🕛 clock": {}
+      "\ud83d\udd5b clock": {}
     },
     "Item": {
-      "faction": { "htmlFields": ["description"] },
-      "item": { "htmlFields": ["description"] },
-      "class": { "htmlFields": ["description", "experience_clues"] },
-      "ability": { "htmlFields": ["description"] },
-      "heritage": { "htmlFields": ["description"] },
-      "background": { "htmlFields": ["description"] },
-      "vice": { "htmlFields": ["description"] },
-      "hunting_grounds": { "htmlFields": ["description"] },
-      "cohort": { "htmlFields": ["description"] },
-      "crew_type": { "htmlFields": ["description", "experience_clues"] },
-      "crew_reputation": { "htmlFields": ["description"] },
-      "crew_upgrade": { "htmlFields": ["description"] },
-      "crew_ability": { "htmlFields": ["description"] },
-      "prison": { "htmlFields": ["description"] },
-      "trouble": { "htmlFields": ["description"] }
+      "faction": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "item": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "class": {
+        "htmlFields": [
+          "description",
+          "experience_clues"
+        ]
+      },
+      "ability": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "heritage": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "background": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "vice": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "hunting_grounds": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "cohort": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "crew_type": {
+        "htmlFields": [
+          "description",
+          "experience_clues"
+        ]
+      },
+      "crew_reputation": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "crew_upgrade": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "crew_ability": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "prison": {
+        "htmlFields": [
+          "description"
+        ]
+      }
     }
   },
   "languages": [
@@ -73,433 +151,16 @@
       "path": "lang/en.json"
     }
   ],
-  "packs": [
-    {
-      "name": "class",
-      "label": "Classes",
-      "system": "blades68",
-      "path": "./packs/classes.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_00.webp",
-      "type": "Item"
-    },
-    {
-      "name": "heritage",
-      "label": "Heritages",
-      "system": "blades68",
-      "path": "./packs/heritages.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_01.webp",
-      "type": "Item"
-    },
-    {
-      "name": "vice",
-      "label": "Vices",
-      "system": "blades68",
-      "path": "./packs/vices.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_02.webp",
-      "type": "Item"
-    },
-    {
-      "name": "prison",
-      "label": "Prisons",
-      "system": "blades68",
-      "path": "./packs/prison.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_03.webp",
-      "type": "Item"
-    },
-    {
-      "name": "background",
-      "label": "Backgrounds",
-      "system": "blades68",
-      "path": "./packs/backgrounds.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_04.webp",
-      "type": "Item"
-    },
-    {
-      "name": "item",
-      "label": "Items",
-      "system": "blades68",
-      "path": "./packs/items.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_05.webp",
-      "type": "Item"
-    },
-    {
-      "name": "ability",
-      "label": "Abilities",
-      "system": "blades68",
-      "path": "./packs/abilities.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_06.webp",
-      "type": "Item"
-    },
-    {
-      "name": "crew_reputation",
-      "label": "Crew Reputation",
-      "system": "blades68",
-      "path": "./packs/crew_reputation.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_07.webp",
-      "type": "Item"
-    },
-    {
-      "name": "crew_type",
-      "label": "Crew Types",
-      "system": "blades68",
-      "path": "./packs/crew_types.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_08.webp",
-      "type": "Item"
-    },
-    {
-      "name": "crew_upgrade",
-      "label": "Crew Upgrades",
-      "system": "blades68",
-      "path": "./packs/crew_upgrades.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_09.webp",
-      "type": "Item"
-    },
-    {
-      "name": "crew_ability",
-      "label": "Crew Abilities",
-      "system": "blades68",
-      "path": "./packs/crew_abilities.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_10.webp",
-      "type": "Item"
-    },
-    {
-      "name": "hunting_grounds",
-      "label": "Hunting Grounds",
-      "system": "blades68",
-      "path": "./packs/hunting_grounds.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_11.webp",
-      "type": "Item"
-    },
-    {
-      "name": "faction",
-      "label": "Factions",
-      "system": "blades68",
-      "path": "./packs/factions.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_12.webp",
-      "type": "Item"
-    },
-    {
-      "name": "npc",
-      "label": "NPCs",
-      "system": "blades68",
-      "path": "./packs/npcs.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_13.webp",
-      "type": "Actor"
-    },
-    {
-      "name": "entanglements",
-      "label": "Entanglements",
-      "system": "blades68",
-      "path": "./packs/entanglements.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_14.webp",
-      "type": "RollTable"
-    },
-    {
-      "name": "entanglements-journals",
-      "label": "Entanglements Journals",
-      "system": "blades68",
-      "path": "./packs/entanglements-journals.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_15.webp",
-      "type": "JournalEntry"
-    },
-    {
-      "name": "entanglements-macro",
-      "label": "Entanglements Macro",
-      "system": "blades68",
-      "path": "./packs/entanglements-macro.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_16.webp",
-      "type": "Macro"
-    },
-    {
-      "name": "shattered-isles-names",
-      "label": "Shattered Isles Names",
-      "system": "blades68",
-      "path": "./packs/shattered_isles_names.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_17.webp",
-      "type": "RollTable"
-    },
-    {
-      "name": "shattered-isles-names-macro",
-      "label": "Shattered Isles Names Macro",
-      "system": "blades68",
-      "path": "./packs/shattered_isles_names_macro.db",
-      "banner": "systems/blades68/images/compendium-banners/Doskvol_18.webp",
-      "type": "Macro"
-    },
-    {
-      "name": "blades68_classes",
-      "label": "Blades '68 Playbooks",
-      "system": "blades68",
-      "path": "./packs/blades68_classes.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_heritages",
-      "label": "Blades '68 Heritages",
-      "system": "blades68",
-      "path": "./packs/blades68_heritages.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_vices",
-      "label": "Blades '68 Vices",
-      "system": "blades68",
-      "path": "./packs/blades68_vices.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_backgrounds",
-      "label": "Blades '68 Backgrounds",
-      "system": "blades68",
-      "path": "./packs/blades68_backgrounds.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_abilities",
-      "label": "Blades '68 Abilities",
-      "system": "blades68",
-      "path": "./packs/blades68_abilities.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_items",
-      "label": "Blades '68 Items",
-      "system": "blades68",
-      "path": "./packs/blades68_items.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_crew_types",
-      "label": "Blades '68 Crew Types",
-      "system": "blades68",
-      "path": "./packs/blades68_crew_types.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_crew_abilities",
-      "label": "Blades '68 Crew Abilities",
-      "system": "blades68",
-      "path": "./packs/blades68_crew_abilities.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_crew_upgrades",
-      "label": "Blades '68 Crew Upgrades",
-      "system": "blades68",
-      "path": "./packs/blades68_crew_upgrades.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_factions",
-      "label": "Blades '68 Factions",
-      "system": "blades68",
-      "path": "./packs/blades68_factions.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_macros",
-      "label": "Blades '68 Macros",
-      "system": "blades68",
-      "path": "./packs/blades68_macros.db",
-      "type": "Macro"
-    },
-    {
-      "name": "blades68_troubles",
-      "label": "Blades '68 Troubles",
-      "system": "blades68",
-      "path": "./packs/blades68_troubles.db",
-      "type": "Item"
-    },
-    {
-      "name": "blades68_trouble_tables",
-      "label": "Blades '68 Trouble Tables",
-      "system": "blades68",
-      "path": "./packs/blades68_trouble_tables.db",
-      "type": "RollTable"
-    },
-    {
-      "name": "blades68_example_characters",
-      "label": "Blades '68 Example Characters",
-      "system": "blades68",
-      "path": "./packs/blades68_example_characters.db",
-      "type": "Actor"
-    },
-    {
-      "name": "dogs_classes",
-      "label": "Dogs in the Bark Playbooks",
-      "system": "blades68",
-      "path": "./packs/dogs_classes.db",
-      "type": "Item"
-    },
-    {
-      "name": "dogs_abilities",
-      "label": "Dogs in the Bark Abilities",
-      "system": "blades68",
-      "path": "./packs/dogs_abilities.db",
-      "type": "Item"
-    },
-    {
-      "name": "dogs_crew_types",
-      "label": "Dogs in the Bark Pack Types",
-      "system": "blades68",
-      "path": "./packs/dogs_crew_types.db",
-      "type": "Item"
-    },
-    {
-      "name": "dogs_crew_abilities",
-      "label": "Dogs in the Bark Pack Abilities",
-      "system": "blades68",
-      "path": "./packs/dogs_crew_abilities.db",
-      "type": "Item"
-    },
-    {
-      "name": "dogs_crew_upgrades",
-      "label": "Dogs in the Bark Pack Upgrades",
-      "system": "blades68",
-      "path": "./packs/dogs_crew_upgrades.db",
-      "type": "Item"
-    },
-    {
-      "name": "dogs_heritages",
-      "label": "Dogs in the Bark Breeds",
-      "system": "blades68",
-      "path": "./packs/dogs_heritages.db",
-      "type": "Item"
-    },
-    {
-      "name": "dogs_vices",
-      "label": "Dogs in the Bark Vices",
-      "system": "blades68",
-      "path": "./packs/dogs_vices.db",
-      "type": "Item"
-    },
-    {
-      "name": "dogs_backgrounds",
-      "label": "Dogs in the Bark Backgrounds",
-      "system": "blades68",
-      "path": "./packs/dogs_backgrounds.db",
-      "type": "Item"
-    },
-    {
-      "name": "dogs_factions",
-      "label": "Dogs in the Bark Factions",
-      "system": "blades68",
-      "path": "./packs/dogs_factions.db",
-      "type": "Item"
-    },
-    {
-      "name": "dogs_npcs",
-      "label": "Dogs in the Bark NPCs",
-      "system": "blades68",
-      "path": "./packs/dogs_npcs.db",
-      "type": "Actor"
-    },
-    {
-      "name": "dogs_items",
-      "label": "Dogs in the Bark Items",
-      "system": "blades68",
-      "path": "./packs/dogs_items.db",
-      "type": "Item"
-    }
-  ],
-  "packFolders": [
-    {
-      "name": "Blades in the Dark",
-      "sorting": "m",
-      "packs": [],
-      "folders": [
-        {
-          "name": "Character Options",
-          "sorting": "m",
-          "packs": [
-            "class",
-            "ability",
-            "item",
-            "background",
-            "heritage",
-            "vice"
-          ]
-        },
-        {
-          "name": "Crew Options",
-          "sorting": "m",
-          "packs": [
-            "crew_type",
-            "crew_ability",
-            "crew_upgrade",
-            "prison",
-            "crew_reputation",
-            "hunting_grounds"
-          ]
-        },
-        {
-          "name": "Factions & NPCs",
-          "sorting": "m",
-          "packs": ["faction", "npc"]
-        },
-        {
-          "name": "Entanglements",
-          "sorting": "m",
-          "packs": [
-            "entanglements-macro",
-            "entanglements",
-            "entanglements-journals"
-          ]
-        },
-        {
-          "name": "Names",
-          "sorting": "m",
-          "packs": ["shattered-isles-names-macro", "shattered-isles-names"]
-        }
-      ]
-    },
-    {
-      "name": "Blades '68 Content",
-      "sorting": "m",
-      "packs": [
-        "blades68_classes",
-        "blades68_heritages",
-        "blades68_vices",
-        "blades68_backgrounds",
-        "blades68_abilities",
-        "blades68_items",
-        "blades68_crew_types",
-        "blades68_crew_abilities",
-        "blades68_crew_upgrades",
-        "blades68_factions"
-      ],
-      "folders": [
-        {
-          "name": "Blades68 Engine",
-          "sorting": "m",
-          "packs": ["blades68_troubles", "blades68_trouble_tables"]
-        }
-      ]
-    },
-    {
-      "name": "Dogs in the Bark",
-      "sorting": "m",
-      "packs": [
-        "dogs_classes",
-        "dogs_abilities",
-        "dogs_crew_types",
-        "dogs_crew_abilities",
-        "dogs_crew_upgrades",
-        "dogs_heritages",
-        "dogs_vices",
-        "dogs_backgrounds",
-        "dogs_factions",
-        "dogs_npcs",
-        "dogs_items"
-      ]
-    }
-  ],
+  "packs": [],
+  "packFolders": [],
   "relationships": {
     "recommends": [
       {
         "id": "token-action-hud-core",
         "type": "module",
-        "compatibility": { "minimum": "2.1" },
+        "compatibility": {
+          "minimum": "2.1"
+        },
         "reason": "Adds a token HUD with action-rating rolls."
       }
     ]

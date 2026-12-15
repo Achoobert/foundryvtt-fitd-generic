@@ -1,6 +1,0 @@
-# Compendium manifest — compiled by scripts/build-yml-packs.mjs
-name: "entanglements-macro"
-label: "Entanglements Macro"
-type: "Macro"
-path: "./packs/entanglements-macro.db"
-banner: "systems/blades68/images/compendium-banners/Doskvol_16.webp"

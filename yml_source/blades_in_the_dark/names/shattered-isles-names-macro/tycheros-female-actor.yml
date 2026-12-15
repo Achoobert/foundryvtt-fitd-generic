@@ -1,7 +1,0 @@
-_id: LMFRcVjn4Olz8b9M
-name: 'Actor Namer: Female Tycheros'
-type: script
-scope: global
-img: icons/commodities/tech/electronics-button-skull-red.webp
-command: await game.blades.names.applyRandomName("tycheros", "female", "actor");
-flags: {}

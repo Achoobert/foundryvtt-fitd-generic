@@ -1,7 +1,0 @@
-_id: XpeektezcoBoLjcX
-name: 'Actor Namer: Male Skovlan'
-type: script
-scope: global
-img: icons/commodities/tech/electronics-button-skull-red.webp
-command: await game.blades.names.applyRandomName("skovlan", "male", "actor");
-flags: {}

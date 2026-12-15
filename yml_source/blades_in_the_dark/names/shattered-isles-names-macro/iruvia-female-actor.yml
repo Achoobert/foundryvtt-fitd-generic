@@ -1,7 +1,0 @@
-_id: tFKSmQJTBkko7nw5
-name: 'Actor Namer: Female Iruvia'
-type: script
-scope: global
-img: icons/commodities/tech/electronics-button-skull-red.webp
-command: await game.blades.names.applyRandomName("iruvia", "female", "actor");
-flags: {}

@@ -1,7 +1,0 @@
-_id: Hp75Q8yeg0jmONEY
-name: 'Token Namer: Male Skovlan'
-type: script
-scope: global
-img: icons/sundries/documents/passport-document-identification.webp
-command: await game.blades.names.applyRandomName("skovlan", "male", "token");
-flags: {}

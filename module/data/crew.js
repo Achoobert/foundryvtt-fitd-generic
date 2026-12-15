@@ -109,7 +109,6 @@ export class CrewData extends foundry.abstract.TypeDataModel {
         add_trauma: new fields.NumberField({ required: true, initial: 0, integer: true }),
         add_stress: new fields.NumberField({ required: true, initial: 0, integer: true }),
         mastery: new fields.BooleanField({ required: true, initial: false }),
-        bonus_keys: new fields.NumberField({ required: true, initial: 0, integer: true }),
         add_load: new fields.NumberField({ required: true, initial: 0, integer: true }),
       }),
 

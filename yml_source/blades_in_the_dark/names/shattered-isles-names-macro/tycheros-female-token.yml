@@ -1,7 +1,0 @@
-_id: 8VmZnWRqFJ1KYgFa
-name: 'Token Namer: Female Tycheros'
-type: script
-scope: global
-img: icons/sundries/documents/passport-document-identification.webp
-command: await game.blades.names.applyRandomName("tycheros", "female", "token");
-flags: {}

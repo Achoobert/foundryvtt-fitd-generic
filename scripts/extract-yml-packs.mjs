@@ -2,11 +2,11 @@
 /**
  * One-time (re-runnable) extraction: packs/*.db (+ LevelDB fallback) -> yml_source/.
  *
- * Layout mirrors system.json packFolders (nested BITD folders use the leaf name):
- *   yml_source/blades_in_the_dark/<folder>/<pack>/...
- *   yml_source/blades68/blades_68_content/<pack>/...
+ * Layout mirrors system.json packFolders (nested folders use the leaf name):
+ *   yml_source/<game>/<folder>/<pack>/...
+ * where <game> is the pack's optional "game" field in system.json (default "content").
  *
- * Prefer NeDB .db when present; fall back to LevelDB directory (needed for hunting_grounds).
+ * Prefer NeDB .db when present; fall back to a LevelDB directory.
  *
  * Run: node scripts/extract-yml-packs.mjs
  * Optional: --clean  wipe yml_source before extract
@@ -177,33 +177,6 @@ export async function extractYmlPacks({
     console.log(
       `${packName}: ${docs.length} docs from ${source} -> ${path.relative(root, packDir)}`,
     );
-  }
-
-  // Clean empty / obsolete curated blades68 subdirs that aren't under blades_68_content
-  const blades68Root = path.join(sourceDir, "blades68");
-  if (fs.existsSync(blades68Root)) {
-    for (const entry of fs.readdirSync(blades68Root, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      if (entry.name === "blades_68_content") continue;
-      rmrf(path.join(blades68Root, entry.name));
-      console.log(`Removed obsolete ${path.join("yml_source/blades68", entry.name)}`);
-    }
-  }
-
-  // Clean empty blades_in_the_dark placeholder dirs that aren't folder slugs
-  const bitdRoot = path.join(sourceDir, "blades_in_the_dark");
-  if (fs.existsSync(bitdRoot)) {
-    const valid = new Set(
-      [...placement.values()]
-        .filter((p) => p.game === "blades_in_the_dark")
-        .map((p) => p.folderSlug),
-    );
-    for (const entry of fs.readdirSync(bitdRoot, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      if (valid.has(entry.name)) continue;
-      rmrf(path.join(bitdRoot, entry.name));
-      console.log(`Removed obsolete ${path.join("yml_source/blades_in_the_dark", entry.name)}`);
-    }
   }
 
   return inventory;

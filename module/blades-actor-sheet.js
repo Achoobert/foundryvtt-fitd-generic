@@ -5,21 +5,6 @@ import { enrichHTML } from "./compat.js";
 import { getXpTriggerHtml } from "./xp-triggers.js";
 import { simpleRollPopup } from "./blades-roll.js";
 
-const PLAYBOOK_UNIQUE = {
-  Demon: "demon",
-  Hound: "hound",
-  Hull: "hull",
-  Intellectual: "intellectual",
-  Operative: "operative",
-  Paranormalist: "paranormalist",
-  Radical: "radical",
-  Swinger: "swinger",
-  Veteran: "veteran",
-  Vampire: "vampire",
-  "Time Traveler Future": "time_traveler",
-  "Time Traveler Past": "time_traveler",
-};
-
 export class BladesActorSheet extends BladesSheetV2 {
   static DEFAULT_OPTIONS = {
     classes: [...super.DEFAULT_OPTIONS.classes, "blades68", "pc"],
@@ -34,8 +19,6 @@ export class BladesActorSheet extends BladesSheetV2 {
       "bid.importContacts": BladesActorSheet._onImportContacts,
       "bid.addCustomContact": BladesActorSheet._onAddCustomContact,
       "bid.crewDelete": BladesActorSheet._onCrewDelete,
-      "bid.addKeyPopup": BladesActorSheet._onAddKeyPopup,
-      "bid.keyBoomToggle": BladesActorSheet._onKeyBoomToggle,
       "bid.catalogToggle": BladesActorSheet._onCatalogToggle,
       "bid.itemEquippedToggle": BladesActorSheet._onItemEquippedToggle,
       "bid.itemUseToggle": BladesActorSheet._onItemUseToggle,
@@ -65,7 +48,6 @@ export class BladesActorSheet extends BladesSheetV2 {
     const owner = this.actor.isOwner;
 
     const selectedClass = this.actor.items.find((i) => i.type === "class") ?? null;
-    const playbookUnique = selectedClass ? (PLAYBOOK_UNIQUE[selectedClass.name] ?? null) : null;
 
     const xpTriggers = await getXpTriggerHtml(
       "character",
@@ -150,15 +132,6 @@ export class BladesActorSheet extends BladesSheetV2 {
       async: true,
     });
 
-    let blades68Mode = false;
-    let showKeys = false;
-    try {
-      blades68Mode = game.settings.get("blades68", "Blades68Mode") === "blades68";
-    } catch (err) {}
-    try {
-      showKeys = Boolean(game.settings.get("blades68", "ShowKeys"));
-    } catch (err) {}
-
     const system = {
       ...this.actor.system,
       load_levels,
@@ -185,12 +158,8 @@ export class BladesActorSheet extends BladesSheetV2 {
 
       tabs: this._prepareTabs("primary"),
       effects: BladesActiveEffect.prepareActiveEffectCategories(this.actor.effects),
-      blades68: blades68Mode,
-      showKeys,
-      blades68Keys: game.system.blades68Keys,
       selectedClass: selectedClass ? selectedClass.toObject() : null,
       xpTriggers,
-      playbookUnique,
       otherAbilities,
       abilityShortList,
       itemCatalog,
@@ -205,24 +174,6 @@ export class BladesActorSheet extends BladesSheetV2 {
 
     this.element.querySelectorAll("[data-strike-target]").forEach((el) => {
       el.addEventListener("contextmenu", (ev) => this._onStrikeToggle(ev));
-    });
-
-    this.element.querySelectorAll(".key-select").forEach((el) => {
-      el.addEventListener("change", (ev) =>
-        this._updateKeySlotField(ev, "key", ev.currentTarget.value),
-      );
-    });
-    this.element.querySelectorAll(".deadlocked-to-select").forEach((el) => {
-      el.addEventListener("change", (ev) =>
-        this._updateKeySlotField(ev, "deadlocked_to", ev.currentTarget.value),
-      );
-    });
-
-    this.element.querySelectorAll('.key-marks input[type="radio"]').forEach((el) => {
-      el.addEventListener("change", (ev) => {
-        if (!ev.currentTarget.checked) return;
-        this._updateKeySlotField(ev, "experience", Number(ev.currentTarget.value));
-      });
     });
   }
 
@@ -357,36 +308,6 @@ export class BladesActorSheet extends BladesSheetV2 {
     await this._handleDrop(droppedActor);
   }
 
-  _prepareSubmitData(event, form, formData, updateData) {
-    const submitData = super._prepareSubmitData(event, form, formData, updateData);
-    const flat = foundry.utils.flattenObject(submitData);
-    for (const key of Object.keys(flat)) {
-      if (key.startsWith("key-xp-") || key.startsWith("system.keys")) {
-        delete flat[key];
-      }
-    }
-    const cleaned = foundry.utils.expandObject(flat);
-    if (cleaned.system?.keys !== undefined) {
-      delete cleaned.system.keys;
-    }
-    return cleaned;
-  }
-
-  async _updateKeySlotField(ev, field, value) {
-    const slotIndex = Number(ev.currentTarget.closest(".key-slot")?.dataset?.slotIndex);
-    if (!Number.isInteger(slotIndex) || slotIndex < 0) return;
-
-    const keysList = this.actor.getComputedKeys();
-    if (!keysList[slotIndex]) return;
-    const previous = Number(keysList[slotIndex][field]);
-    keysList[slotIndex][field] = value;
-    await this.actor.update({ "system.keys.list": keysList });
-
-    if (field === "experience" && Number(value) > previous) {
-      BladesHelpers.notifyXpReminder();
-    }
-  }
-
   static async _onRollQuickPopup(event, target) {
     event.preventDefault();
     await simpleRollPopup({ actor: this.actor, selection: target?.dataset?.rollSelection });
@@ -457,23 +378,6 @@ export class BladesActorSheet extends BladesSheetV2 {
     const itemId = BladesSheetV2._itemIdFrom(target);
     if (!itemId) return;
     await BladesHelpers.removeCrew(this.actor, itemId);
-  }
-
-  static async _onAddKeyPopup(event, target) {
-    await BladesHelpers.addKeyPopup(this.actor);
-  }
-
-  static async _onKeyBoomToggle(event, target) {
-    event.preventDefault();
-    const slotIndex = Number(target.closest(".key-slot")?.dataset?.slotIndex);
-    if (!Number.isInteger(slotIndex) || slotIndex < 0) return;
-
-    const slot = this.actor.getComputedKeys()[slotIndex];
-    if (slot?.deadlocked) {
-      await BladesHelpers.clearKeyDeadlock(this.actor, slotIndex);
-    } else {
-      await BladesHelpers.deadlockKeyPopup(this.actor, slotIndex);
-    }
   }
 
   /**

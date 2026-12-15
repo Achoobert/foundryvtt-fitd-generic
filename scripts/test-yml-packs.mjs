@@ -31,32 +31,51 @@ test("packPlacement uses nested packFolders leaves", () => {
     packs: [
       { name: "class", label: "Classes", type: "Item", path: "./packs/classes.db" },
       {
-        name: "blades68_classes",
+        name: "mygame_classes",
         label: "Playbooks",
         type: "Item",
-        path: "./packs/blades68_classes.db",
+        path: "./packs/mygame_classes.db",
+        game: "mygame",
       },
     ],
     packFolders: [
       {
-        name: "Blades in the Dark",
+        name: "Core",
         packs: [],
         folders: [{ name: "Character Options", packs: ["class"] }],
       },
-      { name: "Blades '68 Content", packs: ["blades68_classes"] },
+      { name: "My Game Content", packs: ["mygame_classes"] },
     ],
   });
   assert.equal(placement.get("class").folderLabel, "Character Options");
   assert.equal(placement.get("class").folderSlug, "character_options");
-  assert.equal(placement.get("class").game, "blades_in_the_dark");
-  assert.equal(placement.get("blades68_classes").folderSlug, "blades_68_content");
+  assert.equal(placement.get("class").game, "content");
+  assert.equal(placement.get("mygame_classes").game, "mygame");
+  assert.equal(placement.get("mygame_classes").folderSlug, "my_game_content");
 });
 
 test("folderSlug mirrors sidebar names", () => {
   assert.equal(folderSlug("Character Options"), "character_options");
   assert.equal(folderSlug("Factions & NPCs"), "factions_and_npcs");
-  assert.equal(folderSlug("Blades '68 Content"), "blades_68_content");
-  assert.equal(folderSlug("Blades68 Engine"), "blades68_engine");
+  assert.equal(folderSlug("My Game's Content"), "my_games_content");
+  assert.equal(folderSlug("Engine2 Extras"), "engine2_extras");
+});
+
+test("compileYmlPacks accepts an empty system with no packs", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "yml-empty-"));
+  fs.writeFileSync(
+    path.join(root, "system.json"),
+    JSON.stringify({ id: "fitd-generic", packs: [] }),
+  );
+  const sourceDir = path.join(root, "yml_source");
+  fs.mkdirSync(sourceDir);
+  const { built, problems } = compileYmlPacks({
+    root,
+    sourceDir,
+    packsDir: path.join(root, "packs"),
+  });
+  assert.deepEqual(problems, []);
+  assert.equal(built.size, 0);
 });
 
 test("docSlug is filesystem-safe", () => {
@@ -119,37 +138,6 @@ test("loadPackDocuments rejects missing _id and duplicates", () => {
   assert.equal(docs.length, 1);
   assert.ok(problems.some((p) => p.includes("missing required `_id`")));
   assert.ok(problems.some((p) => p.includes("duplicate _id")));
-});
-
-test("Runaways ships its abilities and crew upgrades", () => {
-  const contentDir = path.join(process.cwd(), "yml_source", "blades68", "blades_68_content");
-  const abilities = loadPackDocuments(path.join(contentDir, "blades68_crew_abilities")).docs;
-  const upgrades = loadPackDocuments(path.join(contentDir, "blades68_crew_upgrades")).docs;
-
-  const runawayAbilities = abilities
-    .filter((doc) => doc.system?.class === "Runaways")
-    .map((doc) => doc.name)
-    .sort();
-  assert.deepEqual(runawayAbilities, [
-    "Burn It All",
-    "Calculated Risk",
-    "Echo Position",
-    "Mutants",
-    "Public Enemies",
-    "Scatter",
-    "Vanishing Point",
-  ]);
-
-  const runawayUpgrades = upgrades
-    .filter((doc) => doc.system?.crew_type === "Runaways")
-    .map((doc) => doc.name)
-    .sort();
-  assert.deepEqual(runawayUpgrades, [
-    "Acclimated (+1 key/deadlock)",
-    "Elite Hustlers",
-    "Elite Infiltrators",
-    "Runaway Rig (2 free load for docs or supplies)",
-  ]);
 });
 
 test("dump/load round-trip preserves fields including multiline command", () => {
@@ -428,50 +416,4 @@ test("compileYmlPacks rejects a build_order: last pack with a dangling reference
   const { built, problems } = compileYmlPacks({ root, sourceDir, packsDir });
   assert.ok(problems.some((p) => p.includes('no document named "Armor" in pack "gear"')));
   assert.equal(built.has("examples"), false);
-});
-
-test("example actors reuse compendium documents instead of copying them", () => {
-  const exampleDir = path.join(
-    process.cwd(),
-    "yml_source",
-    "blades68",
-    "blades_68_examples",
-    "blades68_example_characters",
-  );
-  const { docs, problems } = loadPackDocuments(exampleDir);
-  assert.deepEqual(problems, []);
-  assert.deepEqual(docs.map((d) => d.type).sort(), ["character", "crew", "factions"]);
-
-  for (const doc of docs) {
-    assert.ok(doc.item_refs?.length, `${doc.name} should declare item_refs`);
-    // Only the bespoke cohort may be inlined; everything else is a reference.
-    const inlined = doc.item_refs.filter((ref) => ref.inline).map((ref) => ref.inline.type);
-    assert.ok(
-      inlined.every((type) => type === "cohort"),
-      `${doc.name} inlines ${inlined.join(", ")}`,
-    );
-    for (const ref of doc.item_refs.filter((r) => !r.inline)) {
-      assert.ok(ref.pack, `${doc.name}: ref missing pack`);
-      assert.ok(ref.name || ref.id, `${doc.name}: ref missing name/id`);
-    }
-  }
-});
-
-test("example faction status actor tracks every Blades '68 faction", () => {
-  const blades68Dir = path.join(process.cwd(), "yml_source", "blades68");
-  const examples = loadPackDocuments(
-    path.join(blades68Dir, "blades_68_examples", "blades68_example_characters"),
-  );
-  const factions = loadPackDocuments(
-    path.join(blades68Dir, "blades_68_content", "blades68_factions"),
-  );
-  assert.deepEqual([...examples.problems, ...factions.problems], []);
-
-  const status = examples.docs.find((d) => d.type === "factions");
-  assert.ok(status, "missing a factions actor");
-  assert.ok(status.item_refs.every((ref) => ref.pack === "blades68_factions"));
-  assert.deepEqual(
-    status.item_refs.map((ref) => ref.id).sort(),
-    factions.docs.map((d) => d._id).sort(),
-  );
 });

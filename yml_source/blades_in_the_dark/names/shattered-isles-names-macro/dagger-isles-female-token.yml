@@ -1,7 +1,0 @@
-_id: yrv8J2jGppoupbkd
-name: 'Token Namer: Female Dagger Isles'
-type: script
-scope: global
-img: icons/sundries/documents/passport-document-identification.webp
-command: await game.blades.names.applyRandomName("dagger-isles", "female", "token");
-flags: {}

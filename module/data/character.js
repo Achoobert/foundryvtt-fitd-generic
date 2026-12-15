@@ -1,4 +1,3 @@
-import { BladesHelpers } from "../blades-helpers.js";
 import { ATTRIBUTES } from "./attributes.js";
 
 const { fields } = foundry.data;
@@ -32,25 +31,6 @@ function deepCutLoad() {
 }
 
 export class CharacterData extends foundry.abstract.TypeDataModel {
-  static migrateData(source) {
-    const rawList = source?.keys?.list;
-    if (rawList && typeof rawList === "object") {
-      const slots = Array.isArray(rawList) ? rawList : Object.values(rawList);
-      for (const slot of slots) {
-        if (!slot || typeof slot !== "object") continue;
-        if ("marks" in slot) {
-          if (!("experience" in slot)) slot.experience = slot.marks;
-          delete slot.marks;
-        }
-        if ("boomed" in slot) {
-          if (!("deadlocked" in slot)) slot.deadlocked = slot.boomed;
-          delete slot.boomed;
-        }
-      }
-    }
-    return super.migrateData(source);
-  }
-
   static defineSchema() {
     const str = (initial = "") => new fields.StringField({ required: true, blank: true, initial });
     const bool = (initial = false) => new fields.BooleanField({ required: true, initial });
@@ -122,27 +102,6 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
           required: true,
           initial: [],
         }),
-      }),
-
-      keys: new fields.SchemaField({
-        max: num(4),
-        list: new fields.ArrayField(
-          new fields.SchemaField({
-            key: str(),
-            experience: num(0),
-            deadlocked: bool(false),
-            deadlocked_to: str(),
-          }),
-          {
-            required: true,
-            initial: Array.from({ length: 4 }, () => ({
-              key: "",
-              experience: 0,
-              deadlocked: false,
-              deadlocked_to: "",
-            })),
-          },
-        ),
       }),
 
       "healing-clock": numArray([0]),
@@ -227,104 +186,6 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
           ]),
         ),
       ),
-
-      "unique-data": new fields.SchemaField({
-        hound: new fields.SchemaField({
-          name: str(),
-          edges: str(),
-          flaws: str(),
-          type: str(),
-          abilities: str(),
-          ...cohortStatus(),
-          armor: num(0),
-        }),
-        hull: new fields.SchemaField({
-          memories: new fields.SchemaField({
-            name_heritage: new fields.SchemaField({ text: str(), clock: num(0) }),
-            unfinished: new fields.SchemaField({ text: str(), clock: num(0) }),
-            background_love: new fields.SchemaField({ text: str(), clock: num(0) }),
-            crime: new fields.SchemaField({ text: str(), clock: num(0) }),
-          }),
-        }),
-        intellectual: new fields.SchemaField({
-          sparkmind: new fields.SchemaField({
-            name: str(),
-            edges: str(),
-            flaws: str(),
-            abilities: str(),
-            function: str(),
-            housing: str(),
-            ...cohortStatus(),
-          }),
-        }),
-        operative: new fields.SchemaField({
-          backing_faction: new fields.SchemaField({
-            faction: str(),
-            personal_mission: str(),
-            prestige_ability: str(),
-            failure: num(0),
-          }),
-        }),
-        paranormalist: new fields.SchemaField({
-          resonance: new fields.SchemaField({
-            name: str(),
-            edges: str(),
-            flaws: str(),
-            type: str("Paranormal assistant"),
-            abilities: str(),
-            ...cohortStatus(),
-            armor: num(0),
-          }),
-        }),
-        radical: new fields.SchemaField({
-          explosives: new fields.SchemaField({
-            bandolier1: new fields.SchemaField({ slot1: bool(), slot2: bool(), slot3: bool() }),
-            bandolier2: new fields.SchemaField({ slot1: bool(), slot2: bool(), slot3: bool() }),
-          }),
-        }),
-        swinger: new fields.SchemaField({
-          autopod: new fields.SchemaField({
-            name: str(),
-            style: str(),
-            type: str(),
-            ...cohortStatus(),
-          }),
-        }),
-        veteran: new fields.SchemaField({
-          damage: str(),
-          helps: str(),
-        }),
-        vampire: new fields.SchemaField({
-          strictures: new fields.SchemaField({
-            dayfire: bool(true),
-            slumber: bool(false),
-            forbidden: bool(false),
-            repelled: bool(false),
-            bestial: bool(false),
-            bound: bool(false),
-          }),
-        }),
-        demon: new fields.SchemaField({
-          archetype: str(),
-          body: str(),
-          destabilizing: str(),
-        }),
-        time_traveler: new fields.SchemaField({
-          mission: str(),
-          prevent: new fields.SchemaField({
-            detail1: new fields.SchemaField({ done: bool(), text: str() }),
-            detail2: new fields.SchemaField({ done: bool(), text: str() }),
-            detail3: new fields.SchemaField({ done: bool(), text: str() }),
-            detail4: new fields.SchemaField({ done: bool(), text: str() }),
-          }),
-          chase: new fields.SchemaField({
-            detail1: new fields.SchemaField({ done: bool(), text: str() }),
-            detail2: new fields.SchemaField({ done: bool(), text: str() }),
-            detail3: new fields.SchemaField({ done: bool(), text: str() }),
-            detail4: new fields.SchemaField({ done: bool(), text: str() }),
-          }),
-        }),
-      }),
     };
   }
 
@@ -352,15 +213,6 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     }
     if (typeof actor.getHealingMin === "function") {
       this.healing_clock.value = actor.getHealingMin();
-    }
-    if (typeof actor.getMaxKeys === "function" && typeof actor.getComputedKeys === "function") {
-      const maxKeys = actor.getMaxKeys();
-      const computedList = actor.getComputedKeys(maxKeys);
-      this.keys.max = maxKeys;
-      this.keys.list = computedList.map((slot) => ({
-        ...slot,
-        deadlockOptions: BladesHelpers.getDeadlockedKeysFor(slot.key),
-      }));
     }
   }
 

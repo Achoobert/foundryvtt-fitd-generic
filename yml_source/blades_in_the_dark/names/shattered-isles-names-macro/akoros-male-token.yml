@@ -1,7 +1,0 @@
-_id: vVkciErtWT1rFcZY
-name: 'Token Namer: Male Akoros'
-type: script
-scope: global
-img: icons/sundries/documents/passport-document-identification.webp
-command: await game.blades.names.applyRandomName("akoros", "male", "token");
-flags: {}

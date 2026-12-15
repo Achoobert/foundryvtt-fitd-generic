@@ -145,7 +145,7 @@ function makeSystemManager(coreModule, BladesActionHandler, DEFAULTS) {
     }
 
     getAvailableRollHandlers() {
-      return { core: "Blades '68" };
+      return { core: "Forged in the Dark" };
     }
 
     getRollHandler(_rollHandlerId) {

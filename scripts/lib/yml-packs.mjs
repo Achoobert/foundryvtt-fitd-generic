@@ -59,9 +59,8 @@ export function packPlacement(system) {
     if (!folder) {
       throw new Error(`Pack "${pack.name}" missing from packFolders`);
     }
-    const isBlades68 = /68/.test(folder.name);
     placement.set(pack.name, {
-      game: isBlades68 ? "blades68" : "blades_in_the_dark",
+      game: pack.game ?? "content",
       folderSlug: folderSlug(folder.name),
       folderLabel: folder.name,
       pack,

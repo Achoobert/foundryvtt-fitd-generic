@@ -287,7 +287,7 @@
           <a data-action="bid.expClockDown" data-tooltip="{{localize 'BITD.MinusXP'}}"><i class="fas fa-caret-down"></i></a>
         </div>
         <img
-          src="systems/blades68/themes/progressclocks-68/Progress_Clock_Yellow_{{system.exp_clock.size}}-{{system.exp_clock.value}}.webp"
+          src="systems/blades68/themes/yellow/{{system.exp_clock.size}}clock_{{system.exp_clock.value}}.svg"
           height="40" width="40" style="border-style: none; padding-top: 8px" />
         {{#if (gteq system.exp_clock.number 1)}}
         <div class="flex-vertical" style="font-size: 14px; padding-left: 2px; padding-right: 2px">
@@ -296,11 +296,11 @@
         </div>
         {{#if (lteq system.exp_clock.number 4)}}
         {{#times_from 1 system.exp_clock.number}}
-        <img src="systems/blades68/themes/progressclocks-68/Progress_Clock_Yellow_6-6.webp" height="40"
+        <img src="systems/blades68/themes/yellow/6clock_6.svg" height="40"
           width="40" style="border-style: none; padding-top: 8px" />
         {{/times_from}}
         {{else}}
-        <img src="systems/blades68/themes/progressclocks-68/Progress_Clock_Yellow_6-6.webp" height="40"
+        <img src="systems/blades68/themes/yellow/6clock_6.svg" height="40"
           width="40" style="border-style: none; padding-top: 8px" />
         <p style="font-family: Kirsty, serif; font-size: 21px; padding-top: 7px">x {{system.exp_clock.number}}</p>
         {{/if}}
@@ -348,7 +348,6 @@
     <a class="item{{#if (eq activeTab "contacts")}} active{{/if}}" on-light-banner data-action="bid.tabSelect" data-tab="contacts">{{localize "BITD.Contacts"}}</a>
     <a class="item{{#if (eq activeTab "cohorts")}} active{{/if}} on-light-banner" data-action="bid.tabSelect" data-tab="cohorts">{{localize "BITD.Cohorts"}}</a>
     <a class="item{{#if (eq activeTab "prison")}} active{{/if}} on-light-banner" data-action="bid.tabSelect" data-tab="prison">{{localize "BITD.Prison"}}</a>
-    <a class="item{{#if (eq activeTab "trouble")}} active{{/if}} on-light-banner" data-action="bid.tabSelect" data-tab="trouble">{{localize "BITD.Trouble"}}</a>
     <a class="item{{#if (eq activeTab "notes")}} active{{/if}} on-light-banner" data-action="bid.tabSelect" data-tab="notes">{{localize "BITD.Notes"}}</a>
     <a class="item{{#if (eq activeTab "all-items")}} active{{/if}} on-light-banner" data-action="bid.tabSelect" data-tab="all-items">{{localize "BITD.AllItems"}}</a>
     {{#if isGM}}
@@ -589,37 +588,6 @@
             {{/each}}
           </div>
         </div>
-      </div>
-      {{/if}}
-      {{/each}}
-    </div>
-
-    {{!-- Troubles --}}
-    <div id="crew-{{_id}}-trouble" class="tab{{#if (eq activeTab "trouble")}} active{{/if}}" data-tab="trouble">
-      <div class="label-stripe flex-horizontal">
-        <p><label class="on-black-banner">{{localize "BITD.Trouble"}}</label></p>
-        <p><a class="item-add-popup on-black-banner" data-action="bid.itemAdd" data-distinct="true" data-item-type="trouble"><i class="fas fa-plus-square"></i></a>
-        </p>
-      </div>
-      {{#each items as |item id|}}
-      {{#if (eq item.type "trouble")}}
-      <div class="item flex-vertical" data-item-id="{{item._id}}">
-        <div class="item flex-horizontal">
-          <div class="item-body flex-horizontal" data-action="bid.itemOpen">
-            <b>
-              <div class="item-name">{{item.name}}</div>
-            </b>
-            {{#if item.system.ongoing}}<div class="item-description">({{localize "BITD.Ongoing"}})</div>{{/if}}
-          </div>
-          <a data-action="bid.itemDelete" style="max-width: 10px !important;"
-            data-tooltip="{{localize 'BITD.TitleDeleteItem'}}"><i class="fas fa-trash"></i></a>
-          <a data-action="bid.itemPost" style="max-width: 10px !important;"
-            data-tooltip="{{localize 'BITD.TitlePostItem'}}"><i class="fas fa-comment"></i></a>
-        </div>
-        <div class="item-description">{{{item.system.description}}}</div>
-        {{#if item.system.escilation}}
-        <div class="item-description"><b>{{localize "BITD.Escalation"}}:</b> {{{item.system.escilation}}}</div>
-        {{/if}}
       </div>
       {{/if}}
       {{/each}}

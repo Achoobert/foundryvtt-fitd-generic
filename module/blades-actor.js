@@ -686,15 +686,6 @@ export class BladesActor extends Actor {
     return Boolean(crew_actor?.system?.scoundrel?.mastery);
   }
 
-  getBonusKeys() {
-    const crew_actor = this._getCrewActor();
-    if (!crew_actor) {
-      return 0;
-    }
-    const bonus = Number(crew_actor?.system?.scoundrel?.bonus_keys);
-    return Number.isFinite(bonus) ? Math.max(0, Math.floor(bonus)) : 0;
-  }
-
   getLoadBonus() {
     return this.getLoadBonusSources().reduce((total, src) => total + src.value, 0);
   }
@@ -755,53 +746,11 @@ export class BladesActor extends Actor {
     return sources;
   }
 
-  getMaxKeys() {
-    const bonus = this.getBonusKeys();
-    const previousBonus = Number(this._appliedKeysBonus) || 0;
-    const currentMax = Number(this.system.keys?.max);
-    const own = Number.isFinite(currentMax) ? currentMax - previousBonus : 4;
-    this._appliedKeysBonus = bonus;
-    return (Number.isFinite(own) ? own : 4) + bonus;
-  }
-
   getHealingMin() {
     let current_healing = parseInt(this.system.healing_clock.value);
     if (current_healing < this.system.healing_clock.min) {
       current_healing = this.system.healing_clock.min;
     }
     return current_healing;
-  }
-
-  getComputedKeys(maxOverride) {
-    const max = Number.isFinite(maxOverride) ? maxOverride : this.getMaxKeys();
-    const rawList = this.system.keys?.list ?? [];
-
-    const asArray = Array.isArray(rawList) ? rawList : Object.values(rawList);
-    const list = foundry.utils.deepClone(asArray);
-    const emptySlot = () => ({
-      key: "",
-      experience: 0,
-      deadlocked: false,
-      deadlocked_to: "",
-    });
-    const normalized = list.map((slot) => {
-      const key = slot?.key === "example" ? "" : (slot?.key ?? "");
-      const experience = Number(slot?.experience ?? 0);
-      const deadlocked = Boolean(slot?.deadlocked ?? false);
-      const deadlocked_to = deadlocked ? String(slot?.deadlocked_to ?? "") : "";
-      return {
-        key,
-        experience: Number.isFinite(experience) ? Math.max(0, Math.min(3, experience)) : 0,
-        deadlocked,
-        deadlocked_to,
-      };
-    });
-    while (normalized.length < max) {
-      normalized.push(emptySlot());
-    }
-    if (normalized.length > max) {
-      return normalized.slice(0, Math.max(0, max));
-    }
-    return normalized;
   }
 }

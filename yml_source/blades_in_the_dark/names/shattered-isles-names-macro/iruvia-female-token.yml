@@ -1,7 +1,0 @@
-_id: ft8AhxWEMw5BkIau
-name: 'Token Namer: Female Iruvia'
-type: script
-scope: global
-img: icons/sundries/documents/passport-document-identification.webp
-command: await game.blades.names.applyRandomName("iruvia", "female", "token");
-flags: {}

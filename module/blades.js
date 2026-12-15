@@ -9,15 +9,10 @@ import {
   registerSystemSettings,
   applyTokenAutoRotateDefault,
   overrideTokenAutoRotateDefault,
-  importExistingImagesOnce,
   applySheetBackgroundColor,
 } from "./settings.js";
 import { registerXpTriggerHooks } from "./xp-triggers.js";
 import { registerTokenActionHud } from "./token-action-hud.js";
-import { registerDogsLabelHooks } from "./dogs-labels.js";
-import { registerB68CohortLabelHooks } from "./blades68-cohort.js";
-import { shatteredIslesNames } from "./shattered-isles-npc.js";
-import * as rulebookImport from "./pdf-import/rulebook-import.js";
 import { preloadHandlebarsTemplates } from "./blades-templates.js";
 import { bladesRoll, simpleRollPopup } from "./blades-roll.js";
 import { BladesHelpers } from "./blades-helpers.js";
@@ -54,7 +49,6 @@ import { HuntingGroundsItemData } from "./data/items/hunting_grounds.js";
 import { ItemItemData } from "./data/items/item.js";
 import { PrisonItemData } from "./data/items/prison.js";
 import { SimpleItemData } from "./data/items/simple.js";
-import { TroubleItemData } from "./data/items/trouble.js";
 
 window.BladesHelpers = BladesHelpers;
 
@@ -62,13 +56,11 @@ window.BladesHelpers = BladesHelpers;
 /*  Foundry VTT Initialization                  */
 /* -------------------------------------------- */
 Hooks.once("init", async function () {
-  console.log(`Initializing Blades In the Dark System`);
+  console.log(`Initializing Forged in the Dark (Generic) System`);
 
   game.blades = {
     dice: bladesRoll,
     roller: simpleRollPopup,
-    names: shatteredIslesNames,
-    rulebook: rulebookImport,
   };
   game.system.bladesClocks = {
     sizes: [4, 6, 8, 10, 12],
@@ -84,73 +76,6 @@ Hooks.once("init", async function () {
     "unstable",
     "vicious",
   ];
-
-  // Blades '68 personality Keys (see lang/en.json BITD.Key*/BITD.Key*Drift entries).
-  // deadlockedKeys are the two drift outcomes (▼ / ▲) that become selectable when a Key is deadlocked.
-  const blades68DeadlockedKeys = {
-    Arrogant: ["humbled", "self-obsessed"],
-    Bitter: ["affable", "vindictive"],
-    Blunt: ["diplomatic", "caustic"],
-    Bold: ["nervous", "reckless"],
-    Brooding: ["morose", "untroubled"],
-    Calculating: ["apathetic", "paranoid"],
-    Charismatic: ["cold", "manipulative"],
-    Cold: ["brutal", "friendly"],
-    Comical: ["serious", "unhinged"],
-    Commanding: ["deferential", "controlling"],
-    Confident: ["insecure", "arrogant"],
-    Cool: ["jittery", "cold"],
-    Curious: ["disinterested", "possessed"],
-    Cynical: ["optimistic", "nihilist"],
-    Dedicated: ["cynical", "obsessed"],
-    Defiant: ["compliant", "furious"],
-    Determined: ["laid-back", "obsessed"],
-    Disciplined: ["loose", "uptight"],
-    Distant: ["warm", "cold"],
-    Eccentric: ["ordinary", "erratic"],
-    Enigmatic: ["open", "reclusive"],
-    Enthusiastic: ["apathetic", "reckless"],
-    Erratic: ["calm", "chaotic"],
-    Fearless: ["nervous", "turbulent"],
-    Flamboyant: ["demure", "self-obsessed"],
-    Haunted: ["self-assured", "tormented"],
-    Hopeful: ["cynical", "content"],
-    Idealistic: ["cynical", "zealous"],
-    Insecure: ["confident", "anxious"],
-    Kind: ["cold", "charitable"],
-    Laidback: ["indifferent", "tense"],
-    Lonely: ["social", "loner"],
-    Loyal: ["selfish", "self-sacrificing"],
-    Meticulous: ["sloppy", "obsessive"],
-    Openminded: ["rigid", "reckless"],
-    Passionate: ["apathetic", "furious"],
-    Playful: ["serious", "unhinged"],
-    Professional: ["casual", "heartless"],
-    Protective: ["cold", "vengeful"],
-    Rational: ["irregular", "uncaring"],
-    Reckless: ["careful", "chaotic"],
-    Romantic: ["cynical", "in-love"],
-    Sad: ["content", "miserable"],
-    Sardonic: ["grim", "witty"],
-    Sharp: ["dulled", "searing"],
-    Shy: ["open", "withdrawn"],
-    Soft: ["hard", "passive"],
-    Sophisticated: ["modest", "pretentious"],
-    Spiritual: ["cynical", "obsessed"],
-    Stubborn: ["flexible", "pig-headed"],
-    Suspicious: ["trusting", "paranoid"],
-    Talkative: ["quiet", "long-winded"],
-    Tired: ["rejuvenated", "defeated"],
-    Violent: ["merciful", "vicious"],
-    Witty: ["serious", "goofy"],
-  };
-
-  game.system.blades68Keys = Object.keys(blades68DeadlockedKeys).map((name) => ({
-    id: name,
-    label: `BITD.Key${name}`,
-    drift: `BITD.Key${name}Drift`,
-    deadlockedKeys: blades68DeadlockedKeys[name],
-  }));
 
   CONFIG.Item.documentClass = BladesItem;
   CONFIG.Actor.documentClass = BladesActor;
@@ -179,13 +104,10 @@ Hooks.once("init", async function () {
     crew_reputation: SimpleItemData,
     crew_ability: CrewAbilityItemData,
     prison: PrisonItemData,
-    trouble: TroubleItemData,
   };
 
   // Register System Settings
   registerSystemSettings();
-  registerDogsLabelHooks();
-  registerB68CohortLabelHooks();
   applySheetBackgroundColor();
 
   // Optional: Token Action HUD Core integration (no-op without the module)
@@ -282,13 +204,7 @@ Hooks.once("init", async function () {
     return a - 1;
   });
 
-  // True if one of the given Key options has this id (used to fall back to a plain
-  // <option> for custom Key text that doesn't match a catalog entry).
-  Handlebars.registerHelper("keyOptionExists", (options, key) => {
-    return (options || []).some((opt) => opt.id === key);
-  });
-
-  // True if a value is in an array (used for custom deadlocked_to fallback options).
+  // True if a value is in an array (used by the turf header option pickers).
   Handlebars.registerHelper("includes", (arr, value) => {
     return Array.isArray(arr) && arr.includes(value);
   });
@@ -512,8 +428,8 @@ Hooks.once("ready", async function () {
     }
   }
 
-  // Class items embedded before a class gained new effects (e.g. Hull's Drain
-  // label and +1 box) keep their old copy; fill in what's missing.
+  // Class items embedded before a class gained new effects (for example a new
+  // stress box effect) keep their old copy; fill in what's missing.
   if (game.user.isActiveGM) {
     const characters = game.actors.filter(
       (a) => a.type === "character" && a.items.some((i) => i.type === "class"),
@@ -528,7 +444,6 @@ Hooks.once("ready", async function () {
 
   await preloadHandlebarsTemplates();
   await applyTokenAutoRotateDefault();
-  await importExistingImagesOnce();
   registerXpTriggerHooks();
 });
 
@@ -581,16 +496,6 @@ for (const hook of ["createActiveEffect", "updateActiveEffect", "deleteActiveEff
 }
 
 Hooks.on("createItem", (item) => syncCrewUpgradeEffectGate(item));
-Hooks.on("createItem", (item, _options, userId) => {
-  if (
-    userId === game.user.id &&
-    item.type === "class" &&
-    item.name === "Hull" &&
-    item.parent?.type === "character"
-  ) {
-    BladesHelpers.setupHullOnProgram(item.parent);
-  }
-});
 Hooks.on("updateItem", (item, changes) => {
   if (
     foundry.utils.hasProperty(changes, "system.unlocked") ||
@@ -611,166 +516,3 @@ Hooks.on("getSceneControlButtons", (controls) => {
     button: true,
   };
 });
-
-const PAUSE_IMAGE = "systems/blades68/styles/assets/blades68/bladesin68_logo.webp";
-const PAUSE_IMAGE_CLASSIC = "systems/blades68/images/BITD_logo.webp";
-
-// VHS static is drawn at low resolution and stretched by CSS, so the loop stays cheap
-const PAUSE_STATIC_WIDTH = 256;
-const PAUSE_STATIC_HEIGHT = 48;
-const PAUSE_STATIC_FPS = 24;
-// reduced motion keeps the grain alive, just slow enough to stop reading as flicker
-const PAUSE_STATIC_FPS_CALM = 6;
-const PAUSE_BLUETIME_BLOBS = 5;
-const PAUSE_MODES = ["vhs", "bluetime", "vanilla", "classic"];
-
-let pauseStaticFrame = null;
-
-function drawPauseStatic(canvas) {
-  const ctx = canvas.getContext("2d");
-  const frame = ctx.createImageData(canvas.width, canvas.height);
-  const pixels = frame.data;
-
-  for (let i = 0; i < pixels.length; i += 4) {
-    const value = Math.random() * 255;
-    pixels[i] = value;
-    pixels[i + 1] = value;
-    pixels[i + 2] = value;
-    pixels[i + 3] = 255;
-  }
-
-  ctx.putImageData(frame, 0, 0);
-}
-
-/**
- * Foundry's core "Photosensitivity Mode" exists for exactly these effects, so it counts as a
- * request for reduced motion alongside the OS-level media query.
- */
-function prefersReducedMotion() {
-  try {
-    if (game.settings.get("core", "photosensitiveMode")) return true;
-  } catch (error) {
-    // settings are not registered yet; fall back to the media query alone
-  }
-  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-}
-
-/** Which pause background the world asked for: "vhs", "bluetime" or "vanilla" (logo only). */
-function pauseAnimationMode() {
-  let mode;
-  try {
-    mode = game.settings.get("blades68", "PauseAnimation");
-  } catch (error) {
-    // settings are not registered yet
-  }
-  // a world saved under an older name can hold a mode that no longer exists
-  return PAUSE_MODES.includes(mode) ? mode : "bluetime";
-}
-
-function stopPauseStatic() {
-  if (pauseStaticFrame !== null) {
-    cancelAnimationFrame(pauseStaticFrame);
-    pauseStaticFrame = null;
-  }
-}
-
-/**
- * Bluetime background: blobs are plain elements so CSS owns the motion. The blur/contrast
- * filters that fuse them into liquid live in scss/import/pause.scss.
- */
-function buildPauseBluetime(root) {
-  if (root.querySelector(".blades68-bluetime")) return;
-
-  const bluetime = document.createElement("div");
-  bluetime.className = "blades68-bluetime";
-
-  for (let i = 0; i < PAUSE_BLUETIME_BLOBS; i += 1) {
-    const blob = document.createElement("span");
-    blob.className = "blades68-bluetime-blob";
-    bluetime.append(blob);
-  }
-
-  root.prepend(bluetime);
-}
-
-function runPauseStatic(canvas) {
-  stopPauseStatic();
-
-  // Reduced motion slows the grain and drops the tracking jitter rather than freezing the bar;
-  // the flashing CSS layers (flicker, roll, logo jitter) are the ones gated off in pause.scss.
-  const calm = prefersReducedMotion();
-  const interval = 1000 / (calm ? PAUSE_STATIC_FPS_CALM : PAUSE_STATIC_FPS);
-  let last = 0;
-
-  const loop = (now) => {
-    // stop the loop once the overlay is gone or the game is unpaused
-    if (!canvas.isConnected || !game.paused) {
-      pauseStaticFrame = null;
-      return;
-    }
-
-    if (now - last >= interval) {
-      last = now;
-      drawPauseStatic(canvas);
-      // horizontal jitter, like a tape losing tracking
-      canvas.style.transform = calm ? "" : `translateX(${(Math.random() - 0.5) * 8}px)`;
-    }
-
-    pauseStaticFrame = requestAnimationFrame(loop);
-  };
-
-  pauseStaticFrame = requestAnimationFrame(loop);
-}
-
-function setPauseImage(target) {
-  // renderGamePause (V13+) passes an HTMLElement, renderPause (V12 and older) passes jQuery
-  const root = target instanceof HTMLElement ? target : target?.[0];
-  const image = root?.querySelector("img");
-  const mode = pauseAnimationMode();
-
-  if (image) {
-    image.src = mode === "classic" ? PAUSE_IMAGE_CLASSIC : PAUSE_IMAGE;
-  }
-  if (mode === "classic") {
-    // get rid of pause text
-  }
-
-  if (!root) return;
-
-  // The stylesheet keys the backgrounds off this attribute
-  root.dataset.b68PauseAnimation = mode;
-  // CSS can read the OS media query but not Foundry's Photosensitivity Mode, so hand it over
-  root.toggleAttribute("data-b68-reduced-motion", prefersReducedMotion());
-
-  if (mode !== "vhs") {
-    stopPauseStatic();
-    root.querySelector("canvas.blades68-vhs-static")?.remove();
-  }
-
-  if (mode !== "bluetime") {
-    root.querySelector(".blades68-bluetime")?.remove();
-  }
-
-  // "vanilla" and "classic" are bare logos: no background layers, nothing running
-  if (mode === "vanilla" || mode === "classic") return;
-
-  if (mode === "bluetime") {
-    buildPauseBluetime(root);
-    return;
-  }
-
-  let canvas = root.querySelector("canvas.blades68-vhs-static");
-
-  if (!canvas) {
-    canvas = document.createElement("canvas");
-    canvas.className = "blades68-vhs-static";
-    canvas.width = PAUSE_STATIC_WIDTH;
-    canvas.height = PAUSE_STATIC_HEIGHT;
-    root.prepend(canvas);
-  }
-
-  runPauseStatic(canvas);
-}
-
-Hooks.on("renderGamePause", (app, element) => setPauseImage(element));
-Hooks.on("renderPause", (app, html) => setPauseImage(html));

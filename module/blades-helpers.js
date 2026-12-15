@@ -28,10 +28,7 @@ export class BladesHelpers {
     // Remove Duplicate items from the array.
     actor.items.forEach((i) => {
       let has_double = item_data.type === i.type;
-      const same_name =
-        item_data.type === "trouble"
-          ? i.name === item_data.name && (item_data.system?.group ?? "") === (i.system?.group ?? "")
-          : i.name === item_data.name;
+      const same_name = i.name === item_data.name;
       if (
         (same_name || (should_be_distinct && has_double)) &&
         !allowed_types.includes(item_data.type) &&
@@ -70,50 +67,23 @@ export class BladesHelpers {
     return actor.createEmbeddedDocuments("Item", [data]);
   }
 
-  static getBlades68PackName(item_type) {
-    return {
-      class: "blades68_classes",
-      ability: "blades68_abilities",
-      item: "blades68_items",
-      crew_type: "blades68_crew_types",
-      crew_ability: "blades68_crew_abilities",
-      crew_upgrade: "blades68_crew_upgrades",
-      trouble: "blades68_troubles",
-      vice: "blades68_vices",
-      heritage: "blades68_heritages",
-      background: "blades68_backgrounds",
-      faction: "blades68_factions",
-    }[item_type];
-  }
-
-  static getDogsPackName(item_type) {
-    return {
-      class: "dogs_classes",
-      ability: "dogs_abilities",
-      item: "dogs_items",
-      crew_type: "dogs_crew_types",
-      crew_ability: "dogs_crew_abilities",
-      crew_upgrade: "dogs_crew_upgrades",
-      vice: "dogs_vices",
-      heritage: "dogs_heritages",
-      background: "dogs_backgrounds",
-      faction: "dogs_factions",
-      npc: "dogs_npcs",
-    }[item_type];
-  }
-
   /**
-   * Compendium pack that feeds the catalog for an item type under a given
-   * Blades68Mode. Troubles always come from Blades '68; other types fall back to
-   * the classic Blades in the Dark pack (named after the item type) when the
-   * mode has no pack of its own.
+   * Every compendium document of a given type, from any pack the world can see
+   * (this system's own packs and any content module). Uses the pack index to
+   * skip packs that hold nothing of that type before loading documents.
    */
-  static getModePackName(item_type, mode) {
-    const blades68PackName = this.getBlades68PackName(item_type);
-    if (item_type === "trouble" && blades68PackName) return blades68PackName;
-    if (mode === "blades68" && blades68PackName) return blades68PackName;
-    if (mode === "dogs") return this.getDogsPackName(item_type) ?? item_type;
-    return item_type;
+  static async getCompendiumDocumentsByType(item_type) {
+    const documentName = item_type === "npc" ? "Actor" : "Item";
+    const results = [];
+    for (const pack of game.packs) {
+      if (pack.documentName !== documentName) continue;
+      const index = await pack.getIndex({ fields: ["type"] });
+      const ids = index.filter((e) => e.type === item_type).map((e) => e._id);
+      if (!ids.length) continue;
+      const docs = await pack.getDocuments({ _id__in: ids });
+      results.push(...docs);
+    }
+    return results;
   }
 
   static async getAllItemsByType(item_type) {
@@ -136,19 +106,7 @@ export class BladesHelpers {
     }
 
     if (item_type != "crew") {
-      // Which compendium pack to pull from depends on the Blades68Mode source filter: it
-      // swaps the pack instead of merging both, since some playbook names collide between
-      // the two rulesets (e.g. "Hound"). "imported" mode skips compendium packs entirely,
-      // showing only world items so users can hand-build their own catalog.
-      const sourceMode = game.settings.get("blades68", "Blades68Mode");
-      if (sourceMode !== "imported") {
-        const packName = this.getModePackName(item_type, sourceMode);
-        let packs = game.packs.filter((e) => e.metadata.name === packName);
-        let compendium_contents = await Promise.all(packs.map((pack) => pack.getDocuments()));
-        for (const compendium_content of compendium_contents) {
-          compendium_items = compendium_items.concat(compendium_content);
-        }
-      }
+      compendium_items = await this.getCompendiumDocumentsByType(item_type);
       list_of_items = world_items.concat(compendium_items);
     } else {
       list_of_items = world_items;
@@ -242,51 +200,25 @@ export class BladesHelpers {
   }
 
   /**
-   * Clock face URL. Blades '68 mode uses industrial PNG clocks (yellow/blue);
-   * sizes with no PNG (10) fall back to themed SVGs.
-   */
-  /**
    * Color used by clocks that are embedded in a sheet (healing, memories,
-   * faction goals). "auto" tracks the Blades68Mode: red for classic Blades
-   * in the Dark, yellow for the '68 progress-clock art.
+   * faction goals). "auto" means red.
    */
   static sheetClockColor() {
     try {
       const setting = game.settings.get("blades68", "ClockColor");
       if (setting && setting !== "auto") return setting;
-      return game.settings.get("blades68", "Blades68Mode") === "blades68" ? "yellow" : "red";
     } catch (e) {
-      return "red";
+      // settings not registered yet
     }
+    return "red";
   }
 
+  /** Clock face URL from the SVG themes. */
   static clockImageUrl(type, value, color = "black") {
     const size = String(type);
     const tick = String(value ?? 0);
     const themeColor = color || "black";
-    const blades68 = game.settings.get("blades68", "Blades68Mode") === "blades68";
-    if (blades68) {
-      const webpColor = BladesHelpers._clockwebpColor(themeColor, size);
-      if (webpColor) {
-        return `systems/blades68/themes/progressclocks-68/Progress_Clock_${webpColor}_${size}-${tick}.webp`;
-      }
-    }
     return `systems/blades68/themes/${themeColor}/${size}clock_${tick}.svg`;
-  }
-
-  static _clockwebpColor(color, size) {
-    const yellowSizes = new Set(["4", "6", "8", "12"]);
-    const blueSizes = new Set(["4", "6", "12"]);
-    const themeColor = (color || "").toLowerCase();
-    if (themeColor === "blue" && blueSizes.has(size)) {
-      return "Blue";
-    }
-    if (themeColor === "yellow" && yellowSizes.has(size)) {
-      return "Yellow";
-    }
-    // No '68 webp art for this color; fall back to the SVG theme so the
-    // chosen color is honored instead of being forced to yellow.
-    return null;
   }
 
   /**
@@ -350,7 +282,15 @@ export class BladesHelpers {
   static async importAcquaintance(actor, acqId) {
     //try to import from a compendium
     try {
-      let new_actor = await game.actors.importFromCompendium(game.packs.get("blades68.npc"), acqId);
+      let pack = null;
+      for (const p of game.packs) {
+        if (p.documentName !== "Actor") continue;
+        if ((await p.getIndex()).has(acqId)) {
+          pack = p;
+          break;
+        }
+      }
+      let new_actor = await game.actors.importFromCompendium(pack, acqId);
       //get the UUID of newly created actor
       let new_id = new_actor.id;
       console.log(new_id);
@@ -420,176 +360,6 @@ export class BladesHelpers {
     return true;
   }
 
-  static async addKeyPopup(actor) {
-    const keyOptions = game.system.blades68Keys || [];
-    const options_html = keyOptions
-      .map(
-        (opt) => `
-      <div class="item-block">
-        <input id="select-key-${opt.id}" type="checkbox" name="select_keys" value="${opt.id}">
-        <label for="select-key-${opt.id}" title="${game.i18n.localize(opt.drift)}">${game.i18n.localize(opt.label)}</label>
-      </div>`,
-      )
-      .join("");
-
-    const dialogContent = `
-      <form class="items-to-add">
-        <div class="form-group">
-          <label>${game.i18n.localize("BITD.CustomKey")}:</label>
-          <input type="text" name="custom_key">
-        </div>
-        <div class="items-list add-items-list">
-          <div class="item-group">
-            ${options_html}
-          </div>
-        </div>
-      </form>
-    `;
-
-    const result = await openFormDialog({
-      title: game.i18n.localize("BITD.AddKey"),
-      content: dialogContent,
-      okLabel: game.i18n.localize("Add"),
-      cancelLabel: game.i18n.localize("Cancel"),
-      defaultButton: "ok",
-    });
-
-    if (!result) {
-      return false;
-    }
-
-    let chosen = [];
-    if (result.select_keys) {
-      chosen = Array.isArray(result.select_keys) ? result.select_keys : [result.select_keys];
-    }
-    const customKey = String(result.custom_key ?? "").trim();
-    if (customKey) {
-      chosen.push(customKey);
-    }
-
-    if (!chosen.length) {
-      return false;
-    }
-
-    // Use the self-healing, max-padded list (actor.system.keys.list alone may be short a
-    // slot, or still carry the legacy "example" placeholder, on actors created before this fix).
-    const keysList = actor.getComputedKeys();
-    const emptySlotIndexes = keysList
-      .map((slot, idx) => (slot.key ? null : idx))
-      .filter((idx) => idx !== null);
-
-    if (!emptySlotIndexes.length) {
-      ui.notifications?.warn?.("No empty Key slots are available.");
-      return false;
-    }
-
-    if (chosen.length > emptySlotIndexes.length) {
-      ui.notifications?.warn?.(
-        `Only ${emptySlotIndexes.length} Key slot(s) available; extra selections were ignored.`,
-      );
-      chosen = chosen.slice(0, emptySlotIndexes.length);
-    }
-
-    chosen.forEach((key, i) => {
-      keysList[emptySlotIndexes[i]].key = key;
-    });
-
-    await actor.update({ "system.keys.list": keysList });
-    return true;
-  }
-
-  /**
-   * Allowed deadlock outcomes for a Key id (catalog entry), or [] for custom/unknown Keys.
-   * @param {string} keyId
-   * @returns {string[]}
-   */
-  static getDeadlockedKeysFor(keyId) {
-    const opt = (game.system.blades68Keys || []).find((k) => k.id === keyId);
-    return opt?.deadlockedKeys ? [...opt.deadlockedKeys] : [];
-  }
-
-  /**
-   * Open a single-choice popup to pick which deadlock a Key resolves into.
-   * On confirm: sets deadlocked + deadlocked_to. On cancel: leaves the slot unlocked.
-   * @param {Actor} actor
-   * @param {number} slotIndex
-   * @returns {Promise<boolean>}
-   */
-  static async deadlockKeyPopup(actor, slotIndex) {
-    const keysList = actor.getComputedKeys();
-    const slot = keysList[slotIndex];
-    if (!slot?.key) {
-      ui.notifications?.warn?.("Choose a Key before deadlocking it.");
-      return false;
-    }
-
-    const deadlockOptions = this.getDeadlockedKeysFor(slot.key);
-    const escapeHtml = (value) => foundry.utils.escapeHTML(String(value ?? ""));
-    const options_html = deadlockOptions
-      .map(
-        (opt, i) => `
-      <div class="item-block">
-        <input id="select-deadlock-${i}" type="radio" name="select_deadlock" value="${escapeHtml(opt)}">
-        <label for="select-deadlock-${i}">${escapeHtml(opt)}</label>
-      </div>`,
-      )
-      .join("");
-
-    const dialogContent = `
-      <form class="items-to-add">
-        <div class="form-group">
-          <label>${game.i18n.localize("BITD.CustomDeadlock")}:</label>
-          <input type="text" name="custom_deadlock">
-        </div>
-        <div class="items-list add-items-list">
-          <div class="item-group">
-            ${options_html || `<p class="notes">${game.i18n.localize("BITD.NoCatalogDeadlocks")}</p>`}
-          </div>
-        </div>
-      </form>
-    `;
-
-    const result = await openFormDialog({
-      title: game.i18n.localize("BITD.ChooseDeadlock"),
-      content: dialogContent,
-      okLabel: game.i18n.localize("Add"),
-      cancelLabel: game.i18n.localize("Cancel"),
-      defaultButton: "ok",
-    });
-
-    if (!result) {
-      return false;
-    }
-
-    const custom = String(result.custom_deadlock ?? "").trim();
-    const chosen = custom || String(result.select_deadlock ?? "").trim();
-    if (!chosen) {
-      return false;
-    }
-
-    keysList[slotIndex].deadlocked = true;
-    keysList[slotIndex].deadlocked_to = chosen;
-    await actor.update({ "system.keys.list": keysList });
-    return true;
-  }
-
-  /**
-   * Clear a slot's deadlock flag and deadlocked_to value.
-   * @param {Actor} actor
-   * @param {number} slotIndex
-   * @returns {Promise<boolean>}
-   */
-  static async clearKeyDeadlock(actor, slotIndex) {
-    const keysList = actor.getComputedKeys();
-    if (!keysList[slotIndex]) {
-      return false;
-    }
-    keysList[slotIndex].deadlocked = false;
-    keysList[slotIndex].deadlocked_to = "";
-    await actor.update({ "system.keys.list": keysList });
-    return true;
-  }
-
   static async getSourcedItemsByType(item_type) {
     const limited_items = await this.getAllItemsByType(item_type);
     return limited_items;
@@ -617,8 +387,6 @@ export class BladesHelpers {
   }
 
   static async import_pb_contacts(actor, playbook) {
-    // Blades '68 playbooks list their contacts in setup data; BitD ones use NPC docs.
-    if ((await this.generatePlaybookContacts(actor, playbook)) !== null) return;
     const pb_type = await actor.type;
     const pb_actor = await this.getPlaybookAcquaintances(pb_type, playbook);
     const LM = pb_actor.length;
@@ -630,205 +398,15 @@ export class BladesHelpers {
     }
   }
 
-  /**
-   * Load Blades '68 crew contact setup (cached). Returns null if unavailable.
-   * @returns {Promise<object|null>}
-   */
-  static async getCrewSetup() {
-    if (this._crewSetupCache !== undefined) {
-      return this._crewSetupCache;
-    }
-    try {
-      const setupUrl = foundry.utils.getRoute(
-        "systems/blades68/module/data/blades68-crew-setup.json",
-      );
-      this._crewSetupCache = await (await fetch(setupUrl)).json();
-    } catch (err) {
-      console.error("Failed to load blades68-crew-setup.json", err);
-      this._crewSetupCache = null;
-    }
-    return this._crewSetupCache;
-  }
-
-  /**
-   * Create NPC actors for a Blades '68 crew type and link them as acquaintances.
-   * Idempotent: keeps existing contacts; creates only missing names from the setup list.
-   * @param {Actor} actor - crew actor
-   * @param {string} crewTypeName - embedded crew_type item name (e.g. "Dealers")
-   * @returns {Promise<number>} number of new contacts created
-   */
-  static async generateCrewTypeContacts(actor, crewTypeName) {
-    if (!actor || actor.type !== "crew" || !crewTypeName) {
-      return 0;
-    }
-
-    const allSetup = await this.getCrewSetup();
-    const crewSetup = allSetup?.[crewTypeName];
-    if (!crewSetup?.contacts?.length) {
-      return 0;
-    }
-
-    return this.createSetupContacts(actor, crewSetup.contacts, {
-      associated_crew_type: crewTypeName,
-    });
-  }
-
-  /**
-   * Load Blades '68 playbook setup (cached). Returns null if unavailable.
-   * @returns {Promise<object|null>}
-   */
-  static async getPlaybookSetup() {
-    if (this._playbookSetupCache !== undefined) {
-      return this._playbookSetupCache;
-    }
-    try {
-      const setupUrl = foundry.utils.getRoute(
-        "systems/blades68/module/data/blades68-playbook-setup.json",
-      );
-      this._playbookSetupCache = await (await fetch(setupUrl)).json();
-    } catch (err) {
-      console.error("Failed to load blades68-playbook-setup.json", err);
-      this._playbookSetupCache = null;
-    }
-    return this._playbookSetupCache;
-  }
-
-  /**
-   * Create NPC actors for a Blades '68 playbook and link them as acquaintances.
-   * Only runs in Blades68 mode, since BitD playbooks like Hound share class names.
-   * Idempotent: keeps existing contacts; creates only missing names from the setup list.
-   * @param {Actor} actor - character actor
-   * @param {string} className - embedded class item name (e.g. "Demon")
-   * @returns {Promise<number|null>} number of new contacts created, or null when no setup applies
-   */
-  static async generatePlaybookContacts(actor, className) {
-    if (!actor || actor.type !== "character" || !className) {
-      return null;
-    }
-    if (game.settings.get("blades68", "Blades68Mode") !== "blades68") {
-      return null;
-    }
-
-    const allSetup = await this.getPlaybookSetup();
-    const playbookSetup = allSetup?.[className];
-    if (!playbookSetup?.contacts?.length) {
-      return null;
-    }
-
-    return this.createSetupContacts(actor, playbookSetup.contacts, {
-      associated_class: className,
-    });
-  }
-
-  /**
-   * Create NPC actors for setup contacts the actor doesn't already have, in
-   * PC_contacts/<actor name>, and link them as acquaintances.
-   * @param {Actor} actor
-   * @param {{name: string, description_short?: string}[]} contacts
-   * @param {object} systemData - extra NPC system data (e.g. associated_class)
-   * @returns {Promise<number>} number of new contacts created
-   */
-  static async createSetupContacts(actor, contacts, systemData) {
-    const existing = foundry.utils.deepClone(actor.system.acquaintances ?? []);
-    const existingNames = new Set(
-      existing
-        .map((acq) =>
-          String(acq?.name ?? "")
-            .trim()
-            .toLowerCase(),
-        )
-        .filter(Boolean),
-    );
-    const missing = contacts.filter((c) => {
-      const name = String(c?.name ?? "").trim();
-      return name && !existingNames.has(name.toLowerCase());
-    });
-    if (!missing.length) {
-      return 0;
-    }
-
-    const actorFolder = await this.getPcContactsFolder(actor);
-
-    const npcData = missing.map((c) => ({
-      name: c.name,
-      type: "npc",
-      folder: actorFolder.id,
-      system: {
-        description_short: c.description_short ?? "",
-        ...systemData,
-      },
-    }));
-    const createdNpcs = await Actor.createDocuments(npcData);
-    // createDocuments doesn't promise input order; keep the setup list order on the sheet.
-    const order = new Map(npcData.map((d, i) => [d.name, i]));
-    createdNpcs.sort((a, b) => order.get(a.name) - order.get(b.name));
-
-    const acquaintances = existing;
-    for (const npc of createdNpcs) {
-      acquaintances.push({
-        id: npc.id,
-        name: npc.name,
-        description_short: npc.system.description_short,
-        standing: "neutral",
-      });
-    }
-    await actor.update({ "system.acquaintances": acquaintances });
-    return createdNpcs.length;
-  }
-
-  /**
-   * Find or create the PC_contacts/<actor name> folder that holds an actor's generated contacts.
-   * @param {Actor} actor
-   * @returns {Promise<Folder>}
-   */
-  static async getPcContactsFolder(actor) {
-    let rootFolder = game.folders.find(
-      (f) => f.type === "Actor" && f.name === "PC_contacts" && !f.folder,
-    );
-    if (!rootFolder) {
-      rootFolder = await Folder.create({ name: "PC_contacts", type: "Actor" });
-    }
-
-    let actorFolder = game.folders.find(
-      (f) => f.type === "Actor" && f.name === actor.name && f.folder === rootFolder.id,
-    );
-    if (!actorFolder) {
-      actorFolder = await Folder.create({ name: actor.name, type: "Actor", folder: rootFolder.id });
-    }
-    return actorFolder;
-  }
-
-  /**
-   * Blades '68 Hull setup: give the "On Program" vice, add a 4-segment Suspicion clock and a
-   * Controller NPC to contacts, and link both from the vice description.
-   * Idempotent: reuses an existing vice/contacts by name and only appends links once.
-   * @param {Actor} actor - character actor that just gained the Hull class
-   */
-  /**
-   * Load every class from the system's class packs, current mode's pack first,
-   * so a name lookup prefers the class the world is actually using.
-   */
+  /** Every class item from any compendium, used to backfill class effects. */
   static async loadCompendiumClasses() {
-    const mode = game.settings.get("blades68", "Blades68Mode");
-    const packNames = [
-      this.getModePackName("class", mode),
-      "blades68_classes",
-      "dogs_classes",
-      "class",
-    ];
-    const classes = [];
-    for (const name of new Set(packNames)) {
-      const pack = game.packs.get(`blades68.${name}`);
-      if (!pack) continue;
-      classes.push(...(await pack.getDocuments()));
-    }
-    return classes;
+    return this.getCompendiumDocumentsByType("class");
   }
 
   /**
    * Add any active effects the compendium class has that the actor's embedded
-   * class item is missing (e.g. a Hull embedded before its Drain effects
-   * existed). Existing effects are never changed or removed.
+   * class item is missing (e.g. a class embedded before an effect was
+   * added to it). Existing effects are never changed or removed.
    * @returns {Promise<number>} how many effects were added
    */
   static async syncClassEffectsFromCompendium(actor, compendiumClasses = null) {
@@ -852,65 +430,6 @@ export class BladesHelpers {
       added += missing.length;
     }
     return added;
-  }
-
-  static async setupHullOnProgram(actor) {
-    if (!actor || actor.type !== "character") {
-      return;
-    }
-    if (game.settings.get("blades68", "Blades68Mode") !== "blades68") {
-      return;
-    }
-
-    let vice = actor.items.find((i) => i.type === "vice" && i.name === "On Program");
-    if (!vice) {
-      const pack = game.packs.get("blades68.blades68_vices");
-      const source = await pack?.getDocument("8CVCPqlGi5TcvUwU");
-      if (!source) {
-        console.warn("blades68 | On Program vice not found in blades68.blades68_vices");
-        return;
-      }
-      [vice] = await actor.createEmbeddedDocuments("Item", [source.toObject()]);
-    }
-
-    const acquaintances = foundry.utils.deepClone(actor.system.acquaintances ?? []);
-    const findContact = (name) =>
-      acquaintances.find(
-        (acq) =>
-          String(acq?.name ?? "")
-            .trim()
-            .toLowerCase() === name.toLowerCase(),
-      );
-
-    const wanted = [
-      { name: "Suspicion", type: "🕛 clock", system: { type: 4, value: 0 } },
-      { name: "Controller", type: "npc", system: { associated_class: "Hull" } },
-    ];
-    const missing = wanted.filter((data) => !findContact(data.name));
-    if (missing.length) {
-      const folder = await this.getPcContactsFolder(actor);
-      const created = await Actor.createDocuments(
-        missing.map((data) => ({ ...data, folder: folder.id })),
-      );
-      for (const doc of created) {
-        acquaintances.push({
-          id: doc.id,
-          name: doc.name,
-          description_short: doc.system.description_short ?? "",
-          standing: "neutral",
-        });
-      }
-      await actor.update({ "system.acquaintances": acquaintances });
-    }
-
-    const clockId = findContact("Suspicion")?.id;
-    const controllerId = findContact("Controller")?.id;
-    const description = vice.system.description ?? "";
-    if (clockId && controllerId && !description.includes(`@UUID[Actor.${clockId}]`)) {
-      await vice.update({
-        "system.description": `${description}<p>@UUID[Actor.${clockId}]{Suspicion} · @UUID[Actor.${controllerId}]{Controller}</p>`,
-      });
-    }
   }
 
   static async addCrew(actor, dropped_crew) {

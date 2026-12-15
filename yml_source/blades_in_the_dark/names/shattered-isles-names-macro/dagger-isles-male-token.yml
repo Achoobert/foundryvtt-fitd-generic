@@ -1,7 +1,0 @@
-_id: OiAq80Tw1w0ZA6Mj
-name: 'Token Namer: Male Dagger Isles'
-type: script
-scope: global
-img: icons/sundries/documents/passport-document-identification.webp
-command: await game.blades.names.applyRandomName("dagger-isles", "male", "token");
-flags: {}

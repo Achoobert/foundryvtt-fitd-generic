@@ -46,7 +46,7 @@ export function compileYmlPacks({
   const seenNames = new Set();
 
   const manifests = findPackManifests(sourceDir);
-  if (!manifests.length) {
+  if (!manifests.length && expected.size) {
     problems.push(`No ${path.basename("_pack.yml")} manifests under ${sourceDir}`);
   }
 

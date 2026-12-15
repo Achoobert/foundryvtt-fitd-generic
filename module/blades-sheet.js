@@ -12,9 +12,6 @@ export class BladesSheet extends BaseActorSheet {
     this.element.toggleClass("blades68-theme", sheetTheme === "classic");
     this.element.toggleClass("blades68-theme-light", sheetTheme === "light");
     this.element.toggleClass("blades68-theme-dark", sheetTheme === "dark");
-    const rulesMode = game.settings.get("blades68", "Blades68Mode");
-    this.element.toggleClass("dogs-mode", rulesMode === "dogs");
-    this.element.toggleClass("bitd-mode", rulesMode === "bitd");
     this.element.toggleClass(
       "sharp-icons",
       game.settings.get("blades68", "PipIconStyle") === "sharp",
@@ -280,17 +277,6 @@ export class BladesSheet extends BaseActorSheet {
       await BladesHelpers.addCrew(actor, items_to_add[0]);
     } else {
       await Item.create(items_to_add, { parent: this.document });
-      if (item_type === "crew_type" && this.actor?.type === "crew") {
-        const crewTypeName = items_to_add[0]?.name;
-        try {
-          await BladesHelpers.generateCrewTypeContacts(this.actor, crewTypeName);
-        } catch (err) {
-          console.error("Failed to generate crew type contacts", err);
-          ui.notifications?.warn?.(
-            `Crew type added, but contacts for ${crewTypeName} could not be generated.`,
-          );
-        }
-      }
     }
   }
 

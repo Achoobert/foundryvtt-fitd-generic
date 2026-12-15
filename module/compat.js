@@ -65,11 +65,6 @@ export function applyBladesThemeClasses(element) {
     element.classList.toggle("blades68-theme-dark", theme === "dark");
   } catch (err) {}
   try {
-    const rulesMode = game.settings.get("blades68", "Blades68Mode");
-    element.classList.toggle("dogs-mode", rulesMode === "dogs");
-    element.classList.toggle("bitd-mode", rulesMode === "bitd");
-  } catch (err) {}
-  try {
     element.classList.toggle(
       "sharp-icons",
       game.settings.get("blades68", "PipIconStyle") === "sharp",

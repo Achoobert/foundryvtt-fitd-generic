@@ -1,7 +1,0 @@
-_id: E0lE4rg9qn1I7HbX
-name: 'Actor Namer: Male Akoros'
-type: script
-scope: global
-img: icons/commodities/tech/electronics-button-skull-red.webp
-command: await game.blades.names.applyRandomName("akoros", "male", "actor");
-flags: {}

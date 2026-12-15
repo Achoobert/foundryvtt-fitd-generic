@@ -86,28 +86,6 @@ export class BladesCrewSheet extends BladesSheetV2 {
     };
   }
 
-  async _addItemsToSheet(item_type, selections) {
-    await super._addItemsToSheet(item_type, selections);
-    if (item_type !== "crew_type") return;
-
-    const items = await BladesHelpers.getAllItemsByType(item_type, game);
-    let selectedIds = selections;
-    if (!Array.isArray(selectedIds)) selectedIds = selectedIds ? [selectedIds] : [];
-    const crewTypeName = selectedIds
-      .map((id) => items.find((e) => e._id === id))
-      .filter(Boolean)[0]?.name;
-    if (!crewTypeName) return;
-
-    try {
-      await BladesHelpers.generateCrewTypeContacts(this.actor, crewTypeName);
-    } catch (err) {
-      console.error("Failed to generate crew type contacts", err);
-      ui.notifications?.warn?.(
-        `Crew type added, but contacts for ${crewTypeName} could not be generated.`,
-      );
-    }
-  }
-
   static async _onSubmitForm(event, form, formData) {
     const data = foundry.utils.expandObject(formData.object);
     await this.actor.update(data);
