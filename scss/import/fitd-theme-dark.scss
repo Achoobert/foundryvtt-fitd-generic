@@ -14,10 +14,10 @@ $fitd-border: #795c4a;
 
 & {
   background-color: var(--fitd-sheet-bg, rgba(34, 14, 16, 0.85));
-  color: white;
+  color: var(--fitd-text, white);
 
   --fitd-pill-fill: #{$fitd-pip};
-  --fitd-ink: lightgrey;
+  --fitd-ink: var(--fitd-text, lightgrey);
 
   .window-content {
     background-color: var(--fitd-sheet-bg, rgba(34, 14, 16, 0.85));
@@ -33,7 +33,7 @@ $fitd-border: #795c4a;
   a.item-add-popup,
   a.import-contacts,
   .rollable-text {
-    color: white;
+    color: var(--fitd-text, white);
   }
 
   &.crew.sheet {

@@ -8,6 +8,7 @@ import registerImageEdit from "./batches/image-edit.js";
 import registerTokenActionHud from "./batches/token-action-hud.js";
 import registerFactionSheet from "./batches/faction-sheet.js";
 import registerAttributeLayout from "./batches/attribute-layout.js";
+import registerSheetTheme from "./batches/sheet-theme.js";
 
 const BATCH_REGISTRARS = [
   registerSystem,
@@ -19,6 +20,7 @@ const BATCH_REGISTRARS = [
   registerTokenActionHud,
   registerFactionSheet,
   registerAttributeLayout,
+  registerSheetTheme,
 ];
 
 // Mocha's 2s default is too tight for tests that round-trip several document

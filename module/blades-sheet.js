@@ -1,6 +1,6 @@
 import { BladesActiveEffect } from "./blades-active-effect.js";
 import { BladesHelpers } from "./blades-helpers.js";
-import { getActorSheetClass } from "./compat.js";
+import { applyBladesThemeClasses, getActorSheetClass } from "./compat.js";
 import { openFormDialog } from "./lib/dialog-compat.js";
 
 const BaseActorSheet = getActorSheetClass();
@@ -8,26 +8,7 @@ const BaseActorSheet = getActorSheetClass();
 export class BladesSheet extends BaseActorSheet {
   activateListeners(html) {
     super.activateListeners(html);
-    const sheetTheme = game.settings.get("fitd-generic", "SheetTheme");
-    this.element.toggleClass("fitd-theme", sheetTheme === "classic");
-    this.element.toggleClass("fitd-theme-light", sheetTheme === "light");
-    this.element.toggleClass("fitd-theme-dark", sheetTheme === "dark");
-    this.element.toggleClass(
-      "sharp-icons",
-      game.settings.get("fitd-generic", "PipIconStyle") === "sharp",
-    );
-    this.element.toggleClass(
-      "meat-icons",
-      game.settings.get("fitd-generic", "PipIconStyle") === "meat",
-    );
-    this.element.toggleClass(
-      "plain-icons",
-      game.settings.get("fitd-generic", "PipIconStyle") === "plain",
-    );
-    this.element.toggleClass(
-      "square-icons",
-      game.settings.get("fitd-generic", "PipIconStyle") === "square",
-    );
+    applyBladesThemeClasses(this.element);
     html.find(".item-add-popup").click(this._onItemAddClick.bind(this));
     html.find(".update-box").click(this._onUpdateBoxClick.bind(this));
 

@@ -476,9 +476,12 @@
  * can be rotated without rotating the clickable label box.
  *
  * The pill pip reads its icon, angle and scale from --fitd-pill-* custom
- * properties so a sheet class can swap it (see sharp-icons.scss).
+ * properties so a sheet class can swap it (see sharp-icons.scss and
+ * custom-icons.scss).
  */
-$pip_filled_color: var(--fitd-pill-fill, #{$orange});
+// --fitd-highlight is the GM's Highlight Color (Sheet Theme window); it wins
+// over the theme's own pip color.
+$pip_filled_color: var(--fitd-highlight, var(--fitd-pill-fill, #{$orange}));
 $pip_empty_color: $darkgray;
 $pill_icon: var(--fitd-pill-icon, url("assets/icons/pill.svg"));
 $pill_rotate: var(--fitd-pill-rotate, -50deg);

@@ -1,0 +1,13 @@
+/*
+ * Custom pip icon style: an image the GM picked in the Sheet Theme window.
+ * Applied only when the sheet root also carries .custom-icons. The path comes
+ * from --fitd-custom-pip-icon, set on the page root by applySheetTheme
+ * (module/settings.js). The image is drawn as a mask, so only its shape
+ * counts; color comes from the highlight color. Key pips keep their key icon.
+ */
+
+& {
+  --fitd-pill-icon: var(--fitd-custom-pip-icon, url("assets/icons/pill.svg"));
+  --fitd-pill-rotate: 0deg;
+  --fitd-pill-scale: 1;
+}

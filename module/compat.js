@@ -56,7 +56,20 @@ export function generateRandomId() {
   return foundry.utils.randomID();
 }
 
+const PIP_ICON_CLASSES = {
+  sharp: "sharp-icons",
+  meat: "meat-icons",
+  plain: "plain-icons",
+  square: "square-icons",
+  custom: "custom-icons",
+};
+
+/**
+ * Put the sheet theme and pip icon classes on a system window. Takes an
+ * HTMLElement or a jQuery object (v1 sheets).
+ */
 export function applyBladesThemeClasses(element) {
+  element = element?.jquery ? element[0] : element;
   if (!element) return;
   try {
     const theme = game.settings.get("fitd-generic", "SheetTheme");
@@ -65,27 +78,9 @@ export function applyBladesThemeClasses(element) {
     element.classList.toggle("fitd-theme-dark", theme === "dark");
   } catch (err) {}
   try {
-    element.classList.toggle(
-      "sharp-icons",
-      game.settings.get("fitd-generic", "PipIconStyle") === "sharp",
-    );
-  } catch (err) {}
-  try {
-    element.classList.toggle(
-      "meat-icons",
-      game.settings.get("fitd-generic", "PipIconStyle") === "meat",
-    );
-  } catch (err) {}
-  try {
-    element.classList.toggle(
-      "plain-icons",
-      game.settings.get("fitd-generic", "PipIconStyle") === "plain",
-    );
-  } catch (err) {}
-  try {
-    element.classList.toggle(
-      "square-icons",
-      game.settings.get("fitd-generic", "PipIconStyle") === "square",
-    );
+    const pipStyle = game.settings.get("fitd-generic", "PipIconStyle");
+    for (const [style, cls] of Object.entries(PIP_ICON_CLASSES)) {
+      element.classList.toggle(cls, pipStyle === style);
+    }
   } catch (err) {}
 }

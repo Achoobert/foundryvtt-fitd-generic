@@ -9,7 +9,7 @@ import {
   registerSystemSettings,
   applyTokenAutoRotateDefault,
   overrideTokenAutoRotateDefault,
-  applySheetBackgroundColor,
+  applySheetTheme,
 } from "./settings.js";
 import { registerXpTriggerHooks } from "./xp-triggers.js";
 import { registerTokenActionHud } from "./token-action-hud.js";
@@ -108,7 +108,7 @@ Hooks.once("init", async function () {
 
   // Register System Settings
   registerSystemSettings();
-  applySheetBackgroundColor();
+  applySheetTheme();
 
   // Optional: Token Action HUD Core integration (no-op without the module)
   registerTokenActionHud();

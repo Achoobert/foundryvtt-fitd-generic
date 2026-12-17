@@ -1,6 +1,11 @@
 import { ensureXpTriggersJournal, rerenderSystemSheets } from "./xp-triggers.js";
 import { ATTRIBUTE_LAYOUT_SETTING, DEFAULT_ATTRIBUTE_LAYOUT } from "./data/attributes.js";
 import { AttributeLayoutConfig, onAttributeLayoutChange } from "./apps/attribute-layout-config.js";
+import {
+  COIN_ICON_CHOICES,
+  PIP_ICON_CHOICES,
+  SheetThemeConfig,
+} from "./apps/sheet-theme-config.js";
 
 export const registerSystemSettings = function () {
   // Character attributes and actions: names, hints, and how many. Edited
@@ -22,73 +27,8 @@ export const registerSystemSettings = function () {
     restricted: true,
   });
 
-  game.settings.register("fitd-generic", "SheetTheme", {
-    name: game.i18n.localize("BITD.Settings.SheetTheme.Name"),
-    hint: game.i18n.localize("BITD.Settings.SheetTheme.Hint"),
-    config: true,
-    scope: "world",
-    type: String,
-    choices: {
-      classic: game.i18n.localize("BITD.Settings.SheetTheme.Classic"),
-      light: game.i18n.localize("BITD.Settings.SheetTheme.Light"),
-      dark: game.i18n.localize("BITD.Settings.SheetTheme.Dark"),
-    },
-    default: "dark",
-    onChange: () => {
-      for (const app of Object.values(ui.windows).concat(
-        Array.from(foundry.applications.instances?.values?.() ?? []),
-      )) {
-        const el = app.element;
-        const hasSystemClass = el?.classList?.contains?.("fitd") ?? el?.hasClass?.("fitd");
-        if (hasSystemClass) app.render(false);
-      }
-    },
-  });
+  registerSheetThemeSettings();
 
-  game.settings.register("fitd-generic", "SheetBackgroundColor", {
-    name: game.i18n.localize("BITD.Settings.SheetBackgroundColor.Name"),
-    hint: game.i18n.localize("BITD.Settings.SheetBackgroundColor.Hint"),
-    config: true,
-    scope: "world",
-    type: new foundry.data.fields.ColorField({ initial: "#3b3b3b" }),
-    onChange: applySheetBackgroundColor,
-  });
-
-  game.settings.register("fitd-generic", "SheetBackgroundOpacity", {
-    name: game.i18n.localize("BITD.Settings.SheetBackgroundOpacity.Name"),
-    hint: game.i18n.localize("BITD.Settings.SheetBackgroundOpacity.Hint"),
-    config: true,
-    scope: "world",
-    type: Number,
-    range: { min: 0, max: 1, step: 0.05 },
-    default: 0.65,
-    onChange: applySheetBackgroundColor,
-  });
-
-  game.settings.register("fitd-generic", "PipIconStyle", {
-    name: game.i18n.localize("BITD.Settings.PipIconStyle.Name"),
-    hint: game.i18n.localize("BITD.Settings.PipIconStyle.Hint"),
-    config: true,
-    scope: "world",
-    type: String,
-    choices: {
-      pill: game.i18n.localize("BITD.Settings.PipIconStyle.Pill"),
-      sharp: game.i18n.localize("BITD.Settings.PipIconStyle.Sharp"),
-      meat: game.i18n.localize("BITD.Settings.PipIconStyle.Meat"),
-      plain: game.i18n.localize("BITD.Settings.PipIconStyle.Plain"),
-      square: game.i18n.localize("BITD.Settings.PipIconStyle.Square"),
-    },
-    default: "pill",
-    onChange: () => {
-      for (const app of Object.values(ui.windows).concat(
-        Array.from(foundry.applications.instances?.values?.() ?? []),
-      )) {
-        const el = app.element;
-        const hasSystemClass = el?.classList?.contains?.("fitd") ?? el?.hasClass?.("fitd");
-        if (hasSystemClass) app.render(false);
-      }
-    },
-  });
   game.settings.register("fitd-generic", "ClockColor", {
     name: game.i18n.localize("BITD.Settings.ClockColor.Name"),
     hint: game.i18n.localize("BITD.Settings.ClockColor.Hint"),
@@ -220,11 +160,170 @@ export const registerSystemSettings = function () {
   });
 };
 
-export function applySheetBackgroundColor() {
-  const hex = game.settings.get("fitd-generic", "SheetBackgroundColor") || "#3b3b3b";
-  const opacity = game.settings.get("fitd-generic", "SheetBackgroundOpacity") ?? 0.65;
-  const rgba = foundry.utils.Color.from(hex).toRGBA(opacity);
-  document.documentElement.style.setProperty("--fitd-sheet-bg", rgba);
+const COIN_ICON_PATHS = {
+  stack: "systems/fitd-generic/styles/assets/icons/money-stack.svg",
+  bar: "systems/fitd-generic/styles/assets/icons/gold-bar.svg",
+};
+
+/** Sheets redraw once after a burst of setting changes (the theme window saves several). */
+const rerenderThemedSheets = foundry.utils.debounce(rerenderSystemSheets, 50);
+
+function onThemeChange() {
+  applySheetTheme();
+  rerenderThemedSheets();
+}
+
+/**
+ * Sheet look: theme, colors, and pip and coin icons. None of these show in the
+ * plain settings list; the GM edits them in the Sheet Theme window.
+ */
+function registerSheetThemeSettings() {
+  const { ColorField } = foundry.data.fields;
+  const localizeChoices = (choices) =>
+    Object.fromEntries(Object.entries(choices).map(([k, v]) => [k, game.i18n.localize(v)]));
+
+  game.settings.registerMenu("fitd-generic", "sheetThemeMenu", {
+    name: game.i18n.localize("BITD.SheetTheme.Title"),
+    label: game.i18n.localize("BITD.SheetTheme.Button"),
+    hint: game.i18n.localize("BITD.SheetTheme.MenuHint"),
+    icon: "fas fa-palette",
+    type: SheetThemeConfig,
+    restricted: true,
+  });
+
+  game.settings.register("fitd-generic", "SheetTheme", {
+    name: game.i18n.localize("BITD.Settings.SheetTheme.Name"),
+    hint: game.i18n.localize("BITD.Settings.SheetTheme.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    choices: {
+      classic: game.i18n.localize("BITD.Settings.SheetTheme.Classic"),
+      light: game.i18n.localize("BITD.Settings.SheetTheme.Light"),
+      dark: game.i18n.localize("BITD.Settings.SheetTheme.Dark"),
+    },
+    default: "dark",
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("fitd-generic", "SheetBackgroundColor", {
+    name: game.i18n.localize("BITD.Settings.SheetBackgroundColor.Name"),
+    hint: game.i18n.localize("BITD.Settings.SheetBackgroundColor.Hint"),
+    config: false,
+    scope: "world",
+    type: new ColorField({ initial: "#3b3b3b" }),
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("fitd-generic", "SheetBackgroundOpacity", {
+    name: game.i18n.localize("BITD.Settings.SheetBackgroundOpacity.Name"),
+    hint: game.i18n.localize("BITD.Settings.SheetBackgroundOpacity.Hint"),
+    config: false,
+    scope: "world",
+    type: Number,
+    range: { min: 0, max: 1, step: 0.05 },
+    default: 0.65,
+    onChange: onThemeChange,
+  });
+
+  // Empty means "use the theme's own color".
+  game.settings.register("fitd-generic", "HighlightColor", {
+    name: game.i18n.localize("BITD.Settings.HighlightColor.Name"),
+    hint: game.i18n.localize("BITD.Settings.HighlightColor.Hint"),
+    config: false,
+    scope: "world",
+    type: new ColorField({ nullable: true, initial: null }),
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("fitd-generic", "TextColor", {
+    name: game.i18n.localize("BITD.Settings.TextColor.Name"),
+    hint: game.i18n.localize("BITD.Settings.TextColor.Hint"),
+    config: false,
+    scope: "world",
+    type: new ColorField({ nullable: true, initial: null }),
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("fitd-generic", "PipIconStyle", {
+    name: game.i18n.localize("BITD.Settings.PipIconStyle.Name"),
+    hint: game.i18n.localize("BITD.Settings.PipIconStyle.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    choices: localizeChoices(PIP_ICON_CHOICES),
+    default: "pill",
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("fitd-generic", "PipIconCustom", {
+    name: game.i18n.localize("BITD.Settings.PipIconCustom.Name"),
+    hint: game.i18n.localize("BITD.Settings.PipIconCustom.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    default: "",
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("fitd-generic", "CoinIconStyle", {
+    name: game.i18n.localize("BITD.Settings.CoinIconStyle.Name"),
+    hint: game.i18n.localize("BITD.Settings.CoinIconStyle.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    choices: localizeChoices(COIN_ICON_CHOICES),
+    default: "stack",
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("fitd-generic", "CoinIconCustom", {
+    name: game.i18n.localize("BITD.Settings.CoinIconCustom.Name"),
+    hint: game.i18n.localize("BITD.Settings.CoinIconCustom.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    default: "",
+    onChange: onThemeChange,
+  });
+}
+
+/**
+ * CSS url() for a file path. Made absolute so it resolves against the server
+ * root, not the system stylesheet that reads the custom property.
+ */
+function cssUrl(path) {
+  if (!path) return null;
+  const href = /^(https?:|data:|\/)/.test(path) ? path : foundry.utils.getRoute(path);
+  return `url("${href.replace(/"/g, "%22")}")`;
+}
+
+function setRootVar(name, value) {
+  const root = document.documentElement.style;
+  if (value) root.setProperty(name, value);
+  else root.removeProperty(name);
+}
+
+/**
+ * Push the theme settings into CSS custom properties on the page root, where
+ * every system sheet reads them (see scss/import/mixin.scss and the theme files).
+ */
+export function applySheetTheme() {
+  const get = (key) => game.settings.get("fitd-generic", key);
+
+  const hex = get("SheetBackgroundColor") || "#3b3b3b";
+  const opacity = get("SheetBackgroundOpacity") ?? 0.65;
+  setRootVar("--fitd-sheet-bg", foundry.utils.Color.from(hex).toRGBA(opacity));
+
+  setRootVar("--fitd-highlight", get("HighlightColor") || null);
+  setRootVar("--fitd-text", get("TextColor") || null);
+
+  const pipCustom = get("PipIconStyle") === "custom" ? get("PipIconCustom") : "";
+  setRootVar("--fitd-custom-pip-icon", cssUrl(pipCustom));
+
+  const coinStyle = get("CoinIconStyle");
+  const coinPath = coinStyle === "custom" ? get("CoinIconCustom") : COIN_ICON_PATHS[coinStyle];
+  setRootVar("--fitd-coin-icon", cssUrl(coinPath));
 }
 
 export function overrideTokenAutoRotateDefault() {

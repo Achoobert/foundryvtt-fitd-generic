@@ -13,10 +13,10 @@ $fitd-border: #795c4a;
 
 & {
   background-color: $fitd-bg;
-  color: $fitd-ink;
+  color: var(--fitd-text, #{$fitd-ink});
 
   --fitd-pill-fill: #{$fitd-pip};
-  --fitd-ink: #{$fitd-ink};
+  --fitd-ink: var(--fitd-text, #{$fitd-ink});
 
   .window-content {
     background-color: $fitd-bg;

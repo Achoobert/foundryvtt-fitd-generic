@@ -1,4 +1,5 @@
 /*
- * Coin / stash pip icon. Change --fitd-coin-icon here (or in a theme) to swap
- * the money stack from coins.scss for another icon in assets/icons/.
+ * Coin / stash pip icon. module/settings.js (applySheetTheme) sets
+ * --fitd-coin-icon on the page root from the Coin Icon setting; coins.scss
+ * falls back to the money stack when it is unset.
  */
